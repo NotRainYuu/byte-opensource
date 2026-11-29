@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{A1C47484-82B6-49D3-9422-3071B46D1F17}</ProjectGuid><Keyword>Win32Proj</Keyword><RootNamespace>byte-emu</RootNamespace><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion><PreferredToolArchitecture>x64</PreferredToolArchitecture></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>DynamicLibrary</ConfigurationType><PlatformToolset>v143</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="byte-emu.props" />
+  <PropertyGroup><OutDir>$(ByteEmuRoot)build\</OutDir><TargetName>RobloxPlayerBeta</TargetName></PropertyGroup>
+  <ItemDefinitionGroup><Link><ModuleDefinitionFile>$(ByteEmuRoot)resources\exports.def</ModuleDefinitionFile></Link></ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\core\dispatch.cpp" />
+    <ClCompile Include="src\core\image.cpp" />
+    <ClCompile Include="src\core\protocol.cpp" />
+    <ClCompile Include="src\core\transaction.cpp" />
+    <ClCompile Include="src\windows\antidump.cpp" />
+    <ClCompile Include="src\windows\bootstrap.cpp" />
+    <ClCompile Include="src\windows\crypto.cpp" />
+    <ClCompile Include="src\windows\dllmain.cpp" />
+    <ClCompile Include="src\windows\diagnostics.cpp" />
+    <ClCompile Include="src\windows\identity.cpp" />
+    <ClCompile Include="src\windows\memory.cpp" />
+    <ClCompile Include="src\windows\payload.cpp" />
+    <ClCompile Include="src\windows\runtime.cpp" />
+    <ClCompile Include="src\windows\services.cpp" />
+    <ClCompile Include="third_party\lzma\7zAlloc.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\7zArcIn.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\7zBuf.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\7zCrc.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\7zCrcOpt.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\7zDec.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\7zStream.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\Bcj2.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\Bra.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\Bra86.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\CpuArch.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\Delta.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\Lzma2Dec.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+    <ClCompile Include="third_party\lzma\LzmaDec.c"><WarningLevel>TurnOffAllWarnings</WarningLevel><TreatWarningAsError>false</TreatWarningAsError><LanguageStandard>Default</LanguageStandard></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\byte_emu\antidump.h" />
+    <ClInclude Include="include\byte_emu\obf.h" />
+    <ClInclude Include="include\byte_emu\bytes.hpp" />
+    <ClInclude Include="include\byte_emu\dispatch.hpp" />
+    <ClInclude Include="include\byte_emu\image.hpp" />
+    <ClInclude Include="include\byte_emu\profiles\update.hpp" />
+    <ClInclude Include="include\byte_emu\protocol.hpp" />
+    <ClInclude Include="include\byte_emu\result.hpp" />
+    <ClInclude Include="include\byte_emu\runtime.hpp" />
+    <ClInclude Include="include\byte_emu\settings.hpp" />
+    <ClInclude Include="include\byte_emu\transaction.hpp" />
+    <ClInclude Include="include\byte_emu\windows.hpp" />
+  </ItemGroup>
+  <ItemGroup><ResourceCompile Include="resources\payload.rc" /><None Include="resources\exports.def" /><None Include="resources\payload.7z" /></ItemGroup>
+  
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

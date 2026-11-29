@@ -1,0 +1,441 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Byte Documentation",
+  "description": "Source-backed API documentation for Byte's Roblox Luau environment.",
+  "colors": {
+    "primary": "#FFFFFF",
+    "light": "#FFFFFF",
+    "dark": "#A3A3A3"
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": true
+  },
+  "background": {
+    "color": {
+      "dark": "#080808",
+      "light": "#FFFFFF"
+    }
+  },
+  "logo": {
+    "dark": "/assets/logo.png",
+    "light": "/assets/logo.png",
+    "href": "/introduction"
+  },
+  "favicon": "/assets/logo.png",
+  "navbar": {
+    "primary": {
+      "type": "discord",
+      "label": "Join Discord",
+      "href": "https://discord.gg/xbyte"
+    }
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "search": {
+    "prompt": "Search..."
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "API Reference",
+        "pages": [
+          "introduction",
+          {
+            "group": "Cache",
+            "icon": "database",
+            "expanded": false,
+            "pages": [
+              "reference/cache/index",
+              "reference/cache/cache-invalidate",
+              "reference/cache/cache-iscached",
+              "reference/cache/cache-replace",
+              "reference/cache/cache-validate",
+              "reference/cache/cloneref",
+              "reference/cache/compareinstances"
+            ]
+          },
+          {
+            "group": "Cryptography",
+            "icon": "key-round",
+            "expanded": false,
+            "pages": [
+              "reference/crypt/index",
+              "reference/crypt/base64_decode",
+              "reference/crypt/base64_encode",
+              "reference/crypt/crypt-decrypt",
+              "reference/crypt/crypt-encrypt",
+              "reference/crypt/crypt-generatebytes",
+              "reference/crypt/crypt-generatekey",
+              "reference/crypt/crypt-hash",
+              "reference/crypt/crypt-hmac",
+              "reference/crypt/crypt-random",
+              "reference/crypt/getfunctionhash",
+              "reference/crypt/lz4compress",
+              "reference/crypt/lz4decompress"
+            ]
+          },
+          {
+            "group": "Filesystem",
+            "icon": "folder",
+            "expanded": false,
+            "pages": [
+              "reference/filesystem/index",
+              "reference/filesystem/appendfile",
+              "reference/filesystem/delfile",
+              "reference/filesystem/delfolder",
+              "reference/filesystem/dofile",
+              "reference/filesystem/getcustomasset",
+              "reference/filesystem/isfile",
+              "reference/filesystem/isfolder",
+              "reference/filesystem/listfiles",
+              "reference/filesystem/loadfile",
+              "reference/filesystem/makefolder",
+              "reference/filesystem/readfile",
+              "reference/filesystem/writefile",
+              "reference/filesystem/types"
+            ]
+          },
+          {
+            "group": "Console",
+            "icon": "terminal",
+            "expanded": false,
+            "pages": [
+              "reference/console/index",
+              "reference/console/rconsoleclear",
+              "reference/console/rconsolecreate",
+              "reference/console/rconsoledestroy",
+              "reference/console/rconsoleerr",
+              "reference/console/rconsolehide",
+              "reference/console/rconsoleinfo",
+              "reference/console/rconsoleinput",
+              "reference/console/rconsoleprint",
+              "reference/console/rconsolesettitle",
+              "reference/console/rconsoleshow",
+              "reference/console/rconsolewarn",
+              "reference/console/types"
+            ]
+          },
+          {
+            "group": "Drawing",
+            "icon": "pencil",
+            "expanded": false,
+            "pages": [
+              "reference/drawing/index",
+              "reference/drawing/cleardrawcache",
+              "reference/drawing/drawing-new",
+              "reference/drawing/drawingobject-remove",
+              "reference/drawing/getrenderproperty",
+              "reference/drawing/isrenderobj",
+              "reference/drawing/setrenderproperty",
+              "reference/drawing/types"
+            ]
+          },
+          {
+            "group": "Input",
+            "icon": "mouse",
+            "expanded": false,
+            "pages": [
+              "reference/input/index",
+              "reference/input/isrbxactive",
+              "reference/input/keypress",
+              "reference/input/keyrelease",
+              "reference/input/keytap",
+              "reference/input/messagebox",
+              "reference/input/mouse1click",
+              "reference/input/mouse1press",
+              "reference/input/mouse1release",
+              "reference/input/mouse2click",
+              "reference/input/mouse2press",
+              "reference/input/mouse2release",
+              "reference/input/mousemoveabs",
+              "reference/input/mousemoverel",
+              "reference/input/mousescroll",
+              "reference/input/setclipboard"
+            ]
+          },
+          {
+            "group": "Instances",
+            "icon": "layers",
+            "expanded": false,
+            "pages": [
+              "reference/instances/index",
+              "reference/instances/fireclickdetector",
+              "reference/instances/fireproximityprompt",
+              "reference/instances/firetouchinterest",
+              "reference/instances/getcallbackvalue",
+              "reference/instances/gethui",
+              "reference/instances/getinstances",
+              "reference/instances/getnilinstances",
+              "reference/instances/getscripthash",
+              "reference/instances/saveinstance",
+              "reference/instances/types"
+            ]
+          },
+          {
+            "group": "Reflection",
+            "icon": "scan",
+            "expanded": false,
+            "pages": [
+              "reference/reflection/index",
+              "reference/reflection/gethiddenproperty",
+              "reference/reflection/isscriptable",
+              "reference/reflection/sethiddenproperty",
+              "reference/reflection/setscriptable"
+            ]
+          },
+          {
+            "group": "Scripts",
+            "icon": "file-code",
+            "expanded": false,
+            "pages": [
+              "reference/scripts/index",
+              "reference/scripts/decompile",
+              "reference/scripts/filtergc",
+              "reference/scripts/getcallingscript",
+              "reference/scripts/getgc",
+              "reference/scripts/getloadedmodules",
+              "reference/scripts/getrunningscripts",
+              "reference/scripts/getscriptbytecode",
+              "reference/scripts/getscriptclosure",
+              "reference/scripts/getscriptfromthread",
+              "reference/scripts/getscripts",
+              "reference/scripts/getsenv",
+              "reference/scripts/types"
+            ]
+          },
+          {
+            "group": "Signals",
+            "icon": "circle-dot",
+            "expanded": false,
+            "pages": [
+              "reference/signals/index",
+              "reference/signals/cansignalreplicate",
+              "reference/signals/connection-defer",
+              "reference/signals/connection-disable",
+              "reference/signals/connection-disconnect",
+              "reference/signals/connection-enable",
+              "reference/signals/connection-fire",
+              "reference/signals/firesignal",
+              "reference/signals/getconnection",
+              "reference/signals/getconnections",
+              "reference/signals/getproximitypromptduration",
+              "reference/signals/getsignalarguments",
+              "reference/signals/getsignalargumentsinfo",
+              "reference/signals/getsignalwhitelist",
+              "reference/signals/hooksignal",
+              "reference/signals/issignalhooked",
+              "reference/signals/replicatesignal",
+              "reference/signals/setproximitypromptduration",
+              "reference/signals/signal-new",
+              "reference/signals/signalconnection-disconnect",
+              "reference/signals/signalobject-connect",
+              "reference/signals/signalobject-disconnectall",
+              "reference/signals/signalobject-fire",
+              "reference/signals/signalobject-once",
+              "reference/signals/signalobject-wait",
+              "reference/signals/types",
+              "reference/signals/signalobject"
+            ]
+          },
+          {
+            "group": "WebSocket",
+            "icon": "zap",
+            "expanded": false,
+            "pages": [
+              "reference/websocket/index",
+              "reference/websocket/websocket-connect",
+              "reference/websocket/websocketobject-close",
+              "reference/websocket/websocketobject-send",
+              "reference/websocket/types"
+            ]
+          },
+          {
+            "group": "HTTP",
+            "icon": "globe",
+            "expanded": false,
+            "pages": [
+              "reference/http/index",
+              "reference/http/httpget",
+              "reference/http/httppost",
+              "reference/http/httppostasync",
+              "reference/http/request",
+              "reference/http/types"
+            ]
+          },
+          {
+            "group": "RakNet",
+            "icon": "network",
+            "expanded": false,
+            "pages": [
+              "reference/raknet/index",
+              "reference/raknet/raknet-add_send_hook",
+              "reference/raknet/raknet-debug",
+              "reference/raknet/raknet-probe",
+              "reference/raknet/raknet-remove_send_hook",
+              "reference/raknet/raknet-send",
+              "reference/raknet/raknetpacket-block",
+              "reference/raknet/raknetpacket-setdata",
+              "reference/raknet/types"
+            ]
+          },
+          {
+            "group": "Closures",
+            "icon": "code",
+            "expanded": false,
+            "pages": [
+              "reference/closures/index",
+              "reference/closures/checkcaller",
+              "reference/closures/clonefunction",
+              "reference/closures/gettenv",
+              "reference/closures/hookfunction",
+              "reference/closures/iscclosure",
+              "reference/closures/isexecutorclosure",
+              "reference/closures/isfunctionhooked",
+              "reference/closures/islclosure",
+              "reference/closures/isnewcclosure",
+              "reference/closures/isnewlclosure",
+              "reference/closures/loadstring",
+              "reference/closures/newcclosure",
+              "reference/closures/newlclosure",
+              "reference/closures/restorefunction"
+            ]
+          },
+          {
+            "group": "Debug",
+            "icon": "bug",
+            "expanded": false,
+            "pages": [
+              "reference/debug/index",
+              "reference/debug/debug-getcallstack",
+              "reference/debug/debug-getconstant",
+              "reference/debug/debug-getconstants",
+              "reference/debug/debug-getinfo",
+              "reference/debug/debug-getmetatable",
+              "reference/debug/debug-getproto",
+              "reference/debug/debug-getprotos",
+              "reference/debug/debug-getregistry",
+              "reference/debug/debug-getstack",
+              "reference/debug/debug-getupvalue",
+              "reference/debug/debug-getupvalues",
+              "reference/debug/debug-setconstant",
+              "reference/debug/debug-setinfo",
+              "reference/debug/debug-setmetatable",
+              "reference/debug/debug-setstack",
+              "reference/debug/debug-setstackhidden",
+              "reference/debug/debug-setupvalue",
+              "reference/debug/debug-validlevel",
+              "reference/debug/traceback",
+              "reference/debug/types"
+            ]
+          },
+          {
+            "group": "Metatables",
+            "icon": "braces",
+            "expanded": false,
+            "pages": [
+              "reference/metatables/index",
+              "reference/metatables/getidentity",
+              "reference/metatables/getnamecallmethod",
+              "reference/metatables/getrawmetatable",
+              "reference/metatables/hookmetamethod",
+              "reference/metatables/isreadonly",
+              "reference/metatables/isuntouched",
+              "reference/metatables/makereadonly",
+              "reference/metatables/makewriteable",
+              "reference/metatables/setidentity",
+              "reference/metatables/setnamecallmethod",
+              "reference/metatables/setrawmetatable",
+              "reference/metatables/setreadonly",
+              "reference/metatables/setuntouched"
+            ]
+          },
+          {
+            "group": "Environment",
+            "icon": "earth",
+            "expanded": false,
+            "pages": [
+              "reference/runtime/index",
+              "reference/runtime/clearteleportqueue",
+              "reference/runtime/getexecutorname",
+              "reference/runtime/getfflag",
+              "reference/runtime/getfpscap",
+              "reference/runtime/getgenv",
+              "reference/runtime/gethwid",
+              "reference/runtime/getmenv",
+              "reference/runtime/getobjects",
+              "reference/runtime/getreg",
+              "reference/runtime/getrendersteppedlist",
+              "reference/runtime/getrenv",
+              "reference/runtime/identifyexecutor",
+              "reference/runtime/queueonteleport",
+              "reference/runtime/setfflag",
+              "reference/runtime/setfpscap",
+              "reference/runtime/compatibility"
+            ]
+          },
+          {
+            "group": "File dialogs",
+            "icon": "folder-open",
+            "expanded": false,
+            "pages": [
+              "reference/dialogs/index",
+              "reference/dialogs/openfiledialog",
+              "reference/dialogs/openfilesdialog",
+              "reference/dialogs/openfolderdialog",
+              "reference/dialogs/savefiledialog"
+            ]
+          },
+          {
+            "group": "Hooks (oth)",
+            "icon": "anchor",
+            "expanded": false,
+            "pages": [
+              "reference/oth/index",
+              "reference/oth/oth-get_hook",
+              "reference/oth/oth-get_original_thread",
+              "reference/oth/oth-get_root_callback",
+              "reference/oth/oth-hook",
+              "reference/oth/oth-is_hook_thread",
+              "reference/oth/oth-is_hooked",
+              "reference/oth/oth-replace_hook",
+              "reference/oth/oth-unhook",
+              "reference/oth/trampoline_call"
+            ]
+          },
+          {
+            "group": "Actors",
+            "icon": "boxes",
+            "expanded": false,
+            "pages": [
+              "reference/actors/index",
+              "reference/actors/create_comm_channel",
+              "reference/actors/get_comm_channel",
+              "reference/actors/getactors",
+              "reference/actors/isparallel",
+              "reference/actors/run_on_actor"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "playground": {
+      "display": "none"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy"
+    ]
+  },
+  "interaction": {
+    "drilldown": false
+  }
+}

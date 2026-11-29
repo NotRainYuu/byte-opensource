@@ -1,0 +1,40 @@
+---
+title: "getrendersteppedlist"
+description: "Lists render-step bindings recorded by Byte's watcher."
+---
+
+```lua
+getrendersteppedlist(): {RenderStepBinding}
+```
+
+---
+
+## Aliases
+
+- `get_render_stepped_list`
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="bindings" type="{RenderStepBinding}">
+  An array of tracked Name, Priority, Function, and Thread records.
+</ResponseField>
+
+Records contain Name: string, Priority: number, Function: function, Thread: thread. In this build the render-step watcher is not installed, so the list is always empty.
+
+---
+
+## Example
+
+```lua
+for _, binding in ipairs(getrendersteppedlist()) do
+    print(binding.Name, binding.Priority, binding.Function, binding.Thread)
+end
+```

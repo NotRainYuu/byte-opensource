@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -180 360 360" width="360" height="360" role="img" aria-label="Loading">
+  <style>
+    .bl-all, .bl-leaf, .bl-base { transform-origin: 0 0; animation: 2.2s infinite both; }
+    .bl-all   { animation-name: bl-all; }
+    .bl-leaf  { animation-name: bl-leaf; }
+    .bl-base  { animation-name: bl-base; }
+    .bl-glow  { animation: bl-glow 2.2s infinite both; }
+    .bl-sheen { animation: bl-sheen 2.2s infinite both; }
+    .bl-seam  { animation: bl-seam 2.2s infinite both; }
+
+    /* Whole mark: slight dip while open, pop on lock */
+    @keyframes bl-all {
+      0%, 8% { transform: scale(1);     animation-timing-function: cubic-bezier(.45,0,.2,1); }
+      38%    { transform: scale(.95);   animation-timing-function: linear; }
+      46%    { transform: scale(.945);  animation-timing-function: cubic-bezier(.7,0,.9,.4); }
+      58%    { transform: scale(.985);  animation-timing-function: cubic-bezier(.15,.8,.35,1); }
+      63%    { transform: scale(1.045); animation-timing-function: cubic-bezier(.4,0,.2,1); }
+      80%, 100% { transform: scale(1); }
+    }
+    /* Pieces glide apart along the seam's normal, hinge open a touch, then magnet-snap back */
+    @keyframes bl-leaf {
+      0%, 8% { transform: translate(0,0) rotate(0deg);              animation-timing-function: cubic-bezier(.45,0,.2,1); }
+      38%    { transform: translate(-8.5px,-13.5px) rotate(-3deg);   animation-timing-function: linear; }
+      46%    { transform: translate(-9.1px,-14.4px) rotate(-3.2deg); animation-timing-function: cubic-bezier(.7,0,.9,.4); }
+      58%    { transform: translate(.8px,1.3px) rotate(.25deg);      animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+      70%, 100% { transform: translate(0,0) rotate(0deg); }
+    }
+    @keyframes bl-base {
+      0%, 8% { transform: translate(0,0) rotate(0deg);              animation-timing-function: cubic-bezier(.45,0,.2,1); }
+      38%    { transform: translate(8.5px,13.5px) rotate(3deg);      animation-timing-function: linear; }
+      46%    { transform: translate(9.1px,14.4px) rotate(3.2deg);    animation-timing-function: cubic-bezier(.7,0,.9,.4); }
+      58%    { transform: translate(-.8px,-1.3px) rotate(-.25deg);   animation-timing-function: cubic-bezier(.2,.7,.3,1); }
+      70%, 100% { transform: translate(0,0) rotate(0deg); }
+    }
+    /* Soft aura: dims while open, flares on lock */
+    @keyframes bl-glow {
+      0%, 8% { opacity: .22; animation-timing-function: ease-in-out; }
+      38%, 46% { opacity: .1; animation-timing-function: ease-in; }
+      58%    { opacity: .2;  animation-timing-function: cubic-bezier(.2,.8,.3,1); }
+      61%    { opacity: .85; animation-timing-function: cubic-bezier(.3,0,.2,1); }
+      90%, 100% { opacity: .22; }
+    }
+    /* Light sweep across the mark, travelling the same angle as the seam */
+    @keyframes bl-sheen {
+      0%, 59% { transform: translateX(-240px); animation-timing-function: cubic-bezier(.45,0,.2,1); }
+      90%, 100% { transform: translateX(240px); }
+    }
+    /* Energy pulse zipping down the seam at the moment of lock */
+    @keyframes bl-seam {
+      0%, 57% { stroke-dashoffset: 24; opacity: 0; animation-timing-function: cubic-bezier(.3,0,.35,1); }
+      60%  { opacity: 1; }
+      69%  { opacity: 1; }
+      76%, 100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="bl-gLeaf" gradientUnits="userSpaceOnUse" x1="250" y1="130" x2="150" y2="235">
+      <stop offset="0" stop-color="#7b2fff"/>
+      <stop offset="1" stop-color="#260880"/>
+    </linearGradient>
+    <linearGradient id="bl-gFacet" gradientUnits="userSpaceOnUse" x1="240" y1="285" x2="160" y2="320">
+      <stop offset="0" stop-color="#1e0874"/>
+      <stop offset=".55" stop-color="#0d0349"/>
+      <stop offset="1" stop-color="#050230"/>
+    </linearGradient>
+    <linearGradient id="bl-gBase" gradientUnits="userSpaceOnUse" x1="272" y1="222" x2="411" y2="320">
+      <stop offset="0" stop-color="#2b13ee"/>
+      <stop offset=".17" stop-color="#442ee9"/>
+      <stop offset=".34" stop-color="#6145f9"/>
+      <stop offset=".57" stop-color="#8a76fb"/>
+      <stop offset=".86" stop-color="#aea4fb"/>
+      <stop offset="1" stop-color="#c2baff"/>
+    </linearGradient>
+    <linearGradient id="bl-gSheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".58" stop-color="#fff" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="bl-cLeaf" clipPathUnits="userSpaceOnUse">
+      <path d="M149.3 88 Q149.3 79.6 157 83.5 L222 115 C242 124.5 260.4 138 260.4 170 L260.4 272 C260.4 282.5 255.2 288 245.8 293.8 L188.6 329.7 C184 332.8 182 341 179.6 347.4 C167 337.5 149.3 319 149.3 298 Z"/>
+    </clipPath>
+    <clipPath id="bl-cBase" clipPathUnits="userSpaceOnUse">
+      <path d="M271.8 226 Q271.8 219.6 278 219.6 L348 219.6 C372 219.6 402.6 250 402.6 277 L402.6 298 C402.6 326.8 372 358.6 345 358.6 L210 358.6 C195 358.6 186.5 346.5 196.3 338 L258 299 C267.3 293 271.8 286 271.8 279 Z"/>
+    </clipPath>
+
+    <filter id="bl-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <filter id="bl-seamGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g class="bl-all">
+    <!-- hinge at the lower-left end of the seam -->
+    <g transform="translate(-91 125.5)">
+
+      <!-- LEAF (tall left piece) -->
+      <g class="bl-leaf">
+        <g transform="translate(-185 -345)">
+          <path class="bl-glow" filter="url(#bl-blur)" fill="#6a22ff"
+                d="M149.3 88 Q149.3 79.6 157 83.5 L222 115 C242 124.5 260.4 138 260.4 170 L260.4 272 C260.4 282.5 255.2 288 245.8 293.8 L188.6 329.7 C184 332.8 182 341 179.6 347.4 C167 337.5 149.3 319 149.3 298 Z"/>
+          <path fill="url(#bl-gLeaf)"
+                d="M149.3 88 Q149.3 79.6 157 83.5 L222 115 C242 124.5 260.4 138 260.4 170 L260.4 272 C260.4 282.5 255.2 288 245.8 293.8 L188.6 329.7 C184 332.8 182 341 179.6 347.4 C167 337.5 149.3 319 149.3 298 Z"/>
+          <path fill="url(#bl-gFacet)" clip-path="url(#bl-cLeaf)" d="M140 216.6 L265 308.7 L265 362 L140 362 Z"/>
+          <g clip-path="url(#bl-cLeaf)">
+            <g transform="translate(276 219.5) rotate(57.7)">
+              <rect class="bl-sheen" x="-48" y="-260" width="96" height="520" fill="url(#bl-gSheen)"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- BASE (rounded bottom piece) -->
+      <g class="bl-base">
+        <g transform="translate(-185 -345)">
+          <path class="bl-glow" filter="url(#bl-blur)" fill="#5a48ff"
+                d="M271.8 226 Q271.8 219.6 278 219.6 L348 219.6 C372 219.6 402.6 250 402.6 277 L402.6 298 C402.6 326.8 372 358.6 345 358.6 L210 358.6 C195 358.6 186.5 346.5 196.3 338 L258 299 C267.3 293 271.8 286 271.8 279 Z"/>
+          <path fill="url(#bl-gBase)"
+                d="M271.8 226 Q271.8 219.6 278 219.6 L348 219.6 C372 219.6 402.6 250 402.6 277 L402.6 298 C402.6 326.8 372 358.6 345 358.6 L210 358.6 C195 358.6 186.5 346.5 196.3 338 L258 299 C267.3 293 271.8 286 271.8 279 Z"/>
+          <g clip-path="url(#bl-cBase)">
+            <g transform="translate(276 219.5) rotate(57.7)">
+              <rect class="bl-sheen" x="-48" y="-260" width="96" height="520" fill="url(#bl-gSheen)"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- seam pulse -->
+    <g transform="translate(-276 -219.5)" filter="url(#bl-seamGlow)">
+      <path class="bl-seam" pathLength="100" stroke-dasharray="24 200"
+            d="M266 224 L266 279 Q266 286.6 259.6 290.6 L196 330.9"
+            fill="none" stroke="#efeaff" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

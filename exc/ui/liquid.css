@@ -1,0 +1,919 @@
+/* ==========================================================================
+   Byte: design layer over styles.css.
+
+   - Every colour derives from --hue / --chroma (theme.js).
+   - Depth is tonal: surfaces step lighter as they sit higher, separated by
+     1px hairlines. No glows, no bevels, no blur, no decorative gradients.
+   - The accent marks state and the one primary action per view, nothing else.
+   - Motion is short and functional: things move because they changed.
+   ========================================================================== */
+
+:root {
+  --hue: 285;
+  --chroma: 0;
+  --glass: 0.7;
+
+  /* accent family */
+  --ac-l: 0.96;      /* accent lightness (theme.js) */
+  --ac-bright: 1;    /* 1 when the accent is near-white: hover darkens */
+  --ac:    oklch(var(--ac-l) var(--chroma) var(--hue));
+  --ac-hi: oklch(calc(var(--ac-l) + 0.10 - var(--ac-bright) * 0.18) calc(var(--chroma) * 0.85) var(--hue));
+  --ac-lo: oklch(calc(var(--ac-l) - 0.18) var(--chroma) var(--hue));
+  --ac-tx: oklch(0.84 calc(var(--chroma) * 0.65) var(--hue));
+  --ac-bg: oklch(0.32 calc(var(--chroma) * 0.45) var(--hue) / 0.45);
+  --ac-bd: oklch(0.62 calc(var(--chroma) * 0.7) var(--hue) / 0.40);
+  --ac-ink: oklch(0.16 calc(var(--chroma) * 0.3) var(--hue));
+
+  /* neutrals, faintly tinted toward the accent so mono still feels warm */
+  --tint: calc(var(--chroma) * 0.10);
+  --bg-0: oklch(0.11 var(--tint) var(--hue));
+  --bg-1: oklch(0.14 var(--tint) var(--hue));
+  --bg-2: oklch(0.17 var(--tint) var(--hue));
+  --bg-3: oklch(0.22 var(--tint) var(--hue));
+  --bg-4: oklch(0.27 var(--tint) var(--hue));
+  --bd-1: oklch(1 0 0 / 0.06);
+  --bd-2: oklch(1 0 0 / 0.09);
+  --bd-3: oklch(1 0 0 / 0.15);
+  --tx-1: oklch(0.97 0.005 var(--hue));
+  --tx-2: oklch(0.80 0.012 var(--hue));
+  --tx-3: oklch(0.63 0.014 var(--hue));
+  --tx-4: oklch(0.45 0.014 var(--hue));
+
+  /* panel surfaces: tonal steps, see-through by --glass (Transparency) so
+     the memory backdrop reads faintly behind them; 0 is solid. */
+  --glass-a:   calc(0.95 - var(--glass) * 0.33);
+  --glass-bg:  oklch(0.15 var(--tint) var(--hue) / var(--glass-a));
+  --glass-bg2: oklch(0.19 var(--tint) var(--hue) / calc(var(--glass-a) + 0.04));
+  --glass-ink: oklch(0.11 var(--tint) var(--hue) / calc(var(--glass-a) + 0.04));
+  --spec: inset 0 1px 0 oklch(1 0 0 / 0.07), inset 0 0 0 1px oklch(1 0 0 / 0.055);
+  --spec-hi: inset 0 0 0 1px oklch(1 0 0 / 0.09);
+  /* raised surface for anything floating over content: menus, dialogs, toasts */
+  --surface-pop: oklch(0.19 calc(var(--chroma) * 0.10) var(--hue));
+
+
+  /* shape */
+  --r-1: 5px;
+  --r-2: 7px;
+  --r-3: 10px;
+  --r-4: 12px;
+
+  /* motion: ~5% overshoot spring, and a fast settle curve */
+  --spring: linear(0, 0.0141 0.85%, 0.0569, 0.1276 2.65%, 0.4486 6.31%, 0.6863, 0.8545 11.6%, 0.9154, 0.9638 15.14%, 1.0019 17.13%, 1.0327 19.33%, 1.0507 21.71%, 1.0563 23.85%, 1.0543 26.1%, 1.0293 32.6%, 1.0097 38.6%, 0.9985 46.1%, 0.9968 52.4%, 1.0005 72.1%, 1);
+  --spring-t: 560ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-1: 110ms;
+  --t-2: 200ms;
+  --t-3: 320ms;
+
+  --shadow-float: 0 24px 60px -12px oklch(0 0 0 / 0.7), var(--spec-hi);
+}
+
+/* Squircle corners where the engine supports them; the radius is bumped
+   because a superellipse reads tighter than a circle of the same radius. */
+@supports (corner-shape: squircle) {
+  html[data-corners="squircle"] {
+    --r-1: 7px; --r-2: 10px; --r-3: 13px; --r-4: 16px;
+  }
+  html[data-corners="squircle"] :is(.btn, .card, .home-card, .nav-item, .nav-indicator, .sidebar, .ws-explorer,
+    .editor-shell, .output-panel, .ws-act-btn, .ws-launch-btn, .seg, .seg .seg-thumb,
+    .switch, .dialog, .palette, .toast, .home-item-row, .home-account-badge,
+    .icon-btn, .search, input[type="text"], input[type="search"], textarea, .chip, .badge, .menu) {
+    corner-shape: squircle;
+  }
+}
+html[data-corners="sharp"] { --r-1: 2px; --r-2: 3px; --r-3: 5px; --r-4: 7px; }
+
+/* ---------- base ---------- */
+
+html, body { background: var(--bg-0); }
+.titlebar, .app { position: relative; z-index: 1; }
+::selection { background: oklch(var(--ac-l) var(--chroma) var(--hue) / 0.35); color: #fff; }
+
+/* Resting panels: one tonal step above the window, hairline edge. */
+.sidebar, .ws-explorer, .editor-shell, .output-panel, .card, .home-card, .dialog, .palette,
+.toast, .menu, .ctx-menu, .tooltip, .home-col, .session {
+  background: var(--glass-bg);
+  border: 0;
+  box-shadow: var(--spec);
+}
+.dialog, .palette, .toast, .menu, .ctx-menu, .tooltip {
+}
+
+/* ---------- shell layout ---------- */
+
+.titlebar { background: transparent; border-bottom: 0; }
+.app {
+  padding: 0 8px 8px;
+  column-gap: 8px;
+  height: calc(100% - var(--tb-h));
+}
+.sidebar { border-radius: var(--r-4); border-right: 0; }
+.sidebar-foot { border-top: 1px solid var(--bd-1); }
+.sidebar .section::after { background: var(--bd-1); }
+main.main, #main { background: transparent; }
+.workspace { background: transparent; gap: 8px; }
+.ws-explorer { border-radius: var(--r-4); border-right: 0 !important; }
+.ws-splitter { width: 0 !important; margin: 0 -4px; z-index: 2; }
+.workspace-main { gap: 8px; }
+.editor-shell, .output-panel { border-radius: var(--r-4); }
+.editor-shell { background: var(--glass-ink); box-shadow: none; }
+.output-panel { background: var(--glass-ink); }
+.editor-bar, .ws-action-bar, .panel-head { background: transparent; border-color: var(--bd-1); }
+.ws-action-bar { border-bottom: 1px solid var(--bd-1); }
+.editor-status { background: transparent; border-color: var(--bd-1); }
+.editor-tab.active { background: oklch(1 0 0 / 0.06); }
+.editor-tab.active::before { background: var(--ac); border-radius: 0 0 2px 2px; box-shadow: none; }
+
+/* ---------- titlebar ---------- */
+
+
+/* ---------- navigation ---------- */
+
+.nav-item {
+  border-radius: var(--r-2);
+  height: 32px;
+  transition: color var(--t-2) var(--ease), background-color var(--t-2) var(--ease), transform var(--spring-t) var(--spring);
+}
+.nav-item:hover { background: oklch(1 0 0 / 0.045); }
+.nav-item:active { transform: scale(0.97); transition-duration: 90ms; }
+.nav-item .ic { transition: color var(--t-2) var(--ease), transform var(--spring-t) var(--spring); }
+.nav-item.active .ic { color: var(--ac-tx); }
+
+/* The pill is moved by spring.js; CSS transitions would fight it. */
+.nav-indicator {
+  transition: none;
+  border-radius: var(--r-2);
+  background: oklch(1 0 0 / 0.075);
+  box-shadow: var(--spec-hi);
+}
+.nav-indicator::before {
+  left: -5px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px;
+  background: var(--ac);
+  box-shadow: none;
+}
+
+/* Icon personalities: each nav icon moves its own way on hover. */
+
+.session { border-radius: var(--r-3); }
+.session-state .led, .lat-dot { border-radius: 50%; }
+.identity { border-radius: var(--r-2); }
+.avatar { border-radius: 50%; background: var(--ac-bg); border: 0; box-shadow: inset 0 0 0 1px var(--ac-bd); }
+
+/* ---------- pages ---------- */
+
+/* Inactive pages stay rendered but skipped (content-visibility), so
+   switching back costs almost nothing; display:none threw away layout and
+   paint and rebuilt it on every visit (200+ ms for Script Hub).
+   The entrance is opacity + a small slide with no overshoot and no scale:
+   scaling re-rasterizes text every frame and overshoot reads as a wobble. */
+.page { display: flex; content-visibility: hidden; visibility: hidden; pointer-events: none; }
+.page.active, .page.leaving { content-visibility: visible; visibility: visible; pointer-events: auto; }
+/* No page animation at all. Pages are translucent glass: any fade lets the
+   background light through mid-switch, which reads as a pale flicker, and
+   any slide reads as the content jumping. Since a switch now completes in
+   one frame, the new section is simply there; the sidebar pill carries the
+   motion. This also cancels styles.css's older pageIn on .page.active. */
+.page.active, .page.leaving { animation: none !important; }
+/* Entering page: a short slide from the nav direction plus a fade.
+   Transform and opacity only, so it never repaints the page content. */
+.page.active.entering { animation: page-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+@keyframes page-in { from { opacity: 0; transform: translateX(var(--enter-x, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .page.active.entering { animation: none !important; } }
+@keyframes liquid-in { from { opacity: 0; transform: translateY(6px); } }
+.page-idx { border: 0; background: oklch(1 0 0 / 0.06); box-shadow: var(--spec); border-radius: var(--r-1); }
+
+/* ---------- buttons ---------- */
+
+.btn, .ws-act-btn, .icon-btn, .home-item-row, .tab-add {
+  transition: background-color var(--t-2) var(--ease), box-shadow var(--t-2) var(--ease),
+              color var(--t-2) var(--ease), transform var(--spring-t) var(--spring);
+}
+.btn:active:not(:disabled):active, .ws-act-btn:active, .icon-btn:active,
+.home-item-row:active, .tab-add:active, .ws-launch-btn:active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+}
+
+.btn {
+  border: 0; border-radius: var(--r-2);
+  background: oklch(1 0 0 / 0.06);
+  box-shadow: var(--spec);
+  overflow: hidden; isolation: isolate;
+}
+.btn:hover:not(:disabled) { background: oklch(1 0 0 / 0.09); box-shadow: var(--spec-hi); }
+
+
+.btn.primary, .ws-launch-btn {
+  background: var(--ac) !important;
+  color: var(--ac-ink) !important;
+  border: 0 !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+.btn.primary:hover:not(:disabled), .ws-launch-btn:hover:hover {
+  background: var(--ac-hi) !important;
+  color: var(--ac-ink) !important;
+}
+.ws-launch-btn .ic .ic { color: var(--ac-ink); fill: currentColor; }
+.ws-launch-btn { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--r-2); }
+
+
+.ws-act-btn { border-radius: var(--r-1); color: var(--tx-2); }
+.ws-act-btn:hover { background: oklch(1 0 0 / 0.07); color: var(--tx-1); }
+.ws-act-btn .ic { transition: transform var(--spring-t) var(--spring); }
+#btn-execute .ic { color: var(--ac-tx); }
+
+.win-controls button { transition: background-color var(--t-2) var(--ease), color var(--t-2) var(--ease); }
+
+/* ---------- controls ---------- */
+
+/* Switch: a liquid capsule. The knob stretches while pressed, like a drop
+   about to move, then springs across. */
+.switch {
+  width: 36px; height: 20px; border: 0; border-radius: 999px;
+  background: oklch(1 0 0 / 0.10);
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.35), var(--spec);
+  transition: background-color var(--t-3) var(--ease), box-shadow var(--t-3) var(--ease);
+}
+.switch .knob {
+  top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 999px;
+  background: oklch(0.92 0.005 var(--hue));
+  box-shadow: 0 2px 6px oklch(0 0 0 / 0.4), inset 0 -1px 0 oklch(0 0 0 / 0.12);
+  transition: transform var(--spring-t) var(--spring), width var(--spring-t) var(--spring), background-color var(--t-2) var(--ease);
+}
+.switch:hover .knob { background: #fff; }
+.switch:active .knob { width: 21px; transition-duration: 160ms; }
+.switch.on { background: var(--ac); box-shadow: none; }
+/* On a near-white accent the knob goes dark so the on state stays visible. */
+.switch.on .knob { transform: translateX(16px); background: oklch(calc(1 - var(--ac-bright) * 0.84) 0 0); }
+.switch.on:active .knob { transform: translateX(11px); }
+
+.seg {
+  border: 0; border-radius: var(--r-2);
+  background: oklch(0 0 0 / 0.25);
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.35), var(--spec);
+  padding: 3px;
+}
+.seg button { border-radius: var(--r-1); height: 24px; transition: color var(--t-2) var(--ease); }
+.seg .seg-thumb {
+  transition: none; /* spring.js */
+  top: 3px; height: calc(100% - 6px);
+  border-radius: var(--r-1);
+  background: oklch(1 0 0 / 0.11);
+  box-shadow: var(--spec-hi), 0 2px 8px oklch(0 0 0 / 0.35);
+}
+
+.slider { height: 20px; }
+.slider::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--ac) var(--p), oklch(1 0 0 / 0.12) var(--p));
+}
+.slider::-webkit-slider-thumb {
+  width: 16px; height: 16px; margin-top: -6px; border-radius: 50%;
+  background: #fff; border: 0;
+  box-shadow: 0 2px 6px oklch(0 0 0 / 0.45), 0 0 0 1px oklch(0 0 0 / 0.08);
+  transition: transform var(--spring-t) var(--spring);
+}
+.slider:hover::-webkit-slider-thumb { transform: scale(1.12); }
+.slider:active::-webkit-slider-thumb { transform: scale(1.25); box-shadow: 0 2px 8px oklch(0 0 0 / 0.5); }
+.slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px oklch(var(--ac-l) var(--chroma) var(--hue) / 0.5); }
+.slider:disabled { opacity: 0.4; }
+
+input[type="text"], input[type="search"], input[type="password"], textarea, .search {
+  border-radius: var(--r-2);
+}
+.search, .exp-search {
+  background: oklch(0 0 0 / 0.22); border: 0;
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), var(--spec);
+  transition: box-shadow var(--t-2) var(--ease);
+}
+.search:focus-within { box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 2px oklch(var(--ac-l) var(--chroma) var(--hue) / 0.45); }
+
+:focus-visible { outline: 2px solid oklch(0.72 var(--chroma) var(--hue) / 0.75); outline-offset: 2px; }
+
+/* ---------- cards, settings ---------- */
+
+.card { border-radius: var(--r-4); }
+.setting-row { border-color: var(--bd-1) !important; }
+
+
+/* ---------- overlays ---------- */
+
+.dialog, .palette { border-radius: var(--r-4); box-shadow: var(--shadow-float); background: var(--surface-pop); }
+.overlay, .palette-overlay { background: oklch(0.05 0.01 var(--hue) / 0.45);   }
+.dialog, .palette { animation: pop-in 160ms var(--ease) both; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(4px); } }
+.toast { border-radius: var(--r-3); background: var(--surface-pop); box-shadow: var(--shadow-float); }
+.toast::before { left: 6px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; }
+.menu, .ctx-menu { border-radius: var(--r-3); box-shadow: var(--shadow-float); background: var(--surface-pop); }
+.tooltip { border-radius: var(--r-1); background: var(--surface-pop); }
+
+/* ---------- scrollbars ---------- */
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: oklch(1 0 0 / 0.10); border-radius: 10px;
+  border: 3px solid transparent; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: oklch(1 0 0 / 0.20); border: 3px solid transparent; background-clip: padding-box; }
+
+/* ---------- home ---------- */
+
+.home-dashboard {
+  background: transparent;
+  padding: 28px 32px 24px;
+  gap: 18px;
+}
+.home-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 4px 4px 6px;
+}
+.hero-copy { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.hero-greet {
+  font: 500 11px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ac-tx);
+}
+.home-title {
+  font-size: clamp(24px, 3.2vw, 34px); font-weight: 650; letter-spacing: -0.025em; line-height: 1.1;
+  color: var(--tx-1); margin: 0;
+}
+.home-title.swap { animation: title-swap 520ms var(--spring) both; }
+@keyframes title-swap { from { opacity: 0; transform: translateY(8px); filter: blur(5px); } }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+
+.home-account-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 28px; padding: 0 12px; flex-direction: row;
+  border-radius: 999px; border: 0;
+  background: oklch(1 0 0 / 0.05); box-shadow: var(--spec);
+  font: 500 12px/1 var(--font-sans); color: var(--tx-2);
+}
+.home-account-badge .ic { width: 13px; height: 13px; color: var(--tx-3); }
+.home-account-badge .hab-val { font: 500 12px/1 var(--font-sans); color: var(--tx-1); }
+.home-account-badge .hab-val.soon { color: var(--warn); }
+.home-account-badge .hab-val.ended { color: var(--err); }
+/* Byte's mark on a plain tile; the hero text carries the session state. */
+.hero-orb {
+  flex-shrink: 0; width: 64px; height: 64px; display: grid; place-items: center;
+  border-radius: var(--r-3); background: var(--bg-3); box-shadow: var(--spec);
+}
+.hero-orb img { width: 30px; height: 30px; object-fit: contain; }
+
+.home-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.home-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 16px 16px 14px;
+  border-radius: var(--r-4);
+  isolation: isolate;
+  transition: transform var(--t-3) var(--ease), box-shadow var(--t-3) var(--ease), background-color var(--t-3) var(--ease);
+}
+.home-card:hover { background: var(--glass-bg2); box-shadow: var(--spec-hi); border-color: transparent; }
+.home-card:active { transform: translateY(0) scale(0.98); transition-duration: 100ms; }
+.hcard-icon {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: var(--r-3);
+  display: grid; place-items: center;
+  background: oklch(1 0 0 / 0.06); box-shadow: var(--spec);
+  color: var(--tx-1);
+  transition: transform var(--spring-t) var(--spring), background-color var(--t-3) var(--ease), color var(--t-3) var(--ease);
+}
+.hcard-icon .ic { width: 18px; height: 18px; }
+.hcard-content { flex: 1; min-width: 0; }
+.hcard-title { font-size: 14px; font-weight: 600; color: var(--tx-1); margin: 0 0 3px; }
+.hcard-desc { font-size: 12px; color: var(--tx-3); margin: 0; }
+.hcard-go {
+  width: 14px; height: 14px; color: var(--tx-4); transform: translateX(-4px); opacity: 0;
+  transition: transform var(--spring-t) var(--spring), opacity var(--t-2) var(--ease);
+}
+.home-card:hover .hcard-go { opacity: 1; transform: translateX(0); color: var(--tx-2); }
+
+
+.home-footer-grid { gap: 12px; margin-top: 0; }
+.home-col { border-radius: var(--r-4); padding: 14px 10px 10px; gap: 6px; }
+.home-col-title {
+  font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--tx-4); padding: 0 8px 4px;
+}
+.home-item-row { border-radius: var(--r-2); }
+.home-item-row:hover { background: oklch(1 0 0 / 0.06); }
+
+@container main (max-width: 640px) {
+  .hero-orb { display: none; }
+  .home-cards-grid, .home-footer-grid { grid-template-columns: 1fr; }
+}
+
+/* Entrance: home pieces rise in sequence once, when the app is revealed. */
+html.app-enter .home-hero, html.app-enter .home-card, html.app-enter .home-col {
+  animation: liquid-in 640ms var(--spring) both;
+}
+html.app-enter .home-card:nth-child(1) { animation-delay: 60ms; }
+html.app-enter .home-card:nth-child(2) { animation-delay: 100ms; }
+html.app-enter .home-card:nth-child(3) { animation-delay: 140ms; }
+html.app-enter .home-card:nth-child(4) { animation-delay: 180ms; }
+html.app-enter .home-col { animation-delay: 220ms; }
+
+/* ---------- reduced motion: keep the look, drop the movement ---------- */
+
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *, html:not([data-motion="full"]) *::before, html:not([data-motion="full"]) *::after {
+    animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* ---------- other pages: same floating-glass grammar as the workspace ---------- */
+
+.page[data-page="library"], .page[data-page="versions"] { padding: 0; }
+.sh-container, .ver-container { gap: 8px; background: transparent !important; }
+.sh-container, .ver-layout { display: flex; gap: 8px; }
+.sh-sidebar, .ver-sidebar {
+  background: var(--glass-bg) !important; border-right: 0 !important;
+  border-radius: var(--r-4); box-shadow: var(--spec);
+}
+.sh-main, .ver-main-content {
+  background: var(--glass-ink) !important; border-radius: var(--r-4); box-shadow: var(--spec);
+}
+.sh-search-wrap, .ver-search input, .exp-search input, .vib-input-row input {
+  background: oklch(0 0 0 / 0.22) !important; border-color: transparent !important;
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), var(--spec);
+  border-radius: var(--r-2);
+}
+.sh-card {
+  background: var(--glass-bg2); border: 0; box-shadow: var(--spec);
+  border-radius: var(--r-3);
+  transition: transform var(--t-3) var(--ease), box-shadow var(--t-3) var(--ease);
+  content-visibility: auto; contain-intrinsic-size: auto 170px;
+}
+.sh-card:hover { box-shadow: var(--spec-hi); }
+.sh-card:active { transform: scale(0.98); transition-duration: 100ms; }
+.sh-card-thumb, .sh-card-thumb img.sh-thumb-img { background: oklch(1 0 0 / 0.04); }
+.ver-install-box, .vcard-row { background: var(--glass-bg2); border: 0 !important; box-shadow: var(--spec); border-radius: var(--r-3); }
+.vcard-app-icon { background: oklch(1 0 0 / 0.06); border-radius: var(--r-2); }
+.ver-pill-tab:hover, .ver-pill-tab.active, .exp-leaf:hover, .mb-item:hover, .mb-item.active { background: oklch(1 0 0 / 0.07); }
+.service-overlay .svc-card { background: var(--surface-pop); border: 0; box-shadow: var(--shadow-float); border-radius: var(--r-4); }
+
+/* Monaco's floating widgets follow the glass too. */
+.monaco-editor .suggest-widget, .monaco-editor .suggest-widget .details, .monaco-editor .monaco-hover {
+  background-color: var(--surface-pop) !important;
+  border-radius: var(--r-2) !important; box-shadow: var(--shadow-float) !important;
+}
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row.focused { background-color: oklch(var(--ac-l) var(--chroma) var(--hue) / 0.22) !important; }
+
+/* ---------- sign-in gate ---------- */
+
+.gate { background: transparent; }
+.signin-container {
+  background: var(--surface-pop); border-radius: var(--r-4); box-shadow: var(--shadow-float);
+  animation: pop-in 160ms var(--ease) both;
+}
+.signin-input-wrap, .signin-input-wrap:focus-within {
+  background: oklch(0 0 0 / 0.24); border-color: transparent;
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), var(--spec);
+  border-radius: var(--r-2);
+}
+.signin-input-wrap:focus-within { box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 2px oklch(var(--ac-l) var(--chroma) var(--hue) / 0.5); }
+.signin-status { background: oklch(1 0 0 / 0.05); border: 0; box-shadow: var(--spec); border-radius: var(--r-2); }
+.signin-logo { filter: none; }
+
+/* Card footer: stats give way so the actions always fit. */
+.sh-card-stats { min-width: 0; overflow: hidden; white-space: nowrap; }
+.sh-card-actions { flex-shrink: 0; }
+.sh-act-btn { border: 0; background: oklch(1 0 0 / 0.06); box-shadow: var(--spec); border-radius: var(--r-1); transition: background-color var(--t-2) var(--ease), transform var(--spring-t) var(--spring); }
+.sh-act-btn:hover { background: var(--ac); color: var(--ac-ink); }
+.sh-act-btn:active { transform: scale(0.9); transition-duration: 90ms; }
+
+/* Skeletons: a faint neutral sweep while loading. */
+.sh-card-thumb[style*="pulse"], .skeleton {
+  background: linear-gradient(100deg, oklch(1 0 0 / 0.03) 30%, oklch(1 0 0 / 0.06) 50%, oklch(1 0 0 / 0.03) 70%) !important;
+  background-size: 300% 100% !important;
+  animation: liquid-sweep 1.6s var(--ease) infinite !important;
+}
+@keyframes liquid-sweep { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Versions: the launch action is the page's primary action. */
+.vcard-launch-btn {
+  background: var(--ac) !important; color: var(--ac-ink) !important;
+  border-radius: var(--r-2);
+  box-shadow: none;
+}
+.vcard-launch-btn:hover:not(:disabled) { background: var(--ac-hi) !important; }
+.vcard-launch-btn .ic { color: var(--ac-ink); }
+
+/* Accounts */
+.acc-card {
+  background: var(--glass-bg2); border: 0; box-shadow: var(--spec); border-radius: var(--r-3);
+  transition: box-shadow var(--t-3) var(--ease), transform var(--spring-t) var(--spring);
+}
+.acc-card:hover { box-shadow: var(--spec-hi); }
+.acc-avatar { border-radius: 50%; }
+.acc-pill { border-radius: 999px; }
+
+/* Text fields: recessed glass, accent ring on focus. */
+input[type="text"], input[type="password"], input[type="search"], input[type="number"], textarea {
+  background: oklch(0 0 0 / 0.22);
+  border-color: transparent;
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), var(--spec);
+  border-radius: var(--r-2);
+  transition: box-shadow var(--t-2) var(--ease), background-color var(--t-2) var(--ease);
+}
+input[type="text"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="number"]:focus, textarea:focus {
+  outline: none;
+  box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 2px oklch(var(--ac-l) var(--chroma) var(--hue) / 0.5);
+}
+#monaco-host textarea, .monaco-editor textarea { box-shadow: none !important; background: transparent !important; }
+
+/* Inputs that live inside a bar (palette, search wraps) stay flush with it. */
+.palette input, .search input, .exp-search input, .sh-search-wrap input {
+  background: transparent !important; box-shadow: none !important; border: 0 !important;
+}
+.palette-input-wrap, .palette .pal-search { border-color: var(--bd-1) !important; }
+
+/* ---------- command palette: alive under the cursor ---------- */
+.pal-item {
+  position: relative;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.pal-item .pi-ic {
+  border: 0; background: oklch(1 0 0 / 0.06); box-shadow: var(--spec);
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), transform 260ms var(--ease);
+}
+.pal-item .pi-title { transition: transform 220ms var(--ease); }
+.pal-item.active {
+  background: oklch(1 0 0 / 0.07);
+  box-shadow: var(--spec-hi);
+  color: var(--tx-1);
+}
+.pal-item.active::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
+  background: var(--ac); box-shadow: none;
+}
+.pal-item.active .pi-ic { background: var(--ac); color: var(--ac-ink); }
+.pal-item.active .pi-title { transform: translateX(3px); }
+
+/* Page headings: title over subtitle, no index badge. */
+.page-head .heading { display: flex; flex-direction: column; gap: 3px; }
+.page-idx { display: none; }
+
+/* Heading column: left-aligned (styles.css centred it for its old grid). */
+.page-head .heading { align-items: flex-start; }
+
+/* Settings > Pointer light off */
+
+/* Text fields: on focus the accent ring blooms in and settles, the field
+   lifts a touch. One short motion, no lingering effects. */
+input[type="text"]:focus, input[type="password"]:focus, input[type="search"]:focus, input[type="number"]:focus, textarea:focus {
+  background: oklch(0 0 0 / 0.30);
+  animation: field-focus 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.search:focus-within, .exp-search:focus-within, .acc-search:focus-within, .sh-search-wrap:focus-within, .signin-input-wrap:focus-within {
+  animation: field-focus 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes field-focus {
+  from { box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 6px oklch(var(--ac-l) var(--chroma) var(--hue) / 0.18); }
+  to   { box-shadow: inset 0 1px 2px oklch(0 0 0 / 0.3), 0 0 0 2px oklch(var(--ac-l) var(--chroma) var(--hue) / 0.5); }
+}
+
+/* ---------- Script Hub discovery feel ---------- */
+.reveal-root .sh-card:not(.in) { opacity: 0; transform: translateY(14px); }
+.reveal-root .sh-card.in {
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1), transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow var(--t-3) var(--ease);
+}
+.sh-card-thumb { overflow: hidden; }
+.sh-thumb-img { opacity: 0; transition: opacity 360ms var(--ease), transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.sh-thumb-img.loaded { opacity: 1; }
+html[data-motion="reduced"] .reveal-root .sh-card:not(.in) { opacity: 1; transform: none; }
+
+/* ---------- right-click menu ---------- */
+.ctx-menu {
+  min-width: 210px; padding: 5px; border: 0 !important;
+  border-radius: var(--r-3);
+  background: var(--surface-pop) !important;
+  box-shadow: var(--shadow-float);
+  transform-origin: top left;
+}
+.ctx-menu:not([hidden]) { animation: ctx-in 170ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes ctx-in { from { opacity: 0; transform: translateY(-2px); } }
+.ctx-item {
+  position: relative; height: 32px; padding: 0 10px; gap: 10px;
+  border-radius: var(--r-2); font-size: 13px; color: var(--tx-2);
+  transition: background-color 110ms var(--ease), color 110ms var(--ease);
+}
+.ctx-item .ic { transition: color 110ms var(--ease), transform 200ms var(--ease); }
+.ctx-item.active, .ctx-item:hover:not(:disabled) { background: oklch(1 0 0 / 0.08) !important; color: var(--tx-1); }
+.ctx-item.active::before, .ctx-item:hover:not(:disabled)::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--ac);
+}
+.ctx-item:hover:not(:disabled) .ic { color: var(--ac-tx); }
+.ctx-item.danger:hover::before { background: var(--err); }
+.ctx-item.danger:hover { background: oklch(0.63 0.2 25 / 0.12) !important; }
+.ctx-sep { margin: 5px 8px; background: var(--bd-1); }
+
+/* ---------- checkboxes: a Byte check, not the browser default ---------- */
+input[type="checkbox"].sh-checkbox, .acc-sel input, .acc-check-all input {
+  -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; margin: 0; border-radius: 6px; cursor: pointer;
+  background: oklch(1 0 0 / 0.06); box-shadow: inset 0 0 0 1.5px oklch(1 0 0 / 0.22);
+  display: inline-grid; place-items: center;
+  transition: background-color 140ms var(--ease), box-shadow 140ms var(--ease), transform 160ms var(--ease);
+}
+.acc-sel input:hover, .acc-check-all input:hover { box-shadow: inset 0 0 0 1.5px oklch(1 0 0 / 0.4); }
+.acc-sel input::after, .acc-check-all input::after {
+  content: ""; width: 9px; height: 5px; margin-top: -2px;
+  border: solid var(--ac-ink); border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.acc-sel input:checked, .acc-check-all input:checked, .acc-check-all input:indeterminate {
+  background: var(--ac); box-shadow: none;
+}
+.acc-sel input:checked::after, .acc-check-all input:checked::after { transform: rotate(-45deg) scale(1); }
+.acc-check-all input:indeterminate::after { width: 8px; height: 0; margin: 0; border-width: 0 0 2px 0; transform: none; }
+.acc-sel input:active, .acc-check-all input:active { transform: scale(0.88); }
+.acc-check-all { background: transparent !important; box-shadow: none !important; width: 26px; }
+
+/* Custom look (customstyle.js): a user image replaces the live canvas. */
+html.user-bg body { background: transparent; }
+html.user-bg {
+  --glass-a:   calc(0.86 - var(--glass) * 0.46);
+  --glass-bg:  oklch(0.16 calc(var(--chroma) * 0.12) var(--hue) / var(--glass-a));
+  --glass-bg2: oklch(0.20 calc(var(--chroma) * 0.12) var(--hue) / calc(var(--glass-a) + 0.06));
+  --glass-ink: oklch(0.10 calc(var(--chroma) * 0.10) var(--hue) / calc(var(--glass-a) + 0.10));
+}
+html.user-bg {
+  background:
+    linear-gradient(oklch(0 0 0 / var(--user-bg-dim, 0.4)), oklch(0 0 0 / var(--user-bg-dim, 0.4))),
+    var(--user-bg) center / cover no-repeat fixed,
+    oklch(0.13 0.02 var(--hue));
+}
+.cs-actions { display: flex; align-items: center; gap: 8px; }
+#cs-file-name, #cs-bg-name { color: var(--tx-2); }
+
+/* Lucide icons sit on a 24px grid; their stroke is set for that grid. */
+.ic.lc { stroke-width: 2; }
+.win-controls button .ic.lc { width: 14px; height: 14px; stroke-width: 1.5; }
+
+
+/* The editor has no frame of its own: no focus outline around Monaco. */
+.monaco-editor, .monaco-editor:focus, .monaco-editor:focus-within, .monaco-editor .inputarea:focus { outline: none !important; }
+
+/* ---------- top navigation ----------
+   Pages live in the title bar as an icon row, centred; the page itself
+   takes the full width, so the Workspace panel sits at the left edge. */
+.app { grid-template-columns: minmax(0, 1fr) !important; }
+.titlebar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; }
+.tb-left { justify-self: start; }
+.tb-right { justify-self: end; margin-left: 0; gap: 6px; }
+
+.topnav {
+  -webkit-app-region: no-drag;
+  position: relative; display: flex; align-items: center; gap: 2px;
+  padding: 3px; border-radius: var(--r-3);
+  background: oklch(1 0 0 / 0.04); box-shadow: var(--spec);
+}
+.topnav .nav-item {
+  position: relative; z-index: 1;
+  width: 42px; height: 32px; margin: 0; padding: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: var(--r-2); background: transparent;
+  color: var(--tx-3); cursor: pointer;
+  transition: color var(--t-1) var(--ease), background-color var(--t-1) var(--ease);
+}
+.topnav .nav-item .ic {
+  width: 19px; height: 19px; stroke-width: 1.7;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.topnav .nav-item { color: oklch(0.70 0 0) !important; }
+.topnav .nav-item:hover { color: oklch(0.92 0 0) !important; background: oklch(1 0 0 / 0.05); }
+.topnav .nav-item.active { color: #fff !important; background: transparent; }
+/* Press: the icon dips, then springs back on release. */
+.topnav .nav-item:active .ic { transform: scale(0.84); transition-duration: 90ms; }
+.topnav .nav-item:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
+.topnav .nav-indicator {
+  position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; right: auto;
+  height: auto; width: var(--gw, 42px);
+  transform: translateX(var(--gx, 0px));
+  border-radius: var(--r-2);
+  /* the selected page: a clearly brighter plate with a crisp hairline */
+  background: oklch(1 0 0 / 0.17);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.12), 0 1px 2px oklch(0 0 0 / 0.35);
+  transition: none;
+}
+.topnav .nav-indicator::before { display: none; }
+.topnav-sep { width: 1px; height: 16px; margin: 0 4px; background: var(--bd-2); }
+
+/* account: avatar only; the menu it opens says who is signed in */
+.tb-right .identity {
+  -webkit-app-region: no-drag;
+  flex: none; width: 28px; height: 28px; padding: 0; min-width: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer;
+}
+.tb-right .identity .avatar { width: 24px; height: 24px; font-size: 11px; }
+.tb-right .identity:hover .avatar { box-shadow: 0 0 0 2px var(--bd-3); }
+
+/* window controls: compact squares, neutral hover; close only tints red */
+.win-controls { align-items: center; gap: 2px; padding-right: 6px; }
+.win-controls button {
+  width: 34px; height: 28px; border-radius: var(--r-2);
+  color: var(--tx-3);
+}
+.win-controls button .ic.lc { width: 15px; height: 15px; stroke-width: 1.75; }
+.win-controls button:hover { background: oklch(1 0 0 / 0.08); color: var(--tx-1); }
+.win-controls button:active { background: oklch(1 0 0 / 0.12); }
+.win-controls button.close:hover { background: oklch(0.62 0.2 25 / 0.16) !important; color: oklch(0.74 0.17 25) !important; }
+.win-controls button.close:active { background: oklch(0.62 0.2 25 / 0.26) !important; color: oklch(0.80 0.15 25) !important; }
+
+/* Byte's mark is drawn as a plain white glyph: no tile, no colour. */
+.brand-logo img, .hero-orb img, .wl-mark img, .signin-logo { filter: brightness(0) invert(1); }
+.hero-orb, .wl-mark { background: none !important; box-shadow: none !important; }
+.hero-orb img { width: 40px; height: 40px; }
+.wl-mark img { width: 64px; height: 64px; }
+
+
+/* Discord picture sits over the initial; if it fails the initial shows. */
+.avatar { position: relative; overflow: hidden; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* Memory backdrop (databg.js): fixed behind everything, faded toward the
+   centre so the middle of the window stays calm. */
+#data-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-size: 100% 100%; background-repeat: no-repeat;
+  /* its own compositor layer: painted once, never repainted with the UI */
+  will-change: transform; contain: strict;
+}
+html.user-bg #data-bg { display: none; }
+/* The title bar stays solid so the nav never sits on top of the texture. */
+.titlebar { background: var(--bg-0); position: relative; z-index: 2; }
+
+/* ==========================================================================
+   Sign-in screen. One system for every panel (sign in, register steps):
+   a single raised card over the memory backdrop, quiet fields, one primary
+   action in the accent, everything else secondary. #license-gate scopes
+   it above the older gate rules in styles.css.
+   ========================================================================== */
+#license-gate {
+  position: fixed; inset: 0; z-index: 270;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--tb-h) + 16px) 24px 24px; overflow-y: auto;
+  background: oklch(0.06 0 0 / 0.72);
+}
+#license-gate[hidden] { display: none; }
+/* While signing in the title bar holds only the window controls. */
+html.cover-on .topnav, html.cover-on .tb-right .identity { display: none !important; }
+html.cover-on .titlebar { background: transparent !important; }
+
+#license-gate .signin-container {
+  width: 380px; max-width: 100%; margin: auto;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 28px 28px 22px;
+  background: var(--surface-pop); border-radius: var(--r-4);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08), 0 24px 60px -20px oklch(0 0 0 / 0.8);
+}
+#license-gate .signin-logo-wrap { display: flex; justify-content: center; margin: 0 0 14px; }
+#license-gate .signin-logo { width: 36px; height: 36px; object-fit: contain; filter: brightness(0) invert(1); }
+#license-gate .signin-title { margin: 0; text-align: center; font: 600 20px/1.2 var(--font-sans); letter-spacing: -0.015em; color: var(--tx-1); }
+#license-gate .signin-sub { margin: 6px 0 20px; text-align: center; font-size: 13px; line-height: 1.5; color: var(--tx-3); }
+#license-gate .signin-form { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+#license-gate .signin-field { display: flex; flex-direction: column; gap: 6px; }
+#license-gate .signin-label { font: 500 12px/1 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--tx-2); }
+
+#license-gate .signin-input-wrap {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-2);
+  background: oklch(0 0 0 / 0.28); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  transition: box-shadow var(--t-1) var(--ease);
+}
+#license-gate .signin-input-wrap:focus-within { box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.28); }
+#license-gate .signin-input-wrap .ic.lead { width: 15px; height: 15px; color: var(--tx-3); flex-shrink: 0; }
+#license-gate .signin-input-wrap input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; margin: 0;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; outline: none;
+  font: 400 13.5px/1 var(--font-sans); color: var(--tx-1);
+}
+#license-gate .signin-input-wrap input::placeholder { color: var(--tx-4); }
+#license-gate .btn-toggle-eye {
+  display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px;
+  border: 0; border-radius: var(--r-1); background: transparent; color: var(--tx-3); cursor: pointer;
+}
+#license-gate .btn-toggle-eye:hover { background: oklch(1 0 0 / 0.06); color: var(--tx-1); }
+#license-gate .btn-toggle-eye .ic { width: 15px; height: 15px; }
+
+#license-gate .signin-submit-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 40px; margin: 0; padding: 0 14px; border: 0; border-radius: var(--r-2);
+  font: 600 13.5px/1 var(--font-sans); cursor: pointer;
+  background: var(--ac); color: var(--ac-ink); box-shadow: none;
+  transition: background-color var(--t-1) var(--ease), transform 120ms var(--ease);
+}
+#license-gate .signin-submit-btn:hover:not(:disabled) { background: var(--ac-hi); }
+#license-gate .signin-submit-btn:active:not(:disabled) { transform: scale(0.985); }
+#license-gate .signin-submit-btn:disabled { opacity: 0.55; cursor: default; }
+#license-gate .signin-submit-btn .ic.lead { width: 15px; height: 15px; }
+/* Discord and the free key are secondary: same shape, quiet surface. */
+#license-gate .signin-discord-btn, #license-gate .signin-getkey-btn {
+  background: oklch(1 0 0 / 0.06); color: var(--tx-1);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+#license-gate .signin-discord-btn:hover:not(:disabled), #license-gate .signin-getkey-btn:hover:not(:disabled) { background: oklch(1 0 0 / 0.10); }
+
+#license-gate .signin-divider { display: flex; align-items: center; gap: 10px; margin: 2px 0; font: 500 11px/1 var(--font-sans); color: var(--tx-4); text-transform: uppercase; letter-spacing: 0.08em; }
+#license-gate .signin-divider::before, #license-gate .signin-divider::after { content: ""; flex: 1; height: 1px; background: oklch(1 0 0 / 0.08); }
+#license-gate .signin-divider span { padding: 0; background: none; }
+
+#license-gate .signin-status {
+  display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px;
+  border: 0; border-radius: var(--r-2); background: oklch(1 0 0 / 0.04);
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.06);
+  font-size: 12.5px; line-height: 1.45; color: var(--tx-2);
+}
+#license-gate .signin-status[hidden] { display: none; }
+#license-gate .signin-status .sl-dot { width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; flex-shrink: 0; background: var(--tx-3); box-shadow: none; }
+
+#license-gate .signin-actions { display: flex; justify-content: center; gap: 4px; margin-top: 4px; }
+#license-gate .signin-sec-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px;
+  border: 0; border-radius: var(--r-2); background: transparent; box-shadow: none;
+  font: 500 12.5px/1 var(--font-sans); color: var(--tx-3); cursor: pointer;
+}
+#license-gate .signin-sec-btn:hover { background: oklch(1 0 0 / 0.06); color: var(--tx-1); }
+#license-gate .signin-sec-btn .ic { width: 14px; height: 14px; }
+#license-gate .signin-status.err { color: oklch(0.82 0.08 25); }
+#license-gate .signin-status.err .sl-dot { background: var(--err); }
+#license-gate .signin-status.ok .sl-dot { background: var(--ok); }
+/* Signed out: the app is not shown at all, only the backdrop and the card. */
+html.cover-on .app { opacity: 0; pointer-events: none; }
+#license-gate { background: transparent; }
+#license-gate .signin-logo-wrap { width: 100%; }
+#license-gate .signin-logo { display: block; margin: 0 auto; }
+#license-gate .signin-submit-btn .ic { color: currentColor; opacity: 1; }
+
+/* ==========================================================================
+   Settings: a short category list on the left, one category on the right.
+   ========================================================================== */
+.settings-layout { display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 20px; align-items: start; max-width: 1040px; }
+.settings-nav {
+  position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px;
+  padding: 6px; border-radius: var(--r-3); background: var(--glass-bg); box-shadow: var(--spec);
+}
+.sn-item {
+  height: 34px; padding: 0 12px; border: 0; border-radius: var(--r-2);
+  text-align: left; font: 500 13px/1 var(--font-sans); color: var(--tx-3);
+  background: transparent; cursor: pointer;
+  transition: background-color var(--t-1) var(--ease), color var(--t-1) var(--ease);
+}
+.sn-item:hover { color: var(--tx-1); background: oklch(1 0 0 / 0.05); }
+.sn-item.active { color: #fff; background: oklch(1 0 0 / 0.12); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08); }
+.sn-item:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
+
+.settings-sec {
+  padding: 20px 22px 12px; border-radius: var(--r-4);
+  background: var(--glass-bg); box-shadow: var(--spec);
+}
+.settings-sec[hidden] { display: none; }
+.settings-sec.active { animation: ss-in 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes ss-in { from { opacity: 0; transform: translateY(4px); } }
+.ss-title { margin: 0 0 6px; font: 600 17px/1.2 var(--font-sans); letter-spacing: -0.01em; color: var(--tx-1); }
+.ss-sub { margin: 18px 0 2px; font: 600 11px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx-3); }
+/* The five sound toggles sit two to a row instead of five full rows. */
+.rows-compact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.rows-compact .setting-row .desc { display: none; }
+@container main (max-width: 760px) { .settings-layout { grid-template-columns: 1fr; } .settings-nav { position: static; flex-direction: row; flex-wrap: wrap; } }
+.settings-sec .action { display: flex; align-items: center; gap: 8px; }
+
+/* Settings sub-navigation: a sliding plate like the top nav, quieter. */
+.settings-nav { position: relative; }
+.sn-indicator {
+  position: absolute; left: 6px; right: 6px; top: 0; z-index: 0; pointer-events: none;
+  height: var(--gh, 34px); transform: translateY(var(--gy, 0px));
+  border-radius: var(--r-2);
+  background: oklch(1 0 0 / 0.12); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+}
+.sn-item { position: relative; z-index: 1; transition: color var(--t-1) var(--ease), background-color var(--t-1) var(--ease), transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.sn-item.active { background: transparent; box-shadow: none; }
+.sn-item:active { transform: scale(0.97); transition-duration: 80ms; }
+.settings-sec.active { animation: none; }
+.settings-sec.entering { animation: ss-in 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes ss-in { from { opacity: 0; transform: translateY(var(--ss-y, 6px)); } }
+@media (prefers-reduced-motion: reduce) { .settings-sec.entering { animation: none; } }
+
+/* Account picture: skeleton until a real Discord picture has loaded. */
+.avatar { color: transparent; background: oklch(1 0 0 / 0.07); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08); }
+.avatar .av-skel { position: absolute; inset: 0; width: 100%; height: 100%; padding: 18%; fill: oklch(1 0 0 / 0.28); stroke: none; }
+.avatar img { opacity: 0; transition: opacity 220ms var(--ease); }
+.avatar.has-picture img { opacity: 1; }
+.avatar.has-picture .av-skel { display: none; }
+
+/* Menu header row (account menu): picture + name, not interactive. */
+.ctx-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; min-width: 220px; }
+.ctx-head .avatar { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; }
+.ch-text { min-width: 0; }
+.ch-title { font: 600 13px/1.2 var(--font-sans); color: var(--tx-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ch-sub { margin-top: 3px; font: 400 11.5px/1.2 var(--font-sans); color: var(--tx-3); }
+.ctx-item:disabled { opacity: 0.6; cursor: default; }
+/* Menu items: icon then label, left-aligned; shortcuts sit at the right. */
+.ctx-item { justify-content: flex-start; }
+.ctx-item > .kbd, .ctx-item > .ck { margin-left: auto; }

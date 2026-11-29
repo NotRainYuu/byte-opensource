@@ -1,0 +1,27 @@
+---
+title: "Actors"
+description: "Actor discovery, running code in Actor VMs, and message channels."
+icon: "boxes"
+---
+
+## Available functions
+
+<div className="byte-function-directory">
+<CardGroup cols={2}>
+  <Card title="create_comm_channel" href="/reference/actors/create_comm_channel">
+    Creates a message channel that code in an Actor can open by its id.
+  </Card>
+  <Card title="get_comm_channel" href="/reference/actors/get_comm_channel">
+    Returns a channel created with create_comm_channel.
+  </Card>
+  <Card title="getactors" href="/reference/actors/getactors">
+    Lists Actor instances in the game, including unparented ones.
+  </Card>
+  <Card title="isparallel" href="/reference/actors/isparallel">
+    Reports whether the current code is running in parallel.
+  </Card>
+  <Card title="run_on_actor" href="/reference/actors/run_on_actor">
+    Compiles Luau source and starts it in the Lua VM of an Actor.
+  </Card>
+</CardGroup>
+</div>

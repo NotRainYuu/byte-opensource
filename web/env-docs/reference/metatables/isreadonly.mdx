@@ -1,0 +1,38 @@
+---
+title: "isreadonly"
+description: "Reads a table's native readonly flag."
+---
+
+```lua
+isreadonly(value: table): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="value" type="table" required>
+  The table whose readonly flag is queried.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="result" type="boolean">
+  Whether the queried condition holds.
+</ResponseField>
+
+---
+
+## Example
+
+```lua
+print(isreadonly({}))
+```

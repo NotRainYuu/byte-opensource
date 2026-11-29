@@ -1,0 +1,41 @@
+---
+title: "rconsoleinput"
+description: "Returns an empty string without reading console input."
+---
+
+```lua
+rconsoleinput(): string
+```
+
+---
+
+## Aliases
+
+- `consoleinput`
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="result" type="string">
+  The string value returned by this operation.
+</ResponseField>
+
+This compatibility stub ignores all arguments. It does not create, modify, display, or read a console. print and warn write to Roblox's Developer Console (F9); script errors also appear in Byte's Output.
+
+**Related types:** [Console types & behavior](/reference/console/types).
+
+---
+
+## Example
+
+```lua
+local input = rconsoleinput()
+print(input == "")
+```

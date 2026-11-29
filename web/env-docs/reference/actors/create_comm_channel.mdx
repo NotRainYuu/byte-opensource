@@ -1,0 +1,51 @@
+---
+title: "create_comm_channel"
+description: "Creates a message channel that code in an Actor can open by its id."
+---
+
+```lua
+create_comm_channel(): (number, CommChannel)
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="id" type="number">
+  The new channel id.
+</ResponseField>
+
+<ResponseField name="channel" type="CommChannel">
+  The channel table with Event and Fire.
+</ResponseField>
+
+A channel is `{ Event = RBXScriptSignal, Fire = function(self, ...) }`, backed by a BindableEvent named after the id inside gethui().Channels. Ids are consecutive numbers starting at 1 for each environment.
+
+---
+
+## Example
+
+```lua
+local id, channel = create_comm_channel()
+channel.Event:Connect(function(...) print("received", ...) end)
+
+local actor = getactors()[1]
+if actor then
+    run_on_actor(actor, [[
+        local channel = get_comm_channel(...)
+        channel:Fire("hello from the actor")
+    ]], id)
+end
+```

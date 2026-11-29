@@ -1,0 +1,26 @@
+{
+  "name": "byte-mcp",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server bridging Claude to a running Roblox client on Windows.",
+  "bin": {
+    "roblox-mcp": "build/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/index.js",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "koffi": "^2.9.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "esbuild": "^0.25.10",
+    "postject": "^1.0.0-alpha.6",
+    "typescript": "^5.6.2"
+  }
+}

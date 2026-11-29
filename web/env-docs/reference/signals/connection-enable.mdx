@@ -1,0 +1,44 @@
+---
+title: "Connection.Enable"
+description: "Re-enables the native connection."
+---
+
+```lua
+connection:Enable(): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+This function returns no values.
+
+Restores the recorded enabled value, or 1 if the recorded value was zero.
+
+**Related types:** [Signals types & behavior](/reference/signals/types).
+
+---
+
+## Example
+
+```lua
+local event = Instance.new("BindableEvent")
+local listener = event.Event:Connect(function(value) print(value) end)
+local connection = getconnection(event.Event, 1)
+if connection then connection:Enable() end
+task.wait()
+listener:Disconnect()
+event:Destroy()
+```

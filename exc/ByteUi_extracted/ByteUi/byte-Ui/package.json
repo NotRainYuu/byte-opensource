@@ -1,0 +1,12 @@
+{
+  "name": "byte-ui-electron",
+  "version": "1.0.0",
+  "description": "Byte UI Desktop Client via Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.4.11"
+  }
+}

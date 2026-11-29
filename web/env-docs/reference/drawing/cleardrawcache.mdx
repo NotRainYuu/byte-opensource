@@ -1,0 +1,40 @@
+---
+title: "cleardrawcache"
+description: "Removes all drawing objects tracked by Byte."
+---
+
+```lua
+cleardrawcache(): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+This function returns no values.
+
+Global operation, including drawings created by other scripts in this VM. Prefer object:Remove() when cleaning up your own objects.
+
+**Related types:** [Drawing types & behavior](/reference/drawing/types).
+
+---
+
+## Example
+
+```lua
+local text = Drawing.new("Text")
+text.Text = "temporary"
+cleardrawcache()
+```

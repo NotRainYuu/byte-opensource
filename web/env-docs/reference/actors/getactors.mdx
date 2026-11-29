@@ -1,0 +1,40 @@
+---
+title: "getactors"
+description: "Lists Actor instances in the game, including unparented ones."
+---
+
+```lua
+getactors(): {Actor}
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="actors" type="{Actor}">
+  Every Actor found in the game and among unparented instances.
+</ResponseField>
+
+Searches game:GetDescendants() and getnilinstances(). The list is built on each call.
+
+---
+
+## Example
+
+```lua
+for _, actor in ipairs(getactors()) do
+    print(actor:GetFullName())
+end
+```

@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en" data-motion="system" data-sidebar="expanded">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Byte</title>
+<link rel="icon" href="/logo.png" />
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs/editor/editor.main.css" />
+
+<link rel="stylesheet" href="/styles.css?v=20261005a" />
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4l8.3-5.2z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="M5.2 4.6L1.9 8l3.3 3.4M10.8 4.6L14.1 8l-3.3 3.4M9.3 2.8L6.7 13.2"/></symbol>
+  <symbol id="i-inject" viewBox="0 0 16 16"><path d="M8 2.3v6.6M5.3 5L8 2.3 10.7 5"/><rect x="2.3" y="10.2" width="11.4" height="3.6" rx="1"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 16 16"><rect x="3.8" y="3" width="8.4" height="11" rx="1.4"/><path d="M6 3V2.2h4V3M6.2 7.2h3.6M6.2 9.8h2.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.8 4.5h10.4M6 4.5V3h4v1.5M4.8 4.5l.6 8.4c.04.5.5.9 1 .9h3.2c.5 0 .96-.4 1-.9l.6-8.4"/></symbol>
+  <symbol id="i-library" viewBox="0 0 16 16"><path d="M3 2.5h6l3.5 3.5v7.5H3z" stroke-linejoin="round"/><path d="M9 2.5V6h3.5M5.5 9h5M5.5 11.3h3.2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.4"/><path d="M4.6 6.3L6.6 8l-2 1.7M8.3 9.8h3.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 16 16"><path class="fill" d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm4 5.5c0-2.2-1.8-4-4-4s-4 1.8-4 4a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke-width="1.8"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 16 16"><path d="M8 1.5l1.6 3.9 3.9 1.6-3.9 1.6L8 12.5l-1.6-3.9-3.9-1.6 3.9-1.6zM13 11l.7 1.8 1.8.7-1.8.7L13 16l-.7-1.8-1.8-.7 1.8-.7zM3 11l.7 1.8 1.8.7-1.8.7L3 16l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5l-5.3-5.3a3.5 3.5 0 0 1 5-5L8 3.5l.3-.3a3.5 3.5 0 0 1 5 5z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-src-rscripts" viewBox="0 0 16 16"><path class="fill" d="M3 2.5h5.5a3.5 3.5 0 0 1 2.5 5.9L13.5 13.5h-3L8.2 9.5H5.5V13.5H3V2.5zm2.5 2.2v3h3a1.5 1.5 0 0 0 0-3H5.5z"/></symbol>
+  <symbol id="i-src-scriptblox" viewBox="0 0 16 16"><path d="M2.5 4.5L8 1.8l5.5 2.7v7L8 14.2l-5.5-2.7z" stroke-linejoin="round"/><path d="M8 1.8v12.4M2.5 4.5l5.5 3.5 5.5-3.5"/></symbol>
+  <symbol id="i-src-robloxscripts" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" transform="rotate(-15 8 8)" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-src-haxhell" viewBox="0 0 16 16"><path d="M9 1.5L4 9h4l-1 5.5 6-7.5H9z" fill="currentColor"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 16 16"><path class="fill" d="M13.55 3.47A11.46 11.46 0 0 0 10.75 2.6a.05.05 0 0 0-.05.02c-.12.22-.26.5-.36.73a10.75 10.75 0 0 0-3.17 0c-.1-.23-.24-.51-.36-.73a.05.05 0 0 0-.05-.02 11.5 11.5 0 0 0-2.8.87.04.04 0 0 0-.02.02C1.78 6.32 1.28 9.06 1.53 11.77c0 .02.01.03.03.04a11.44 11.44 0 0 0 3.44 1.71.05.05 0 0 0 .05-.02c.27-.36.5-.75.7-1.16a.05.05 0 0 0-.03-.07 7.68 7.68 0 0 1-1.08-.51.05.05 0 0 1 0-.08l.22-.17a.05.05 0 0 1 .05 0c2.27 1.04 4.72 1.04 6.96 0a.05.05 0 0 1 .05 0l.22.17a.05.05 0 0 1 0 .08c-.34.2-.7.37-1.08.51a.05.05 0 0 0-.03.07c.2.4.43.79.7 1.15a.05.05 0 0 0 .05.03 11.4 11.4 0 0 0 3.44-1.71.05.05 0 0 0 .03-.04c.3-3.13-.5-5.85-2.12-8.28a.04.04 0 0 0-.02-.02ZM5.86 10.13c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44s1.29.65 1.28 1.44c0 .8-.57 1.44-1.28 1.44Zm4.28 0c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44.72 0 1.29.65 1.28 1.44 0 .8-.56 1.44-1.28 1.44Z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M7 3.5H3.5A1.5 1.5 0 0 0 2 5v7.5A1.5 1.5 0 0 0 3.5 14H11a1.5 1.5 0 0 0 1.5-1.5V9M10 2h4v4M7.5 8.5L13.8 2.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.2v9.6M3.2 8h9.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></symbol>
+  <symbol id="i-min" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
+  <symbol id="i-max" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 16 16"><rect x="2.8" y="5.4" width="7.8" height="7.8" rx="1"/><path d="M5.4 5.4V3.8c0-.6.4-1 1-1h5.8c.6 0 1 .4 1 1v5.8c0 .6-.4 1-1 1h-1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.4 8.4l3 3 6.2-6.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.3"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S3.8 3.5 8 3.5 14.5 8 14.5 8 12.2 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="1.9"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 16 16"><path d="M2.5 2.5l11 11M6.6 6.7a1.9 1.9 0 0 0 2.7 2.7M4.4 4.9C2.6 6.1 1.5 8 1.5 8s2.3 4.5 6.5 4.5c1.3 0 2.5-.4 3.5-1M7 3.6l1-.1c4.2 0 6.5 4.5 6.5 4.5s-.5 1.1-1.6 2.2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 16 16"><circle cx="5.3" cy="10.7" r="2.9"/><path d="M7.4 8.6L13.4 2.6M11.4 4.6l1.6 1.6M9.9 6.1l1.2 1.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><path class="fill" d="M8 2a3 3 0 0 0-3 3v2H4.2A1.2 1.2 0 0 0 3 8.2v5.6A1.2 1.2 0 0 0 4.2 15h7.6a1.2 1.2 0 0 0 1.2-1.2V8.2A1.2 1.2 0 0 0 11.8 7H11V5a3 3 0 0 0-3-3zm1.6 5H6.4V5a1.6 1.6 0 0 1 3.2 0v2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M8 11.2h.01M6.5 6.2a1.6 1.6 0 0 1 3.1.6c0 1-1.6 1.4-1.6 2.4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 16 16"><path d="M6.2 2.5H3.8c-.7 0-1.3.6-1.3 1.3v8.4c0 .7.6 1.3 1.3 1.3h2.4M10.4 11l3-3-3-3M13.4 8H6"/></symbol>
+  <symbol id="i-update" viewBox="0 0 16 16"><path d="M8 10.2V2.6M5 5.6l3-3 3 3"/><path d="M2.5 10.8v1.9c0 .5.4.8.8.8h9.4c.4 0 .8-.3.8-.8v-1.9"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.2 3.2v3.2H10M2.8 12.8V9.6H6"/><path d="M12.7 6.4A5 5 0 0 0 3.6 5.2M3.3 9.6a5 5 0 0 0 9.1 1.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 1.9l1.9 3.8 4.2.6-3 3 .7 4.2L8 11.5l-3.8 2 .7-4.2-3-3 4.2-.6z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.3v4M8 4.8h.01"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M5.2 8.2l1.9 1.9 3.7-4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.3l6 10.4H2z" stroke-linejoin="round"/><path d="M8 6.6v3M8 11.2h.01"/></symbol>
+  <symbol id="i-err" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.9v3.5M8 10.9h.01"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 4.4c0-.6.4-1 1-1h3.1l1.5 1.5H13c.6 0 1 .4 1 1v6.6c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><path d="M3 2.5h8l2.5 2.5v8.5H3z" stroke-linejoin="round"/><path d="M5.5 2.5v3h4.5v-3M5.5 13.5V9.5h5v4"/></symbol>
+  <symbol id="i-sidebar" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.4"/><path d="M6 2.8v10.4"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 16 16"><rect x="1.5" y="4" width="13" height="8" rx="1.3"/><path d="M4 6.6h.01M6.5 6.6h.01M9 6.6h.01M11.5 6.6h.01M4.6 9.5h6.8"/></symbol>
+  <symbol id="i-wrap" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h9a2 2 0 0 1 0 4H8.6M10 10.6L8.6 12 10 13.4M2.5 12h3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 16 16"><path d="M10.6 2.6l2.8 2.8-7.9 7.9H2.7v-2.8z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-power" viewBox="0 0 16 16"><path d="M8 1.8v5.6M4.5 4a5.4 5.4 0 1 0 7 0"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 16 16"><path d="M9.6 2.6h3.8v3.8M6.4 13.4H2.6V9.6M13.4 2.6L9 7M2.6 13.4L7 9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5V10M5 7l3 3 3-3"/><path d="M2.5 10.8v1.9c0 .5.4.8.8.8h9.4c.4 0 .8-.3.8-.8v-1.9"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3-6 3-6-3z" stroke-linejoin="round"/><path d="M2 8.2l6 3 6-3M2 11.2l6 3 6-3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.7 1.8 2.6 3.8 2.6 6S9.7 12.2 8 14C6.3 12.2 5.4 10.2 5.4 8S6.3 3.8 8 2z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 16 16"><path d="M2.6 2.8v3.6h3.6"/><path d="M2.9 6.4A5.4 5.4 0 1 1 3.4 11"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.5L8 3l5.5 4.5v6H9.5V9.5h-3v4H2.5z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><polygon points="10.8,5.2 8.8,9.2 5.2,10.8 7.2,6.8" fill="currentColor"/></symbol>
+  <symbol id="i-users" viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.4"/><path d="M1.5 13.5c0-2.4 2-4.2 4.5-4.2s4.5 1.8 4.5 4.2"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.3c1.8.4 3.5 1.8 3.5 4.2"/></symbol>
+
+  <symbol id="i-roblox" viewBox="0 0 48 48">
+    <image href="/roblox.png" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+  </symbol>
+
+  <symbol id="i-bloxstrap" viewBox="0 0 48 48">
+    <image href="/bloxstrap.png" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+  </symbol>
+
+  <symbol id="i-fishstrap" viewBox="0 0 48 48">
+    <image href="/fishstrap.png" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+  </symbol>
+  <symbol id="i-voidstrap" viewBox="0 0 16 16"><polygon points="8,2.5 14,13.5 2,13.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="boot" id="app-boot" role="status" aria-live="polite" aria-label="Starting Byte">
+  <div class="boot-inner">
+    <img class="boot-logo" src="/byte-logo.png" alt="" onerror="this.style.display='none'" />
+    <div class="boot-word">Byte</div>
+    <div class="boot-steps" id="boot-steps" aria-hidden="true">
+      <span class="step" data-step="0"></span><span class="step" data-step="1"></span>
+      <span class="step" data-step="2"></span><span class="step" data-step="3"></span>
+    </div>
+    <div class="boot-progress-wrap" id="boot-progress-wrap">
+      <div class="boot-progress-bar" id="boot-progress-bar"></div>
+    </div>
+    <div class="boot-msg" id="boot-msg">Starting</div>
+  </div>
+</div>
+
+<div class="gate" id="license-gate" role="dialog" aria-modal="true" aria-labelledby="login-title" aria-describedby="login-sub" hidden>
+  <div class="signin-container" id="gate-card">
+    <div class="signin-logo-wrap">
+      <img class="signin-logo" src="/byte-logo.png" alt="Byte Logo" />
+    </div>
+
+    <h1 class="signin-title" id="login-title">Sign in to Byte</h1>
+    <p class="signin-sub" id="login-sub">Enter your username and password to continue.</p>
+
+    <form class="signin-form" id="signin-form" onsubmit="return false;">
+      <div class="signin-field">
+        <label for="login-username" class="signin-label">Username</label>
+        <div class="signin-input-wrap" id="username-wrap">
+          <svg class="ic lead"><use href="#i-user"/></svg>
+          <input type="text" id="login-username" value="RainYuu" placeholder="RainYuu" spellcheck="false" autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="signin-field">
+        <label for="login-password" class="signin-label">Password</label>
+        <div class="signin-input-wrap" id="password-wrap">
+          <svg class="ic lead"><use href="#i-lock"/></svg>
+          <input type="password" id="login-password" placeholder="Enter your password" spellcheck="false" autocomplete="current-password" />
+          <button type="button" class="btn-toggle-eye" id="btn-toggle-pwd" aria-label="Toggle password visibility">
+            <svg class="ic eye-open"><use href="#i-eye"/></svg>
+            <svg class="ic eye-closed" hidden><use href="#i-eye-off"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="signin-submit-btn" id="license-submit">
+        <svg class="ic lead"><use href="#i-lock"/></svg>
+        <span class="btn-label">Sign in</span>
+      </button>
+
+      <div class="signin-status" id="license-status" role="status" aria-live="polite" hidden>
+        <span class="sl-dot"></span><span class="sl-text"></span>
+      </div>
+
+      <div class="signin-actions">
+        <button type="button" class="signin-sec-btn" id="btn-create-account">
+          <svg class="ic"><use href="#i-external"/></svg>
+          <span>Create account</span>
+        </button>
+        <button type="button" class="signin-sec-btn" id="btn-login-help">
+          <svg class="ic"><use href="#i-help"/></svg>
+          <span>Help</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<header class="titlebar" id="titlebar">
+  <div class="tb-left">
+    <div class="brand">
+      <span class="brand-logo"><img src="/byte-logo.png" alt="" onerror="this.style.display='none'" /></span>
+      <span class="brand-name">Byte</span>
+    </div>
+    <nav class="tb-menubar" id="tb-menubar" aria-label="Main Menu">
+      <button class="mb-item" data-menu="file" type="button">File</button>
+      <button class="mb-item" data-menu="edit" type="button">Edit</button>
+      <button class="mb-item" data-menu="selection" type="button">Selection</button>
+      <button class="mb-item" data-menu="view" type="button">View</button>
+      <button class="mb-item" data-menu="go" type="button">Go</button>
+      <button class="mb-item" data-menu="run" type="button">Run</button>
+      <button class="mb-item" data-menu="terminal" type="button">Terminal</button>
+      <button class="mb-item" data-menu="help" type="button">Help</button>
+    </nav>
+  </div>
+
+  <button class="tb-search" id="palette-trigger" aria-label="Open command palette" aria-keyshortcuts="Control+K"
+          aria-haspopup="dialog" data-tip="Pages, actions and scripts" data-tip-pos="bottom" data-kbd="Ctrl+K">
+    <svg class="ic"><use href="#i-search"/></svg>
+    <span class="tb-search-label">Search or run a command</span>
+    <span class="tb-search-keys"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+  </button>
+
+  <div class="tb-right">
+    <div class="tb-actions">
+      <button class="tb-action-btn tb-launch-btn" id="tb-launch" aria-label="Launch supported Roblox"
+              data-tip="Launch supported Roblox" data-tip-pos="bottom">
+        <svg class="ic"><use href="#i-play"/></svg>
+        <span>Launch</span>
+      </button>
+      <button class="tb-action-btn tb-console-btn" id="tb-console" aria-label="Toggle Console"
+              data-tip="Toggle Console" data-tip-pos="bottom" data-kbd="Ctrl+`">
+        <svg class="ic"><use href="#i-terminal"/></svg>
+        <span>Console</span>
+        <span class="tb-badge" id="tb-err-badge" hidden>0</span>
+      </button>
+    </div>
+
+    <div class="win-controls">
+      <button id="win-min" aria-label="Minimize"><svg class="ic"><use href="#i-min"/></svg></button>
+      <button id="win-max" aria-label="Maximize">
+        <svg class="ic when-normal"><use href="#i-max"/></svg>
+        <svg class="ic when-max"><use href="#i-restore"/></svg>
+      </button>
+      <button id="win-close" class="close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="app" id="app">
+
+  <nav class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="nav-scroll scrollbar-none" id="nav-scroll">
+      <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+
+      <button class="nav-item active" data-page="execution" aria-current="page" data-tip="Workspace" data-tip-pos="right" data-tip-collapsed data-kbd="Ctrl+1">
+        <svg class="ic"><use href="#i-code"/></svg><span class="label">Workspace</span><span class="nav-kbd">1</span>
+      </button>
+      <button class="nav-item" data-page="library" data-tip="Script Hub" data-tip-pos="right" data-tip-collapsed data-kbd="Ctrl+2">
+        <svg class="ic"><use href="#i-library"/></svg><span class="label">Script Hub</span><span class="nav-kbd">2</span>
+      </button>
+      <button class="nav-item" data-page="versions" data-tip="Versions" data-tip-pos="right" data-tip-collapsed data-kbd="Ctrl+3">
+        <svg class="ic"><use href="#i-layers"/></svg><span class="label">Versions</span><span class="nav-kbd">3</span>
+      </button>
+      <button class="nav-item" data-page="settings" data-tip="Setting" data-tip-pos="right" data-tip-collapsed data-kbd="Ctrl+4">
+        <svg class="ic"><use href="#i-gear"/></svg><span class="label">Setting</span><span class="nav-kbd">4</span>
+      </button>
+      <button class="nav-item external" data-url="https://discord.gg/test" data-tip="Discord" data-tip-pos="right" data-tip-collapsed>
+        <svg class="ic"><use href="#i-discord"/></svg><span class="label">Discord</span>
+        <svg class="ic ext"><use href="#i-external"/></svg>
+      </button>
+    </div>
+
+    <div class="sidebar-foot">
+      <button class="identity" id="sidebar-identity" aria-label="Open account" data-tip="Account" data-tip-pos="right" data-tip-collapsed>
+        <span class="avatar" id="sidebar-avatar">B</span>
+        <span class="who">
+          <span class="name" id="sidebar-name">Not signed in</span>
+          <span class="meta"><span id="sidebar-tier">Free</span> · v<span id="sidebar-version">0.0.0</span></span>
+        </span>
+      </button>
+      <button class="icon-btn collapse-btn" id="sidebar-toggle" aria-label="Collapse sidebar" aria-controls="sidebar"
+              aria-expanded="true" data-tip="Toggle sidebar" data-tip-pos="right" data-kbd="Ctrl+B">
+        <svg class="ic"><use href="#i-sidebar"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main" id="main" tabindex="-1">
+
+    <div class="update-banner" id="update-banner" role="region" aria-label="Update available" hidden>
+      <svg class="ic ub-ic"><use href="#i-update"/></svg>
+      <div class="ub-body">
+        <span class="ub-title">Update <b id="update-version">?</b> available</span>
+        <span class="ub-desc" id="update-desc">A new build is on GitHub.</span>
+      </div>
+      <div class="ub-acts">
+        <button class="btn primary sm" id="update-apply"><span class="btn-label">Install &amp; restart</span></button>
+        <button class="btn ghost sm" id="update-dismiss">Later</button>
+      </div>
+      <div class="ub-progress" id="update-progress"><span></span></div>
+    </div>
+
+    <div class="pages" id="pages">
+
+      <section class="page active" data-page="execution" aria-labelledby="h-execution">
+        <div class="page-head">
+          <div class="heading">
+            <span class="page-idx">01</span>
+            <h1 id="h-execution">Workspace</h1>
+            <span class="sub">Write Luau and run it in the attached session.</span>
+          </div>
+          <div class="head-actions">
+            <span class="badge target" id="exec-target"><span class="dot"></span><span id="exec-target-text">No target</span></span>
+          </div>
+        </div>
+
+        <div class="workspace" id="workspace">
+
+          <aside class="ws-explorer" id="ws-explorer" aria-label="File Explorer">
+            <div class="exp-head">
+              <span class="exp-title">Explorer</span>
+              <button class="icon-btn sm" id="btn-exp-new" data-tip="New script" aria-label="New script"><svg class="ic"><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="exp-search-wrap">
+              <div class="search sm exp-search">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" id="exp-search-input" placeholder="Search files…" spellcheck="false" autocomplete="off" />
+              </div>
+            </div>
+            <div class="exp-tree" id="exp-tree">
+              <div class="exp-group is-open" data-group="library">
+                <button class="exp-group-btn" type="button">
+                  <svg class="ic exp-arrow"><use href="#i-chevron"/></svg>
+                  <svg class="ic exp-icon"><use href="#i-library"/></svg>
+                  <span class="exp-label">Library</span>
+                </button>
+                <div class="exp-items" id="exp-library-items"></div>
+              </div>
+              <div class="exp-group is-open" data-group="scripts">
+                <button class="exp-group-btn" type="button">
+                  <svg class="ic exp-arrow"><use href="#i-chevron"/></svg>
+                  <svg class="ic exp-icon"><use href="#i-code"/></svg>
+                  <span class="exp-label">Scripts</span>
+                </button>
+                <div class="exp-items" id="exp-scripts-items"></div>
+              </div>
+              <div class="exp-group is-open" data-group="autoexecute">
+                <button class="exp-group-btn" type="button">
+                  <svg class="ic exp-arrow"><use href="#i-chevron"/></svg>
+                  <svg class="ic exp-icon"><use href="#i-play"/></svg>
+                  <span class="exp-label">Auto Execute</span>
+                </button>
+                <div class="exp-items" id="exp-autoexec-items"></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="workspace-main" id="workspace-main">
+            <div class="editor-shell" id="editor-shell">
+              <div class="editor-bar">
+                <div class="editor-tabs scrollbar-none" id="editor-tabs" role="tablist" aria-label="Open scripts"></div>
+                <button class="tab-add" id="tab-add" aria-label="New tab" data-tip="New tab" data-tip-pos="bottom" data-kbd="Ctrl+T">
+                  <svg class="ic"><use href="#i-plus"/></svg>
+                </button>
+              </div>
+
+              <div class="ws-action-bar" id="ws-action-bar">
+                <div class="ws-acts-left">
+                  <button class="ws-act-btn" id="btn-execute" aria-label="Run script" data-tip="Run script" data-kbd="Ctrl+Enter">
+                    <svg class="ic"><use href="#i-play"/></svg>
+                    <span>Run</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-clear" aria-label="Clear editor" data-tip="Clear editor">
+                    <svg class="ic"><use href="#i-trash"/></svg>
+                    <span>Clear</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-open-file" aria-label="Open file" data-tip="Open file" data-kbd="Ctrl+O">
+                    <svg class="ic"><use href="#i-folder"/></svg>
+                    <span>Open</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-save-file" aria-label="Save file" data-tip="Save file" data-kbd="Ctrl+S">
+                    <svg class="ic"><use href="#i-save"/></svg>
+                    <span>Save</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-clipboard" aria-label="Paste / Copy clipboard" data-tip="Clipboard">
+                    <svg class="ic"><use href="#i-copy"/></svg>
+                    <span>Copy</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-clients" aria-label="Clients status" data-tip="Roblox Clients">
+                    <svg class="ic"><use href="#i-users"/></svg>
+                    <span>Clients</span>
+                  </button>
+                </div>
+                <div class="ws-acts-right">
+                  <button class="ws-launch-btn" id="ws-launch" aria-label="Launch supported Roblox" data-tip="Launch supported Roblox">
+                    <svg class="ic"><use href="#i-play"/></svg>
+                    <span>Launch</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="editor-host" id="editor-host" role="tabpanel">
+
+                <div class="home-dashboard" id="home-dashboard">
+                  <div class="home-head">
+                    <div class="home-brand-line">
+                      <img src="/byte-logo.png" class="home-logo" alt="Byte" onerror="this.style.display='none'" />
+                      <h1 class="home-title">Welcome to Byte</h1>
+                    </div>
+                    <div class="home-account-badge">
+                      <div class="hab-lbl">
+                        <svg class="ic"><use href="#i-clock"/></svg>
+                        <span>ACCOUNT TIME</span>
+                      </div>
+                      <div class="hab-val" id="hab-time">Permanent</div>
+                    </div>
+                  </div>
+
+                  <div class="home-cards-grid">
+                    <div class="home-card" id="hcard-new-script" role="button" tabindex="0">
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">New script</h2>
+                        <p class="hcard-desc">Start with a blank file.</p>
+                      </div>
+                      <div class="hcard-watermark">
+                        <svg class="ic"><use href="#i-code"/></svg>
+                      </div>
+                    </div>
+
+                    <div class="home-card" id="hcard-script-hub" role="button" tabindex="0">
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">Script Hub</h2>
+                        <p class="hcard-desc">Browse community scripts.</p>
+                      </div>
+                      <div class="hcard-watermark">
+                        <svg class="ic"><use href="#i-compass"/></svg>
+                      </div>
+                    </div>
+
+                    <div class="home-card" id="hcard-launch-roblox" role="button" tabindex="0">
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">Launch Roblox</h2>
+                        <p class="hcard-desc">Launch supported Roblox.</p>
+                      </div>
+                      <div class="hcard-watermark">
+                        <svg class="ic"><use href="#i-roblox"/></svg>
+                      </div>
+                    </div>
+
+                    <div class="home-card" id="hcard-settings" role="button" tabindex="0">
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">Settings</h2>
+                        <p class="hcard-desc">Configure launcher options.</p>
+                      </div>
+                      <div class="hcard-watermark">
+                        <svg class="ic"><use href="#i-gear"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="home-footer-grid">
+                    <div class="home-col">
+                      <h3 class="home-col-title">QUICK ACTIONS</h3>
+                      <div class="home-col-list">
+                        <button class="home-item-row" id="hact-open-file" type="button">
+                          <svg class="ic"><use href="#i-folder"/></svg>
+                          <span class="hir-label">Open file…</span>
+                          <kbd class="kbd">Ctrl+O</kbd>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="home-col">
+                      <h3 class="home-col-title">RECENT</h3>
+                      <div class="home-col-list" id="home-recent-list"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="monaco-host" style="display: none;"></div>
+                <textarea id="fallback-editor" spellcheck="false" placeholder="-- Luau code here" aria-label="Script editor" style="display: none;"></textarea>
+                <div class="editor-loading" id="editor-loading"><span class="spinner"></span><span>Loading editor</span></div>
+                <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+                  <div class="drop-card">
+                    <svg class="ic"><use href="#i-folder"/></svg>
+                    <b>Drop to open</b>
+                    <span>.lua, .luau or .txt opens in a new tab</span>
+                  </div>
+                </div>
+              </div>
+              <div class="editor-status" id="editor-status" aria-live="off">
+                <span id="es-pos">Ln 1, Col 1</span>
+                <span id="es-sel" hidden></span>
+                <span class="sp"></span>
+                <span id="es-lines">1 line</span>
+                <span id="es-size">0 B</span>
+                <span id="es-indent">Spaces: 4</span>
+                <span class="es-lang">Luau</span>
+              </div>
+            </div>
+
+            <div class="splitter" id="splitter" role="separator" tabindex="0" aria-orientation="horizontal"
+                 aria-label="Resize output panel" aria-controls="output-panel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+              <span class="grip"></span>
+            </div>
+
+            <div class="output-panel" id="output-panel">
+              <div class="panel-head">
+                <span class="panel-title">Output<span class="count" id="mini-count"></span></span>
+                <span class="sp"></span>
+                <button class="icon-btn sm" id="btn-mini-copy" aria-label="Copy output" data-tip="Copy output"><svg class="ic"><use href="#i-copy"/></svg></button>
+                <button class="icon-btn sm" id="btn-mini-clear" aria-label="Clear output" data-tip="Clear output" data-kbd="Ctrl+L"><svg class="ic"><use href="#i-trash"/></svg></button>
+                <button class="icon-btn sm" id="btn-mini-expand" aria-label="Open console" data-tip="Open console" data-kbd="Ctrl+3"><svg class="ic"><use href="#i-expand"/></svg></button>
+              </div>
+              <div class="console-wrap">
+                <div class="console mini" id="console" role="log" aria-label="Execution log" tabindex="0"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="library" aria-labelledby="h-library">
+        <div class="sh-container">
+
+          <aside class="sh-sidebar">
+            <div class="sh-section">
+              <span class="sh-section-title">SOURCES</span>
+              <div class="sh-nav-list" id="sh-sources-list">
+                <button class="sh-nav-btn active" data-source="rscripts" type="button">
+                  <svg class="ic"><use href="#i-src-rscripts"/></svg>
+                  <span>Rscripts</span>
+                </button>
+                <button class="sh-nav-btn" data-source="scriptblox" type="button">
+                  <svg class="ic"><use href="#i-src-scriptblox"/></svg>
+                  <span>ScriptBlox</span>
+                </button>
+                <button class="sh-nav-btn" data-source="robloxscripts" type="button">
+                  <svg class="ic"><use href="#i-src-robloxscripts"/></svg>
+                  <span>RobloxScripts</span>
+                </button>
+                <button class="sh-nav-btn" data-source="haxhell" type="button">
+                  <svg class="ic text-red"><use href="#i-src-haxhell"/></svg>
+                  <span>HaxHell</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sh-section">
+              <span class="sh-section-title">FILTERS</span>
+              <div class="sh-filters-list">
+                <label class="sh-checkbox-label">
+                  <input type="checkbox" id="sh-filter-verified" class="sh-checkbox" />
+                  <span class="sh-checkbox-box"></span>
+                  <span class="sh-checkbox-text">Verified only</span>
+                </label>
+                <label class="sh-checkbox-label">
+                  <input type="checkbox" id="sh-filter-nokey" class="sh-checkbox" />
+                  <span class="sh-checkbox-box"></span>
+                  <span class="sh-checkbox-text">No key system</span>
+                </label>
+                <label class="sh-checkbox-label">
+                  <input type="checkbox" id="sh-filter-notpatched" class="sh-checkbox" checked />
+                  <span class="sh-checkbox-box"></span>
+                  <span class="sh-checkbox-text">Not patched</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sh-section">
+              <span class="sh-section-title">SORT BY</span>
+              <div class="sh-sort-list">
+                <label class="sh-radio-label">
+                  <input type="radio" name="sh-sort" value="latest" checked class="sh-radio" />
+                  <span class="sh-radio-circle"></span>
+                  <span class="sh-radio-text">Latest</span>
+                </label>
+                <label class="sh-radio-label">
+                  <input type="radio" name="sh-sort" value="views" class="sh-radio" />
+                  <span class="sh-radio-circle"></span>
+                  <span class="sh-radio-text">Views</span>
+                </label>
+                <label class="sh-radio-label">
+                  <input type="radio" name="sh-sort" value="likes" class="sh-radio" />
+                  <span class="sh-radio-circle"></span>
+                  <span class="sh-radio-text">Likes</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <div class="sh-main">
+
+            <div class="sh-top-bar">
+              <div class="sh-search-wrap">
+                <svg class="ic sh-search-ic"><use href="#i-search"/></svg>
+                <input type="search" id="sh-search-input" class="sh-search-input" placeholder="Search Rscripts..." spellcheck="false" autocomplete="off" />
+              </div>
+              <span class="sh-results-count" id="sh-results-count">16 results</span>
+            </div>
+
+            <div class="sh-scroll-body scrollbar-thin">
+
+              <div class="sh-featured-section" id="sh-featured-section">
+                <div class="sh-featured-header" id="sh-featured-toggle">
+                  <div class="sh-featured-icon-badge">
+                    <svg class="ic"><use href="#i-sparkles"/></svg>
+                  </div>
+                  <div class="sh-featured-info">
+                    <div class="sh-featured-title-wrap">
+                      <h2 class="sh-featured-title">Featured scripts</h2>
+                      <span class="sh-count-pill" id="sh-featured-count">6</span>
+                    </div>
+                    <p class="sh-featured-sub">Popular scripts from trusted sources</p>
+                  </div>
+                  <button class="sh-featured-chevron" type="button" aria-label="Toggle featured section">
+                    <svg class="ic"><use href="#i-chevron"/></svg>
+                  </button>
+                </div>
+                <div class="sh-cards-grid sh-featured-grid" id="sh-featured-grid"></div>
+              </div>
+
+              <div class="sh-community-section">
+                <div class="sh-cards-grid" id="sh-community-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="console" aria-labelledby="h-console">
+        <div class="page-head">
+          <div class="heading">
+            <span class="page-idx">&gt;_</span>
+            <h1 id="h-console">Console</h1>
+            <span class="sub">Live output from the injected Byte session.</span>
+          </div>
+          <div class="head-actions">
+            <div class="search sm">
+              <svg class="ic"><use href="#i-search"/></svg>
+              <input type="search" id="console-search" placeholder="Filter output" spellcheck="false" autocomplete="off" aria-label="Filter output" />
+            </div>
+            <button class="icon-btn toggle" id="btn-console-ts" aria-pressed="true" aria-label="Show timestamps" data-tip="Timestamps"><svg class="ic"><use href="#i-clock"/></svg></button>
+            <button class="icon-btn toggle" id="btn-console-wrap" aria-pressed="true" aria-label="Wrap long lines" data-tip="Wrap lines"><svg class="ic"><use href="#i-wrap"/></svg></button>
+            <button class="icon-btn" id="btn-console-copy" aria-label="Copy visible output" data-tip="Copy visible output"><svg class="ic"><use href="#i-copy"/></svg></button>
+            <button class="icon-btn" id="btn-console-export" aria-label="Save output to file" data-tip="Save to file"><svg class="ic"><use href="#i-download"/></svg></button>
+            <button class="btn sm" id="btn-console-clear" data-tip="Clear console" data-kbd="Ctrl+L">
+              <svg class="ic"><use href="#i-trash"/></svg><span class="btn-label">Clear</span>
+            </button>
+          </div>
+        </div>
+        <div class="console-toolbar">
+          <div class="chips" id="console-filter" role="radiogroup" aria-label="Filter by level">
+            <button class="chip" role="radio" aria-checked="true" data-value="all">All<span class="n" data-count="all">0</span></button>
+            <button class="chip out" role="radio" aria-checked="false" data-value="out">Output<span class="n" data-count="out">0</span></button>
+            <button class="chip sys" role="radio" aria-checked="false" data-value="sys">System<span class="n" data-count="sys">0</span></button>
+            <button class="chip warn" role="radio" aria-checked="false" data-value="warn">Warnings<span class="n" data-count="warn">0</span></button>
+            <button class="chip err" role="radio" aria-checked="false" data-value="err">Errors<span class="n" data-count="err">0</span></button>
+          </div>
+        </div>
+        <div class="console-wrap grow">
+          <div class="console full" id="console-full" role="log" aria-label="Console output" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section class="page" data-page="versions" aria-labelledby="h-versions">
+        <div class="ver-container">
+
+          <div class="ver-top-bar">
+            <div class="ver-tabs">
+              <button class="ver-pill-tab active" data-vtab="versions">
+                <svg class="ic"><use href="#i-download"/></svg>
+                <span>Versions</span>
+              </button>
+              <button class="ver-pill-tab" data-vtab="launchers">
+                <svg class="ic"><use href="#i-folder"/></svg>
+                <span>Launchers</span>
+              </button>
+            </div>
+
+            <div class="ver-search-wrap">
+              <div class="search ver-search">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" id="ver-search-input" placeholder="Search version hash…" spellcheck="false" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="ver-top-right">
+              <span class="ver-installed-badge" id="ver-installed-badge">4 installed</span>
+            </div>
+          </div>
+
+          <div class="ver-layout">
+
+            <aside class="ver-sidebar">
+              <div class="ver-filter-section">
+                <div class="vfs-title">FILTER BY LAUNCHER</div>
+                <div class="vfs-list" id="vfs-launcher-list">
+                  <button class="vfs-btn active" data-launcher="all">
+                    <span class="vfs-icon-wrap"><svg class="ic"><use href="#i-layers"/></svg></span>
+                    <span class="vfs-name">All launchers</span>
+                    <span class="vfs-count" id="vfs-count-all">4</span>
+                  </button>
+                  <button class="vfs-btn" data-launcher="roblox">
+                    <span class="vfs-icon-wrap"><img class="vfs-icon-img" src="/roblox.png" alt="Roblox"/></span>
+                    <span class="vfs-name">Roblox</span>
+                    <span class="vfs-count" id="vfs-count-roblox">2</span>
+                  </button>
+                  <button class="vfs-btn" data-launcher="bloxstrap">
+                    <span class="vfs-icon-wrap"><img class="vfs-icon-img" src="/bloxstrap.png" alt="Bloxstrap"/></span>
+                    <span class="vfs-name">Bloxstrap</span>
+                    <span class="vfs-count" id="vfs-count-bloxstrap">1</span>
+                  </button>
+                  <button class="vfs-btn" data-launcher="fishstrap">
+                    <span class="vfs-icon-wrap"><img class="vfs-icon-img" src="/fishstrap.png" alt="Fishstrap"/></span>
+                    <span class="vfs-name">Fishstrap</span>
+                    <span class="vfs-count" id="vfs-count-fishstrap">1</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ver-filter-section">
+                <div class="vfs-title">BYTE</div>
+                <div class="vfs-list" id="vfs-status-list">
+                  <button class="vfs-btn active" data-status="all">
+                    <span class="vfs-name">All versions</span>
+                    <span class="vfs-count" id="vfs-status-all">4</span>
+                  </button>
+                  <button class="vfs-btn" data-status="supported">
+                    <span class="vfs-name">Patched</span>
+                    <span class="vfs-count" id="vfs-status-supported">1</span>
+                  </button>
+                  <button class="vfs-btn" data-status="outdated">
+                    <span class="vfs-name">Not patched</span>
+                    <span class="vfs-count" id="vfs-status-outdated">3</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ver-filter-section">
+                <div class="vfs-title">SHOW ONLY</div>
+                <label class="vfs-checkbox">
+                  <input type="checkbox" id="chk-show-running" />
+                  <span>Running</span>
+                </label>
+                <label class="vfs-checkbox">
+                  <input type="checkbox" id="chk-show-latest" />
+                  <span>Latest</span>
+                </label>
+              </div>
+
+              <div class="ver-filter-section">
+                <div class="vfs-title">ACTIONS</div>
+                <button class="btn sm vfs-action-btn" id="btn-refresh-versions" type="button">
+                  <svg class="ic"><use href="#i-refresh"/></svg>
+                  <span>Sync WEAO</span>
+                </button>
+              </div>
+            </aside>
+
+            <div class="ver-main-content">
+
+              <section class="ver-install-box">
+                <div class="vib-head">
+                  <h2 class="vib-title">Install a Roblox version</h2>
+                  <div class="vib-launchers">
+                    <label class="vib-lbtn active"><input type="radio" name="vib-l" value="roblox" checked /><img class="vib-icon-img" src="/roblox.png" alt="Roblox" /><span>Roblox</span></label>
+                    <label class="vib-lbtn"><input type="radio" name="vib-l" value="bloxstrap" /><img class="vib-icon-img" src="/bloxstrap.png" alt="Bloxstrap" /><span>Bloxstrap</span></label>
+                    <label class="vib-lbtn"><input type="radio" name="vib-l" value="fishstrap" /><img class="vib-icon-img" src="/fishstrap.png" alt="Fishstrap" /><span>Fishstrap</span></label>
+                    <label class="vib-lbtn"><input type="radio" name="vib-l" value="voidstrap" /><svg class="ic"><use href="#i-voidstrap"/></svg><span>Voidstrap</span></label>
+                  </div>
+                </div>
+
+                <div class="vib-input-row">
+                  <input type="text" id="vib-hash-input" placeholder="version-…" spellcheck="false" />
+                  <button class="btn vib-dl-btn" id="vib-download-btn" type="button">
+                    <svg class="ic"><use href="#i-download"/></svg>
+                    <span>Download</span>
+                  </button>
+                </div>
+
+                <div class="vib-presets">
+                  <span>Presets:</span>
+                  <button type="button" class="vib-preset-link" id="preset-rec">Recommended</button>
+                  <span class="dot">·</span>
+                  <button type="button" class="vib-preset-link" id="preset-latest">Latest</button>
+                </div>
+              </section>
+
+              <div class="ver-section-title">
+                <svg class="ic"><use href="#i-layers"/></svg>
+                <span>INSTALLED VERSIONS</span>
+              </div>
+
+              <div class="ver-installed-list" id="ver-installed-list">
+                <div class="ver-loading-box">
+                  <svg class="ic spin"><use href="#i-refresh"/></svg>
+                  <span>Loading installed versions…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="settings" aria-labelledby="h-settings">
+        <div class="page-head">
+          <div class="heading">
+            <span class="page-idx">04</span>
+            <h1 id="h-settings">Setting</h1>
+            <span class="sub">Behavior, editor, interface, and updates.</span>
+          </div>
+        </div>
+
+        <div class="page-scroll">
+          <div class="settings-grid">
+            <section class="card">
+              <div class="card-title">Injection</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-autoinject">Auto-inject on Roblox launch</div>
+                    <div class="desc">Attach Byte automatically once Roblox has fully started.</div>
+                  </div>
+                  <div class="action"><button class="switch" id="switch-autoinject" role="switch" aria-checked="false" aria-labelledby="lbl-autoinject"><span class="knob"></span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Force-close Roblox</div>
+                    <div class="desc">Terminate every running Roblox process. Useful when a session is stuck.</div>
+                  </div>
+                  <div class="action"><button class="btn danger sm" id="btn-kill-roblox"><svg class="ic"><use href="#i-power"/></svg><span class="btn-label">Close Roblox</span></button></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">Editor</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-tabsize">Tab width</div>
+                    <div class="desc">Spaces inserted per indent level.</div>
+                  </div>
+                  <div class="action">
+                    <div class="seg" id="seg-tabsize" role="radiogroup" aria-labelledby="lbl-tabsize">
+                      <span class="seg-thumb" aria-hidden="true"></span>
+                      <button role="radio" aria-checked="false" data-value="2">2</button>
+                      <button role="radio" aria-checked="true" data-value="4">4</button>
+                      <button role="radio" aria-checked="false" data-value="8">8</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-fontsize">Font size</div>
+                    <div class="desc">Editor text size in pixels.</div>
+                  </div>
+                  <div class="action">
+                    <input type="range" class="slider" id="range-fontsize" min="11" max="20" step="1" value="13" aria-labelledby="lbl-fontsize" />
+                    <output class="slider-val" id="fontsize-val" for="range-fontsize">13</output>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-wordwrap">Word wrap</div>
+                    <div class="desc">Wrap long lines instead of scrolling horizontally.</div>
+                  </div>
+                  <div class="action"><button class="switch" id="switch-wordwrap" role="switch" aria-checked="false" aria-labelledby="lbl-wordwrap"><span class="knob"></span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-minimap">Minimap</div>
+                    <div class="desc">Show a zoomed-out overview beside the code.</div>
+                  </div>
+                  <div class="action"><button class="switch" id="switch-minimap" role="switch" aria-checked="false" aria-labelledby="lbl-minimap"><span class="knob"></span></button></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">Interface</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-motion">Motion</div>
+                    <div class="desc">System follows your Windows animation setting.</div>
+                  </div>
+                  <div class="action">
+                    <div class="seg" id="seg-motion" role="radiogroup" aria-labelledby="lbl-motion">
+                      <span class="seg-thumb" aria-hidden="true"></span>
+                      <button role="radio" aria-checked="true" data-value="system">System</button>
+                      <button role="radio" aria-checked="false" data-value="reduced">Reduced</button>
+                      <button role="radio" aria-checked="false" data-value="full">Full</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-compact">Compact sidebar</div>
+                    <div class="desc">Icons only. Toggle any time with Ctrl+B.</div>
+                  </div>
+                  <div class="action"><button class="switch" id="switch-compact" role="switch" aria-checked="false" aria-labelledby="lbl-compact"><span class="knob"></span></button></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">Updates</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-autoupdate">Auto-update</div>
+                    <div class="desc">Check for new Byte builds on startup and every 30 minutes.</div>
+                  </div>
+                  <div class="action"><button class="switch on" id="switch-autoupdate" role="switch" aria-checked="true" aria-labelledby="lbl-autoupdate"><span class="knob"></span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Current version</div>
+                    <div class="desc mono" id="settings-version">?</div>
+                  </div>
+                  <div class="action"><button class="btn sm" id="btn-check-update"><svg class="ic"><use href="#i-refresh"/></svg><span class="btn-label">Check now</span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Latest available</div>
+                    <div class="desc mono" id="settings-latest">?</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">Connection</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Executor bridge</div>
+                    <div class="desc mono" id="settings-bridge">http://127.0.0.1:8734</div>
+                  </div>
+                  <div class="action"><span class="badge" id="bridge-badge"><span class="dot"></span><span id="bridge-badge-text">Checking</span></span></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Round trip</div>
+                    <div class="desc">Measured on every status poll.</div>
+                  </div>
+                  <div class="action"><span class="latency mono" id="settings-latency">?</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">Help</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Keyboard shortcuts</div>
+                    <div class="desc">Every shortcut in one place. Press ? anywhere outside a text field.</div>
+                  </div>
+                  <div class="action"><button class="btn sm" id="btn-show-shortcuts"><svg class="ic"><use href="#i-keyboard"/></svg><span class="btn-label">View</span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Discord support</div>
+                    <div class="desc">Questions, bug reports, and announcements.</div>
+                  </div>
+                  <div class="action"><button class="btn sm" id="btn-settings-discord"><svg class="ic"><use href="#i-discord"/></svg><span class="btn-label">Open</span><svg class="ic trail"><use href="#i-external"/></svg></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Reset interface</div>
+                    <div class="desc">Restore layout and display defaults. Your open scripts are kept.</div>
+                  </div>
+                  <div class="action"><button class="btn sm" id="btn-reset-ui"><svg class="ic"><use href="#i-reset"/></svg><span class="btn-label">Reset</span></button></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="statusbar" id="statusbar">
+    <div class="sb-left">
+      <span class="sb-conn-badge" id="sb-conn-state"><span class="sb-led"></span><span id="sb-conn-text">1 connected</span></span>
+    </div>
+    <div class="sb-right">
+      <span class="sb-item">Luau</span>
+      <span class="sb-item">UTF-8</span>
+      <span class="sb-item">Spaces: 4</span>
+    </div>
+  </footer>
+</div>
+
+<div class="overlay palette-overlay" id="palette" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="pal-input">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="text" id="palette-input" placeholder="Type a page, action, or script" spellcheck="false" autocomplete="off"
+             role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" />
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <div class="pal-list" id="palette-list" role="listbox" aria-label="Results"></div>
+    <div class="pal-foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>navigate</span>
+      <span><kbd class="kbd">↵</kbd>select</span>
+      <span class="sp"></span>
+      <span id="palette-count"></span>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="shortcuts" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="dlg-head">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <button class="icon-btn dlg-close" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="shortcut-grid" id="shortcut-grid"></div>
+  </div>
+</div>
+
+<div class="overlay" id="confirm" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+    <div class="dlg-head">
+      <span class="dlg-ic" id="confirm-ic"><svg class="ic"><use href="#i-warn"/></svg></span>
+      <h2 id="confirm-title">Are you sure?</h2>
+    </div>
+    <p class="dlg-msg" id="confirm-msg"></p>
+    <div class="dlg-acts">
+      <button class="btn" id="confirm-cancel">Cancel</button>
+      <button class="btn primary" id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctx-menu" role="menu" hidden></div>
+<div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+<div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+<input type="file" id="file-input" accept=".lua,.luau,.txt,text/plain" hidden />
+
+<script type="module" src="/app.js?v=20261004o"></script>
+</body>
+</html>

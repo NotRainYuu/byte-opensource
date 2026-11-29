@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+  --byte-foreground: #f5f5f5;
+  --byte-border: #252525;
+}
+body { background-color: #080808; }
+#content-area { max-width: 760px; }
+#content-area h1 { letter-spacing: -0.035em; font-weight: 650; }
+#content-area h2 { letter-spacing: -0.02em; scroll-margin-top: 100px; }
+#content-area p, #content-area li { line-height: 1.65; }
+#content-area table { font-size: 0.925rem; }
+#content-area .code-block {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #0c0c0c !important;
+}
+#content-area .code-block pre {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+#content-area hr { border-color: var(--byte-border); margin: 2.75rem 0; }
+.byte-library-directory a, .byte-function-directory a {
+  background: #111111;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-shadow: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.byte-library-directory a:hover, .byte-function-directory a:hover {
+  background: #191919;
+  border-color: #333333;
+}
+.byte-function-directory h2, .byte-function-directory h3 {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+}
+.byte-library-directory svg, .byte-function-directory svg { color: #ffffff; }
+#sidebar { border-right: 1px solid #252525; }
+#sidebar a, #sidebar button, #mobile-nav-content a, #mobile-nav-content button {
+  border-radius: 6px;
+  text-shadow: none !important;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+#sidebar a[aria-current="page"], #mobile-nav-content a[aria-current="page"] {
+  background: #1a1a1a !important;
+  color: #dedede !important;
+  text-shadow: none !important;
+  font-weight: 500;
+}
+#sidebar a:not(.byte-category-link):hover, #mobile-nav-content a:not(.byte-category-link):hover {
+  background: #141414;
+}
+.byte-nav-category { position: relative; }
+.byte-nav-category > button { min-height: 34px; }
+.byte-nav-category > button > :last-child { margin-left: auto; }
+.byte-nav-category > button > :nth-child(2) { visibility: hidden; }
+#sidebar .byte-nav-category > button, #mobile-nav-content .byte-nav-category > button {
+  background: transparent !important;
+  color: #a3a3a3;
+}
+#sidebar .byte-nav-category:has(> .byte-category-link:hover) > button,
+#sidebar .byte-nav-category > button:hover,
+#mobile-nav-content .byte-nav-category:has(> .byte-category-link:hover) > button,
+#mobile-nav-content .byte-nav-category > button:hover { background: #141414 !important; }
+.byte-category-link {
+  position: absolute;
+  top: 0;
+  left: 2.75rem;
+  right: 2.5rem;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  color: #a3a3a3 !important;
+  font-size: inherit;
+  line-height: 1.5;
+  text-decoration: none !important;
+  background: transparent !important;
+  z-index: 1;
+}
+.byte-category-link:hover { color: #d4d4d4 !important; }
+#sidebar .byte-category-link[aria-current="page"], #mobile-nav-content .byte-category-link[aria-current="page"] {
+  background: transparent !important;
+  color: #dedede !important;
+}
+.byte-nav-category > ul { animation: byte-branch-in 160ms ease-out; }
+.byte-nav-category > button svg { transition: transform 160ms ease !important; }
+@keyframes byte-branch-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#content-area a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 1.5px solid #a3a3a3;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  #content-area h1 { font-size: 2rem; }
+  #content-area table { display: block; overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
+}
+
+/* mint export snapshots the local preview, including its draggable
+   "Compiling…" status pill; it means nothing on the hosted site */
+body > div[role="status"].fixed.cursor-grab { display: none !important; }

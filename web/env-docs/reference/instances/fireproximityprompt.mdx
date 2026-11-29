@@ -1,0 +1,46 @@
+---
+title: "fireproximityprompt"
+description: "Invokes the native prompt trigger."
+---
+
+```lua
+fireproximityprompt(prompt: ProximityPrompt): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="prompt" type="ProximityPrompt" required>
+  The ProximityPrompt Instance.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+Accepts only the prompt argument; extra hold-duration parameters are not implemented by this wrapper.
+
+**Related types:** [Instances types & behavior](/reference/instances/types).
+
+---
+
+## Example
+
+```lua
+local part = Instance.new("Part")
+part.Anchored = true
+part.Parent = workspace
+local prompt = Instance.new("ProximityPrompt")
+prompt.Parent = part
+fireproximityprompt(prompt)
+part:Destroy()
+```

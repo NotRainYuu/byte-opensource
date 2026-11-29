@@ -1,0 +1,39 @@
+---
+title: "Hooks (oth)"
+description: "In-place C function hooks and calls under a constructed call stack."
+icon: "anchor"
+---
+
+## Available functions
+
+<div className="byte-function-directory">
+<CardGroup cols={2}>
+  <Card title="oth.get_hook" href="/reference/oth/oth-get_hook">
+    Returns the hook installed on a function.
+  </Card>
+  <Card title="oth.get_original_thread" href="/reference/oth/oth-get_original_thread">
+    Inside an oth hook, returns the thread that called the hooked function.
+  </Card>
+  <Card title="oth.get_root_callback" href="/reference/oth/oth-get_root_callback">
+    Inside an oth hook, returns a function that calls the original, unhooked function.
+  </Card>
+  <Card title="oth.hook" href="/reference/oth/oth-hook">
+    Hooks a native C function in place, so every existing reference to it runs hook instead.
+  </Card>
+  <Card title="oth.is_hook_thread" href="/reference/oth/oth-is_hook_thread">
+    Reports whether the current thread is running an oth hook.
+  </Card>
+  <Card title="oth.is_hooked" href="/reference/oth/oth-is_hooked">
+    Reports whether a function is currently hooked through oth.hook.
+  </Card>
+  <Card title="oth.replace_hook" href="/reference/oth/oth-replace_hook">
+    Swaps the hook on an already hooked function without restoring the original in between.
+  </Card>
+  <Card title="oth.unhook" href="/reference/oth/oth-unhook">
+    Removes an oth hook and restores the original function.
+  </Card>
+  <Card title="trampoline_call" href="/reference/oth/trampoline_call">
+    Calls a function on a fresh thread whose call stack is made to look like the frames you supply.
+  </Card>
+</CardGroup>
+</div>

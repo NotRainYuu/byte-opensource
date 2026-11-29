@@ -1,0 +1,403 @@
+// Credoxy 2.6.6 dump — Roblox 0.746.0.7461264 — version-4dcf516fd7214b1c
+// source: C:\Users\user\Downloads\0.746.0.7461264_decrypted.exe
+// 13/13 types proven, 153s run
+
+#define CLOSURE_CONT_ENC        vmval4   // was vmval3 in 745
+#define LSTATE_STACKSIZE_ENC    vmval1   // was vmval2 in 745
+#define PROTO_ABSLINEINFO_ENC   vmval4   // same
+#define PROTO_DEBUGINSN_ENC     vmval4   // was vmval3 in 745
+#define PROTO_DEBUGNAME_ENC     vmval4   // was vmval3 in 745
+#define PROTO_LINEINFO_ENC      vmval3   // same
+#define PROTO_LOCVARS_ENC       vmval2   // was vmval3 in 745
+#define PROTO_SOURCE_ENC        vmval1   // same
+#define PROTO_TYPEINFO_ENC      vmval4   // was vmval2 in 745
+#define PROTO_UPVALUES_ENC      vmval4   // same
+#define PROTO_USERDATA_ENC      vmval3   // was vmval1 in 745
+#define TSTRING_HASH_ENC        vmval2   // same
+#define UDATA_META_ENC          vmval2   // same
+
+// ============================================================
+// GCObject -- 3/3 named, size 0x3
+// ============================================================
+struct GCObject {
+    uint8_t  marked;    // 0x0
+    uint8_t  tt;        // 0x1
+    uint8_t  memcat;    // 0x2
+};
+
+// ============================================================
+// Proto -- size 0xF0 (240) — MAJOR RESHUFFLE from 745 (was 0xE8/232)
+// ============================================================
+struct Proto {
+    uint8_t   marked;              // 0x0
+    uint8_t   tt;                  // 0x1
+    uint8_t   memcat;              // 0x2
+    uint8_t   is_vararg;           // 0x3   (was nups in 745)
+    uint8_t   maxstacksize;        // 0x4   (was numparams in 745)
+    uint8_t   nups;                // 0x5   (was flags in 745)
+    uint8_t   flags;               // 0x6   (was is_vararg in 745)
+    uint8_t   numparams;           // 0x7   (was maxstacksize in 745)
+    void*     execdata;            // 0x8   (was lineinfo in 745)
+    uintptr_t exectarget;          // 0x10
+    char      _gap_0x18[0x8];
+    PROTO_UPVALUES_ENC<TString**>     upvalues;      // 0x20  vmval4
+    uint32_t  field_0x28;          // 0x28
+    char      _gap_0x2c[0x4];
+    PROTO_TYPEINFO_ENC<uint8_t*>      typeinfo;      // 0x30  vmval4
+    GCObject* gclist;              // 0x38
+    PROTO_LINEINFO_ENC<uint8_t*>      lineinfo;      // 0x40  vmval3
+    PROTO_DEBUGINSN_ENC<uint8_t*>     debuginsn;     // 0x48  vmval4
+    struct Proto** p;              // 0x50
+    PROTO_SOURCE_ENC<TString*>        source;        // 0x58  vmval1
+    TValue*   k;                   // 0x60
+    Instruction* code;             // 0x68
+    PROTO_ABSLINEINFO_ENC<int*>       abslineinfo;   // 0x70  vmval4
+    PROTO_LOCVARS_ENC<struct LocVar*> locvars;       // 0x78  vmval2
+    PROTO_USERDATA_ENC<void*>         userdata;      // 0x80  vmval3
+    uint64_t  field_0x88;          // 0x88
+    const Instruction* codeentry;  // 0x90
+    uint32_t  field_0x98;          // 0x98
+    int       sizelocvars;         // 0x9c
+    int       sizeupvalues;        // 0xa0
+    uint32_t  field_0xa4;          // 0xa4
+    int       sizecode;            // 0xa8
+    int       sizek;               // 0xac
+    int       sizelineinfo;        // 0xb0
+    char      _gap_0xb4[0x4];
+    int       sizetypeinfo;        // 0xb8
+    int       linegaplog2;         // 0xbc
+    FeedbackVectorSlot* feedbackvec; // 0xc0
+    uint32_t  feedbackvecsize;     // 0xc8
+    uint32_t  funid;               // 0xcc
+    Proto*    optimized;           // 0xd0
+    char      _gap_0xd8[0x8];
+    uint64_t  cost;                // 0xe0
+    uint64_t  field_0xe8;          // 0xe8
+};
+
+// ============================================================
+// TString -- size 0x20
+// NOTE: 745 had atomflag@4 (uint16); 746 splits into marker@4 (int16) + atom@6
+// ============================================================
+struct TString {
+    uint8_t  marked;       // 0x0
+    uint8_t  tt;           // 0x1
+    uint8_t  memcat;       // 0x2
+    char     _gap_0x3[0x1];
+    int16_t  marker;       // 0x4   (was atomflag uint16 in 745)
+    int16_t  atom;         // 0x6
+    TString* next;         // 0x8
+    TSTRING_HASH_ENC<unsigned int> hash;  // 0x10  vmval2
+    unsigned int len;      // 0x14
+    char     data;         // 0x18
+    char     _gap_0x19[0x7];
+};
+
+// ============================================================
+// Udata -- size 0x18 — unchanged from 745
+// ============================================================
+struct Udata {
+    uint8_t  marked;       // 0x0
+    uint8_t  tt;           // 0x1
+    uint8_t  memcat;       // 0x2
+    uint8_t  tag;          // 0x3
+    int      len;          // 0x4
+    UDATA_META_ENC<struct LuaTable*> metatable; // 0x8  vmval2
+    char     data;         // 0x10
+    char     _gap_0x11[0x7];
+};
+
+// ============================================================
+// stringtable -- 3/3 named
+// NOTE: 745 had hash@0 nuse@8 size@C; 746 has nuse@0 size@4 hash@C
+// ============================================================
+struct stringtable {
+    uint32_t nuse;         // 0x0   (was hash in 745)
+    int      size;         // 0x4
+    char     _gap_0x8[0x4];
+    TString** hash;        // 0xc   (was at 0x0 in 745)
+};
+
+// ============================================================
+// Closure -- field order reshuffled from 745
+// ============================================================
+struct Closure {
+    uint8_t  marked;       // 0x0
+    uint8_t  tt;           // 0x1
+    uint8_t  memcat;       // 0x2
+    uint8_t  preload;      // 0x3   (was isC in 745)
+    uint8_t  nupvalues;    // 0x4   (same)
+    uint8_t  isC;          // 0x5   (was preload in 745)
+    uint8_t  stacksize;    // 0x6   (same)
+    char     _gap_0x7[0x1];
+    GCObject* gclist;      // 0x8
+    struct LuaTable* env;  // 0x10
+    TString* u_debugname;  // 0x18  union c.debugname (was union c.f in 745 c-closure)
+    CLOSURE_CONT_ENC<lua_Continuation> u_cont;  // 0x20  vmval4 (was c.cont at 0x8 in 745 union)
+    lua_CFunction u_f;     // 0x28  (was union c.debugname at 0x10 in 745)
+    TValue   u_upvals;     // 0x30
+};
+
+// ============================================================
+// LuaTable -- field byte order within header reshuffled
+// 745: tmcache@3, lsizenode@4, readonly@5, safeenv@6, nodemask8@7
+// 746: tmcache@3, safeenv@4, nodemask8@5, readonly@6, lsizenode@7
+// ============================================================
+struct LuaTable {
+    uint8_t  marked;       // 0x0
+    uint8_t  tt;           // 0x1
+    uint8_t  memcat;       // 0x2
+    uint8_t  tmcache;      // 0x3
+    uint8_t  safeenv;      // 0x4   (was lsizenode)
+    uint8_t  nodemask8;    // 0x5   (was readonly)
+    uint8_t  readonly;     // 0x6   (was safeenv)
+    uint8_t  lsizenode;    // 0x7   (was nodemask8)
+    int      sizearray;    // 0x8
+    int      lastfree;     // 0xc
+    struct LuaTable* metatable;  // 0x10
+    GCObject* gclist;      // 0x18
+    LuaNode* node;         // 0x20
+    TValue*  array;        // 0x28
+};
+
+// ============================================================
+// TValue -- size 0x10 — unchanged
+// ============================================================
+struct TValue {
+    Value value;           // 0x0
+    int   extra;           // 0x8
+    int   tt;              // 0xc
+};
+
+// ============================================================
+// LuaNode -- size 0x20
+// NOTE: 745 had key@0 val@10; 746 has val@0 key@10 (swap!)
+// ============================================================
+struct LuaNode {
+    TValue val;            // 0x0
+    TKey   key;            // 0x10
+};
+
+// ============================================================
+// CallInfo -- size 0x30 — fully reshuffled
+// 745: p@0, func@8, base@10, top@18, savedpc@20, nresults@28, flags@2C
+// 746: base@0, top@8, func@10, p@18, savedpc@20, nresults@28, flags@2C
+// ============================================================
+struct CallInfo {
+    StkId    base;         // 0x0   (was Proto* p)
+    StkId    top;          // 0x8   (was TValue* func)
+    StkId    func;         // 0x10  (was TValue* base)
+    Proto*   p;            // 0x18  (was TValue* top)
+    const Instruction* savedpc;  // 0x20
+    int      nresults;     // 0x28
+    unsigned int flags;    // 0x2c
+};
+
+// ============================================================
+// lua_State -- size 0x88 — MAJOR RESHUFFLE from 745
+// ============================================================
+struct lua_State {
+    uint8_t  marked;       // 0x0
+    uint8_t  tt;           // 0x1
+    uint8_t  memcat;       // 0x2
+    uint8_t  status;       // 0x3
+    bool     singlestep;   // 0x4   (was activememcat in 745)
+    bool     isactive;     // 0x5   (was singlestep)
+    uint8_t  activememcat; // 0x6   (was isactive)
+    char     _gap_0x7[0x1];
+    RobloxExtraSpace* userdata; // 0x8   (was nCcalls@8 in 745; userdata was at 0x20)
+    LuaTable* gt;          // 0x10  (was end_ci@10 in 745; gt was at 0x80)
+    TString*  namecall;    // 0x18  (was base_ci@18 in 745; namecall was at 0x68)
+    CallInfo* end_ci;      // 0x20  (was userdata@20 in 745; end_ci was at 0x10)
+    CallInfo* base_ci;     // 0x28  (was gclist@28 in 745; base_ci was at 0x18)
+    UpVal*    openupval;   // 0x30  (was ci@30 in 745; openupval was at 0x78)
+    unsigned short nCcalls;    // 0x38 (was global@38 in 745)
+    unsigned short baseCcalls; // 0x3a
+    int      cachedslot;   // 0x3c
+    GCObject* gclist;      // 0x40  (was stack@40 in 745; gclist was at 0x28)
+    StkId    stack;        // 0x48
+    global_State* global;  // 0x50  vmval3 (was base@50 in 745; global was at 0x38)
+    StkId    base;         // 0x58  vmval3
+    StkId    top;          // 0x60
+    StkId    stack_last;   // 0x68  (was finalizers in 745; stack_last was at 0x58)
+    CallInfo* ci;          // 0x70  (was stacksize in 745; ci was at 0x30)
+    LSTATE_STACKSIZE_ENC<int> stacksize;  // 0x78  vmval1 (was openupval in 745)
+    uint64_t field_0x80;   // 0x80
+};
+
+// ============================================================
+// global_State -- MASSIVE RESHUFFLE from 745 (whole offsets table rewritten)
+// 745 size was 21,904 (0x5590). 746 is larger (gcmetrics still at the end).
+// Only the most load-bearing offsets listed here; full dump below.
+// ============================================================
+struct global_State {
+    uint8_t  currentwhite;    // 0x0   (was strt in 745; currentwhite was at 0x38)
+    uint8_t  field_0x1;       // 0x1
+    uint8_t  gcstate;         // 0x2   (was at 0x39 in 745)
+    char     _gap_0x3[0x5];
+    lua_Alloc frealloc;       // 0x8   (was at 0x28 in 745)
+    void*    ud;              // 0x10  (was at 0x30 in 745)
+    int      gcstepsize;      // 0x18  (was at 0x40 in 745)
+    int      gcstepmul;       // 0x1c  (was at 0x44 in 745)
+    int      gcgoal;          // 0x20  (was at 0x3c in 745)
+    char     _gap_0x24[0x4];
+    GCObject* gray;           // 0x28  (was at 0x10 in 745)
+    GCObject* grayagain;      // 0x30  (was at 0x20 in 745)
+    GCObject* weak;           // 0x38  (was at 0x18 in 745)
+    uint32_t field_0x40;      // 0x40
+    stringtable strt;         // 0x44  (was at 0x0 in 745)
+    char     _gap_0x54[0x4];
+    uint32_t field_0x58;      // 0x58
+    uint8_t  field_0x5c;      // 0x5c
+    char     _gap_0x5d[0x3];
+    size_t   GCthreshold;     // 0x60  (was at 0x48 in 745)
+    size_t   totalbytes;      // 0x68  (was at 0x50 in 745)
+    char     _gap_0x70[0x8];
+    struct lua_State* mainthread; // 0x78  (was at 0x70 in 745)
+    UpVal    uvhead;          // 0x80  (was at 0x78 in 745)
+    uint64_t field_0xa8;      // 0xa8
+    struct lua_Page* freepages;    // 0xb0  (was single ptr at 0xa0 as array[40] in 745)
+    char     _gap_0xb8[0x138];
+    struct lua_Page* freegcopages; // 0x1f0  (was array[40] starting 0x1e0 in 745)
+    char     _gap_0x1f8[0x140];
+    struct LuaTable* mt;      // 0x338 (was mt[LUA_T_COUNT] at 0x438 in 745)
+    char     _gap_0x340[0x20];
+    uint64_t field_0x360;     // 0x360
+    char     _gap_0x368[0x40];
+    TString* ttname;          // 0x3a8 (was ttname[] at 0x3c8 in 745)
+    char     _gap_0x3b0[0x68];
+    TString* tmname;          // 0x418 (was tmname[TM_N] at 0x320 in 745)
+    uint64_t field_0x420;     // 0x420
+    char     _gap_0x428[0x8];
+    uint64_t field_0x430;     // 0x430 .. 0x478 (unknown members)
+    uint64_t field_0x438;
+    uint64_t field_0x440;
+    uint64_t field_0x448;
+    uint64_t field_0x450;
+    uint64_t field_0x458;
+    uint64_t field_0x460;
+    uint64_t field_0x468;
+    uint64_t field_0x470;
+    uint64_t field_0x478;
+    char     _gap_0x480[0x10];
+    uint64_t field_0x490;
+    uint64_t field_0x498;
+    uint64_t field_0x4a0;
+    char     _gap_0x4a8[0x178];
+    TValue   pseudotemp;      // 0x620 (was at 0x608 in 745)
+    TValue   registry;        // 0x630 (was at 0x618 in 745)
+    uint32_t field_0x640;     // 0x640
+    char     _gap_0x644[0x34];
+    uint64_t field_0x678;
+    char     _gap_0x680[0x10];
+    uint64_t field_0x690;
+    char     _gap_0x698[0x10];
+    uint64_t field_0x6a8;
+    char     _gap_0x6b0[0x8];
+    uint64_t field_0x6b8;
+    char     _gap_0x6c0[0x10];
+    uint64_t field_0x6d0;
+    uint64_t field_0x6d8;
+    uint64_t rngstate;        // 0x6e0 (was at 0x638 in 745)
+    lua_ExecutionCallbacks ecb; // 0x6e8 (was at 0x6d0 in 745)
+    char     _gap_0x730[0x210];
+    lua_UdataDirectAccessData udatadirect; // 0x940 (was at 0x930 in 745)
+    char     _gap_0x988[0x2c18];
+    struct lua_Page* allgcopages;   // 0x35a0  (was at 0x58 in 745 — HUGE move)
+    struct lua_Page* sweepgcopage;  // 0x35a8  (was at 0x68 in 745)
+    char     _gap_0x35b0[0x2a8];
+    size_t   memcatbytes;      // 0x3858 (was at 0x3848 in 745)
+    char     _gap_0x3860[0x7f8];
+    void (*udatagc)(lua_State*, void*); // 0x4058 (was at 0x4048 in 745)
+    char     _gap_0x4060[0x3f8];
+    lua_UserdataMark udatamark; // 0x4458 (was at 0x4448 in 745)
+    char     _gap_0x4460[0x3f8];
+    LuaTable* udatamt;         // 0x4858 (was at 0x4848 in 745)
+    char     _gap_0x4860[0x3f8];
+    TValue   weakregistry;     // 0x4c58 (was at 0x4c48 in 745)
+    int      weakregistryfree; // 0x4c68
+    char     _gap_0x4c6c[0x4];
+    lua_EmbedderGc embeddergc; // 0x4c70 (was at 0x4160 in 745)
+    TString* lightuserdataname;// 0x4c78 (was at 0x4c68 in 745)
+    char     _gap_0x4c80[0x808];
+    struct Closure* builtinPcall;  // 0x5488 (was at 0x5478 in 745)
+    struct Closure* builtinXpcall; // 0x5490 (was at 0x5480 in 745)
+    char     _gap_0x5498[0x48];
+    GCStats  gcstats;          // 0x54e0 (was at 0x54d0 in 745)
+    uint32_t lastprotoid;      // 0x5598 (was at 0x5588 in 745)
+    char     _gap_0x559c[0x4];
+    GCMetrics gcmetrics;       // 0x55a0 (was at 0x5590 in 745)
+};
+
+// ============================================================
+// lua_Debug -- 11/13 named
+// ============================================================
+struct lua_Debug {
+    const char* short_src;    // 0x0
+    const char* source;       // 0x8
+    const char* what;         // 0x10
+    const char* name;         // 0x18
+    char     _gap_0x20[0x4];
+    int      protoid;         // 0x24
+    int      currentline;     // 0x28
+    char     _gap_0x2c[0x4];
+    void*    userdata;        // 0x30
+    uint8_t  nupvals;         // 0x38
+    uint8_t  isvararg;        // 0x39
+    uint8_t  nparams;         // 0x3a
+    char     ssbuf;           // 0x3b
+};
+
+// ============================================================
+// lua_Page -- unchanged shape
+// ============================================================
+struct lua_Page {
+    lua_Page* listprev;       // 0x0
+    lua_Page* listnext;       // 0x8
+    lua_Page* prev;           // 0x10
+    lua_Page* next;           // 0x18
+    int       pageSize;       // 0x20
+    int       blockSize;      // 0x24
+    void*     freeList;       // 0x28
+    int       freeNext;       // 0x30
+    char      _gap_0x34[0x4];
+    int       busyBlocks;     // 0x38
+    char      padding;        // 0x3c
+    char      _gap_0x3d[0x3];
+    char      data;           // 0x40
+};
+
+// ============================================================
+// RobloxExtraSpace -- size 0xB8 (184) — field order mostly stable from 745
+// 745 had Shared._container as RBX::Intrusive::Set*, 746 just has Shared*
+// identity/capabilities layout within shifted — see per-field notes
+// ============================================================
+struct RobloxExtraSpace {
+    RobloxExtraSpace* next;   // 0x0
+    Shared* _container;       // 0x8   (was RBX::Intrusive::Set<...>* in 745)
+    RobloxExtraSpace* prev;   // 0x10
+    std::shared_ptr<Shared> shared; // 0x18
+    void*    node;            // 0x28  (NEW slot in 746 — was gap in 745)
+    std::weak_ptr<const void> InstanceDefiningCapabilities; // 0x30
+    std::weak_ptr<void> actor; // 0x40
+    std::weak_ptr<void> script; // 0x50 (was identity@60/scriptContext@70 in 745)
+    char     _gap_0x60[0x8];
+    uint64_t identityFlags;   // 0x68  (was identity.type at 0x60 in 745)
+    uint64_t identity;        // 0x70  (was identity.assetId at 0x68 in 745)
+    uint64_t scriptContextMetadata; // 0x78
+    char     _gap_0x80[0x18];
+    std::weak_ptr<void> targetInstance; // 0x98
+    bool     isThreadTerminated; // 0xa8
+    bool     isYielded;       // 0xa9
+    uint8_t  flags[2];        // 0xaa
+    uint32_t threadFlags;     // 0xac
+    void*    customThreadData;// 0xb0
+};
+
+// ============================================================
+// SharedExtraSpace -- 1/1 named
+// ============================================================
+struct SharedExtraSpace {
+    char      _gap_0x0[0x18];
+    uintptr_t ScriptContext;  // 0x18
+};

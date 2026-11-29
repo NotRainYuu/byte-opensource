@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Byte</title>
+<link rel="icon" href="/logo.png" />
+
+<!-- CDN that already serves Monaco; reuse it for the Geist variable fonts so the
+     launcher renders in the same type as the website. System stack falls back. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs/editor/editor.main.css" />
+
+<link rel="stylesheet" href="/styles.css?v=20261002" />
+</head>
+<body>
+
+  <!-- ================= BOOT SPLASH ================= -->
+  <div class="boot" id="app-boot" role="status" aria-live="polite">
+    <img class="boot-logo" src="/logo.png" alt="" onerror="this.style.display='none'" />
+    <div class="boot-bar"><span></span></div>
+    <div class="boot-msg">Starting Byte…</div>
+  </div>
+
+  <!-- ================= LICENSE GATE ================= -->
+  <div class="modal-scrim" id="license-scrim" role="dialog" aria-modal="true" aria-labelledby="license-title">
+    <div class="modal">
+      <div class="modal-brand">
+        <img src="/logo.png" alt="" onerror="this.style.display='none'" />
+        <span class="mark">Byte</span>
+      </div>
+      <h1 id="license-title" class="text-gradient">Activate your license</h1>
+      <p class="subtitle">Enter your Byte key to continue. On first successful activation it binds to this computer.</p>
+
+      <div class="field">
+        <label for="license-input">License key</label>
+        <input type="text" id="license-input" class="mono" placeholder="BYTE-XXXX-XXXX-XXXX-XXXX"
+               spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="license-status" />
+      </div>
+      <button class="btn primary block lg" id="license-submit">Activate</button>
+      <div class="status-line" id="license-status" aria-live="polite">Waiting for input.</div>
+
+      <div class="license-divider"><span>or</span></div>
+
+      <button class="btn ghost block" id="license-getkey">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5l2 4.3 4.5.5-3.4 3 1 4.4L8 11.9 3.9 13.7l1-4.4-3.4-3 4.5-.5z"/></svg>
+        Get a free 24-hour key
+      </button>
+      <div class="license-hint" id="license-getkey-hint">
+        <svg class="ic" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4M8 4.8h.01"/></svg>
+        <span>Opens work.ink in your browser. Complete one checkpoint and this screen unlocks automatically.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TITLEBAR ================= -->
+  <header class="titlebar">
+    <div class="brand">
+      <span class="logo-wrap"><img src="/logo.png" alt="Byte" onerror="this.style.display='none'" /></span>
+      <span>Byte</span>
+    </div>
+    <div class="status-chip" id="chip-status">
+      <span class="dot-pulse" id="chip-dot"></span>
+      <span id="chip-status-text">Waiting for Roblox</span>
+    </div>
+    <div class="spacer"></div>
+    <div class="win-controls">
+      <button title="Minimize" aria-label="Minimize" id="win-min">
+        <svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor"><rect x="2" y="5.5" width="8" height="1" rx="0.5"/></svg>
+      </button>
+      <button title="Maximize" aria-label="Maximize" id="win-max">
+        <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg>
+      </button>
+      <button title="Close" aria-label="Close" class="close" id="win-close">
+        <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= APP ================= -->
+  <div class="app">
+
+    <!-- Sidebar -->
+    <nav class="sidebar" aria-label="Primary">
+      <div class="nav-scroll scrollbar-none">
+        <div class="section">Workspace</div>
+        <button class="nav-item active" data-page="execution" aria-current="page">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3.5 3L11 8L3.5 13V3Z" stroke-linejoin="round"/></svg>
+          <span class="label">Executor</span>
+        </button>
+        <button class="nav-item" data-page="library">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2.5h6l3 3v8H3z" stroke-linejoin="round"/><path d="M9 2.5v3h3"/></svg>
+          <span class="label">Script Library</span>
+        </button>
+        <button class="nav-item" data-page="console">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M4.5 6.5L6.5 8l-2 1.5M8 9.5h3.5"/></svg>
+          <span class="label">Console</span>
+        </button>
+
+        <div class="section">Account</div>
+        <button class="nav-item" data-page="account">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.5 13.5c1-3 3.6-4.3 5.5-4.3s4.5 1.3 5.5 4.3"/></svg>
+          <span class="label">Account</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.3"/><path d="M8 1.6v2M8 12.4v2M1.6 8h2M12.4 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M3.5 12.5l1.4-1.4M11.1 4.9l1.4-1.4"/></svg>
+          <span class="label">Settings</span>
+        </button>
+
+        <div class="section">Community</div>
+        <button class="nav-item external" data-url="https://discord.gg/xbyte">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M13.55 3.47A11.46 11.46 0 0 0 10.75 2.6a.05.05 0 0 0-.05.02c-.12.22-.26.5-.36.73a10.75 10.75 0 0 0-3.17 0c-.1-.23-.24-.51-.36-.73a.05.05 0 0 0-.05-.02 11.5 11.5 0 0 0-2.8.87.04.04 0 0 0-.02.02C1.78 6.32 1.28 9.06 1.53 11.77c0 .02.01.03.03.04a11.44 11.44 0 0 0 3.44 1.71.05.05 0 0 0 .05-.02c.27-.36.5-.75.7-1.16a.05.05 0 0 0-.03-.07 7.68 7.68 0 0 1-1.08-.51.05.05 0 0 1 0-.08l.22-.17a.05.05 0 0 1 .05 0c2.27 1.04 4.72 1.04 6.96 0a.05.05 0 0 1 .05 0l.22.17a.05.05 0 0 1 0 .08c-.34.2-.7.37-1.08.51a.05.05 0 0 0-.03.07c.2.4.43.79.7 1.15a.05.05 0 0 0 .05.03 11.4 11.4 0 0 0 3.44-1.71.05.05 0 0 0 .03-.04c.3-3.13-.5-5.85-2.12-8.28a.04.04 0 0 0-.02-.02ZM5.86 10.13c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44s1.29.65 1.28 1.44c0 .8-.57 1.44-1.28 1.44Zm4.28 0c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44.72 0 1.29.65 1.28 1.44 0 .8-.56 1.44-1.28 1.44Z"/></svg>
+          <span class="label">Discord Support</span>
+          <svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3L4.5 11.5"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="avatar" id="sidebar-avatar">?</div>
+        <div class="who">
+          <div class="name" id="sidebar-name">Not signed in</div>
+          <div class="meta"><span id="sidebar-tier">—</span> · v<span id="sidebar-version">0.0.0</span></div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="update-banner" id="update-banner" role="region" aria-label="Update available">
+        <div class="ic">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 10V2.5M5 5.5L8 2.5l3 3"/><path d="M2.5 11v2.5h11V11"/></svg>
+        </div>
+        <div class="body">
+          <div class="title">Update available <b id="update-version">?</b></div>
+          <div class="desc" id="update-desc">A new build is on GitHub.</div>
+        </div>
+        <div class="acts">
+          <button class="btn primary sm" id="update-apply">Install &amp; restart</button>
+          <button class="btn subtle sm" id="update-dismiss">Later</button>
+        </div>
+      </div>
+
+      <!-- Executor -->
+      <section class="page active" data-page="execution" aria-label="Executor">
+        <div class="page-head">
+          <div class="heading">
+            <h2>Executor</h2>
+            <span class="sub">Write Luau and run it in the attached session.</span>
+          </div>
+          <div class="head-actions">
+            <span class="badge" id="exec-target"><span class="dot"></span><span id="exec-target-text">No target</span></span>
+          </div>
+        </div>
+
+        <div class="editor-shell">
+          <div class="editor-tabs scrollbar-none" id="editor-tabs" role="tablist" aria-label="Open scripts">
+            <button class="editor-tab add" id="tab-add" title="New tab" aria-label="New tab">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2v8M2 6h8"/></svg>
+            </button>
+          </div>
+          <div class="editor-host" id="editor-host">
+            <div id="monaco-host"></div>
+            <textarea id="fallback-editor" spellcheck="false" placeholder="-- Luau code here"></textarea>
+          </div>
+        </div>
+
+        <div class="exec-toolbar">
+          <button class="btn primary" id="btn-execute">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 3v10l8-5z" stroke-linejoin="round"/></svg>
+            <span class="btn-label">Run</span>
+          </button>
+          <button class="btn" id="btn-inject" title="Attach Byte to Roblox">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.5v6M8 2.5l-2.5 2.5M8 2.5l2.5 2.5"/><rect x="2.5" y="10" width="11" height="3.5" rx="1"/></svg>
+            <span class="btn-label">Inject</span>
+          </button>
+          <button class="btn subtle" id="btn-clipboard" title="Paste from clipboard">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="8" height="11" rx="1.5"/><path d="M6 3V2.2h4V3"/></svg>
+            <span class="btn-label">Paste</span>
+          </button>
+          <button class="btn subtle" id="btn-clear" title="Clear editor">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5h10M6 4.5V3h4v1.5M5 4.5l.6 8h4.8l.6-8"/></svg>
+            <span class="btn-label">Clear</span>
+          </button>
+          <div class="hint" id="run-hint">
+            <span class="kbd">Ctrl</span><span class="kbd">↵</span> to run
+          </div>
+        </div>
+
+        <div class="console panel scrollbar-none" id="console" aria-label="Execution log" aria-live="polite"></div>
+      </section>
+
+      <!-- Library -->
+      <section class="page" data-page="library" aria-label="Script library">
+        <div class="page-head">
+          <div class="heading">
+            <h2>Script Library</h2>
+            <span class="sub" id="library-count">0 scripts</span>
+          </div>
+          <div class="head-actions">
+            <div class="search">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              <input type="search" id="library-search" placeholder="Search scripts…" spellcheck="false" autocomplete="off" aria-label="Search scripts" />
+            </div>
+          </div>
+        </div>
+        <div class="library-grid scrollbar-none" id="library-grid"></div>
+      </section>
+
+      <!-- Console -->
+      <section class="page" data-page="console" aria-label="Console">
+        <div class="page-head">
+          <div class="heading">
+            <h2>Console</h2>
+            <span class="sub">Live output from the injected Byte session.</span>
+          </div>
+          <div class="head-actions">
+            <button class="btn subtle sm" id="btn-console-clear">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5h10M6 4.5V3h4v1.5M5 4.5l.6 8h4.8l.6-8"/></svg>
+              Clear
+            </button>
+          </div>
+        </div>
+        <div class="console full scrollbar-none" id="console-full" aria-label="Console output" aria-live="polite"></div>
+      </section>
+
+      <!-- Account -->
+      <section class="page" data-page="account" aria-label="Account">
+        <div class="page-head">
+          <div class="heading">
+            <h2>Account</h2>
+            <span class="sub">Your license, hardware binding, and Discord link.</span>
+          </div>
+        </div>
+
+        <div class="card pad" style="margin-bottom:14px;">
+          <div class="account-identity">
+            <div class="avatar-lg" id="account-avatar">?</div>
+            <div class="who">
+              <div class="name" id="account-name">Byte Member</div>
+              <div class="sub">
+                <span class="badge brand" id="account-tier-badge"><span class="dot"></span><span id="account-tier">—</span></span>
+                <span id="account-discord">not linked</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="rows">
+            <div class="setting-row">
+              <div>
+                <div class="label">License key</div>
+                <div class="desc">Bound to this machine. Keep it private.</div>
+              </div>
+              <div class="action" style="min-width:230px;">
+                <div class="key-field" style="flex:1;">
+                  <span class="key-val masked" id="account-key">not activated</span>
+                </div>
+                <button class="btn subtle sm icon" id="btn-key-reveal" title="Show / hide key" aria-label="Show or hide key">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 8S3.8 3.5 8 3.5 14.5 8 14.5 8 12.2 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="1.8"/></svg>
+                </button>
+                <button class="btn subtle sm" id="btn-copy-key">Copy</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="label">Hardware ID</div>
+                <div class="desc mono" id="account-hwid">unbound</div>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="label">Discord</div>
+                <div class="desc">Link your account for role sync and support.</div>
+              </div>
+              <div class="action">
+                <button class="btn primary sm" id="btn-discord-link">
+                  <svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path d="M13.55 3.47A11.46 11.46 0 0 0 10.75 2.6a.05.05 0 0 0-.05.02c-.12.22-.26.5-.36.73a10.75 10.75 0 0 0-3.17 0c-.1-.23-.24-.51-.36-.73a.05.05 0 0 0-.05-.02 11.5 11.5 0 0 0-2.8.87.04.04 0 0 0-.02.02C1.78 6.32 1.28 9.06 1.53 11.77c0 .02.01.03.03.04a11.44 11.44 0 0 0 3.44 1.71.05.05 0 0 0 .05-.02c.27-.36.5-.75.7-1.16a.05.05 0 0 0-.03-.07 7.68 7.68 0 0 1-1.08-.51.05.05 0 0 1 0-.08l.22-.17a.05.05 0 0 1 .05 0c2.27 1.04 4.72 1.04 6.96 0a.05.05 0 0 1 .05 0l.22.17a.05.05 0 0 1 0 .08c-.34.2-.7.37-1.08.51a.05.05 0 0 0-.03.07c.2.4.43.79.7 1.15a.05.05 0 0 0 .05.03 11.4 11.4 0 0 0 3.44-1.71.05.05 0 0 0 .03-.04c.3-3.13-.5-5.85-2.12-8.28a.04.04 0 0 0-.02-.02ZM5.86 10.13c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44s1.29.65 1.28 1.44c0 .8-.57 1.44-1.28 1.44Zm4.28 0c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44.72 0 1.29.65 1.28 1.44 0 .8-.56 1.44-1.28 1.44Z"/></svg>
+                  <span id="btn-discord-label">Connect Discord</span>
+                </button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="label">Session</div>
+                <div class="desc">Sign out and remove the local license file from this machine.</div>
+              </div>
+              <div class="action">
+                <button class="btn danger sm" id="btn-signout">Sign out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="page" data-page="settings" aria-label="Settings">
+        <div class="page-head">
+          <div class="heading">
+            <h2>Settings</h2>
+            <span class="sub">Behavior, editor, and updates.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Injection</div>
+          <div class="rows">
+            <div class="setting-row">
+              <div>
+                <div class="label">Auto-inject on Roblox launch</div>
+                <div class="desc">Attach Byte automatically once Roblox has fully started.</div>
+              </div>
+              <div class="action">
+                <button class="switch" id="switch-autoinject" role="switch" aria-checked="false" aria-label="Auto-inject on Roblox launch"><span class="knob"></span></button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="label">Force-close Roblox</div>
+                <div class="desc">Terminate every running Roblox process. Useful when a session is stuck.</div>
+              </div>
+              <div class="action">
+                <button class="btn danger sm" id="btn-kill-roblox">Close Roblox</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Editor</div>
+          <div class="rows">
+            <div class="setting-row">
+              <div>
+                <div class="label">Tab width</div>
+                <div class="desc">Number of spaces inserted per indent in the editor.</div>
+              </div>
+              <div class="action">
+                <select id="select-tabsize" style="width:84px;">
+                  <option value="2">2</option>
+                  <option value="4">4</option>
+                  <option value="8">8</option>
+                </select>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="label">Word wrap</div>
+                <div class="desc">Wrap long lines in the editor instead of scrolling horizontally.</div>
+              </div>
+              <div class="action">
+                <button class="switch" id="switch-wordwrap" role="switch" aria-checked="false" aria-label="Word wrap"><span class="knob"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Updates</div>
+          <div class="rows">
+            <div class="setting-row">
+              <div>
+                <div class="label">Auto-update</div>
+                <div class="desc">Check for new Byte builds on startup and every 30 minutes.</div>
+              </div>
+              <div class="action">
+                <button class="switch on" id="switch-autoupdate" role="switch" aria-checked="true" aria-label="Auto-update"><span class="knob"></span></button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="label">Current version</div>
+                <div class="desc mono" id="settings-version">?</div>
+              </div>
+              <div class="action">
+                <button class="btn subtle sm" id="btn-check-update">Check now</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="label">Latest available</div>
+                <div class="desc mono" id="settings-latest">?</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Connection</div>
+          <div class="rows">
+            <div class="setting-row">
+              <div>
+                <div class="label">Executor bridge</div>
+                <div class="desc mono" id="settings-bridge">http://127.0.0.1:8734</div>
+              </div>
+              <div class="action">
+                <span class="badge" id="bridge-badge"><span class="dot"></span><span id="bridge-badge-text">checking…</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Statusbar -->
+    <footer class="statusbar">
+      <div class="item mono"><span class="k">Byte</span><span class="v" id="sb-version">?</span></div>
+      <div class="item" id="sb-pid"><span class="v">No process</span></div>
+      <div class="item"><span class="k">Tier</span><span class="v" id="sb-tier">—</span></div>
+      <div class="spacer"></div>
+      <div class="update-pill" id="sb-update" style="display:none;">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 10V3M5 6l3-3 3 3"/><path d="M3 12h10"/></svg>
+        Update ready
+      </div>
+    </footer>
+  </div>
+
+  <div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+
+<script src="/app.js?v=20261002"></script>
+</body>
+</html>

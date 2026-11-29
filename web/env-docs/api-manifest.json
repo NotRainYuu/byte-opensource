@@ -1,0 +1,4000 @@
+{
+  "version": "Byte 1.0.22",
+  "sourceHashes": {
+    "Environment.cpp": "0ede354b7496aaedd3d3f05ff069449673c6e5c15484bc769185eee3e2ae3a08",
+    "Shared/Shared.hpp": "c554d160e9f8205fd4d006c784969e2aabd45e2f0d8a69b2d89a4eefb418875a",
+    "WebSocket/Transport.hpp": "406d6b2e4fe2d7d37de717db972ddfd88037aa58f7bf678537a9e32a28704980",
+    "Helper/Sha3.hpp": "6e375b70f49330b3d3d34d431cc740edac8e8eb01cbeea6620e5c41616b4dd1f",
+    "Actors.hpp": "ab571fe1f2548af58393c88fb191c2d9d17dcec8be1c6dff751bb5527ff420ce",
+    "Cache.hpp": "ae904a1053e7d4917c8a82f8e6e68bb81150e58e222e968421dc1bde380c80f0",
+    "Closures.hpp": "bdfbfb7ee51fa80cf251191a3eedad67ed6f43506a7bf69016d40deb625e37d8",
+    "Crypt.cpp": "2477836b3aa2c9cc4543776954544b8f4c70512701ff24a726dc67f0bf546de6",
+    "Debug.hpp": "e16bcb3aef1b107fd8f43c94d72199bca07ab3fa27a52bf07cb39abfe66bf007",
+    "Drawing.hpp": "be4a1c521881b7da1d5987bba99904176a97568034dfaf9b393d972e8f70220f",
+    "FileDialog.hpp": "a7541c729508e402d838ae3cfccf9f325a1680fd7b8291cf378317f1185b55cb",
+    "Filesystem.hpp": "311fb18484f66c06ff4b830579e11462646ae8e3a3ea038f663f82eb44580ae4",
+    "Http.hpp": "4a915606a0e365931a7d6b7a3c110e53b04bb98272245e80cfc0517c201beae0",
+    "Input.hpp": "847c26fc344f085f15f8d7286c7dc6b6507845f98b1a3edc6e80fd684ff411ed",
+    "Instance.hpp": "54ccdf9cd2bd620dfda471d63b80aca91c8dfa272807ca7a2e717dad8e7375d2",
+    "Metatable.hpp": "8f0c075d24486e890a3a9c0ba3086a89255aff75612211b84bf464275706c4cb",
+    "Misc.hpp": "c0818458a96f88d19c09f7bf740c31e003ff1e066655a26ebfcee555ae6236fc",
+    "Oth.hpp": "a1565befaff5a06684958a58a05cb618e37862f78d1d451018b3163fc14ab993",
+    "RConsole.hpp": "10df9c5df71dc89c0aa0c7cfb4c49a2998c2a3000636a5d1e1cbb139b20775ba",
+    "Raknet.hpp": "35b191a1ee91b586d1d7823034b0cc25955ed3c271a3f94c4298ae3d4206d718",
+    "Reflection.hpp": "4f9020a46d7771f5c69af6ff50b195a5482a318008622e78bc010a9814785cb0",
+    "Script.hpp": "9fb9fc71ddd2d2d050194dadd28b618b1ce7e16e0bc6192ad90f9f542417950f",
+    "Signal.hpp": "95482bcd23a7a0b3c2fafa07e4f7f2cbd8248808fad7f35ec223517108457aee",
+    "Websocket.hpp": "1569c0bedeee3738aa8038f50dbb79169a694c06a88b2c33b1496e1ebe1f1faa"
+  },
+  "exports": [
+    {
+      "file": "Cache.hpp",
+      "target": "invalidate",
+      "name": "cache.invalidate",
+      "line": 180,
+      "definitionLine": 24,
+      "page": "reference/cache/cache-invalidate",
+      "signature": "cache.invalidate(instance: Instance): ()"
+    },
+    {
+      "file": "Cache.hpp",
+      "target": "validate",
+      "name": "cache.validate",
+      "line": 181,
+      "definitionLine": 86,
+      "page": "reference/cache/cache-validate",
+      "signature": "cache.validate(instance: Instance): boolean"
+    },
+    {
+      "file": "Cache.hpp",
+      "target": "iscached",
+      "name": "cache.iscached",
+      "line": 182,
+      "definitionLine": 65,
+      "page": "reference/cache/cache-iscached",
+      "signature": "cache.iscached(instance: Instance): boolean"
+    },
+    {
+      "file": "Cache.hpp",
+      "target": "replace",
+      "name": "cache.replace",
+      "line": 183,
+      "definitionLine": 43,
+      "page": "reference/cache/cache-replace",
+      "signature": "cache.replace(old: Instance, new: Instance): ()"
+    },
+    {
+      "file": "Cache.hpp",
+      "target": "cloneref",
+      "name": "cloneref",
+      "line": 187,
+      "definitionLine": 120,
+      "page": "reference/cache/cloneref",
+      "signature": "cloneref(instance: Instance): Instance"
+    },
+    {
+      "file": "Cache.hpp",
+      "target": "cloneref",
+      "name": "clonereference",
+      "line": 188,
+      "definitionLine": 120,
+      "page": "reference/cache/cloneref",
+      "signature": "cloneref(instance: Instance): Instance"
+    },
+    {
+      "file": "Cache.hpp",
+      "target": "compareinstances",
+      "name": "compareinstances",
+      "line": 189,
+      "definitionLine": 157,
+      "page": "reference/cache/compareinstances",
+      "signature": "compareinstances(a: Instance, b: Instance): boolean"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "getfunctionhash",
+      "name": "getfunctionhash",
+      "line": 897,
+      "definitionLine": 866,
+      "page": "reference/crypt/getfunctionhash",
+      "signature": "getfunctionhash(fn: function): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64encode",
+      "name": "base64encode",
+      "line": 898,
+      "definitionLine": 444,
+      "page": "reference/crypt/base64_encode",
+      "signature": "base64_encode(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64_encode",
+      "name": "base64_encode",
+      "line": 900,
+      "definitionLine": 464,
+      "page": "reference/crypt/base64_encode",
+      "signature": "base64_encode(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64encode",
+      "name": "base64.encode",
+      "line": 907,
+      "definitionLine": 444,
+      "page": "reference/crypt/base64_encode",
+      "signature": "base64_encode(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64encode",
+      "name": "crypt.base64encode",
+      "line": 914,
+      "definitionLine": 444,
+      "page": "reference/crypt/base64_encode",
+      "signature": "base64_encode(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64_encode",
+      "name": "crypt.base64_encode",
+      "line": 916,
+      "definitionLine": 464,
+      "page": "reference/crypt/base64_encode",
+      "signature": "base64_encode(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64encode",
+      "name": "crypt.base64.encode",
+      "line": 930,
+      "definitionLine": 444,
+      "page": "reference/crypt/base64_encode",
+      "signature": "base64_encode(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64decode",
+      "name": "base64decode",
+      "line": 899,
+      "definitionLine": 453,
+      "page": "reference/crypt/base64_decode",
+      "signature": "base64_decode(encoded: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64_decode",
+      "name": "base64_decode",
+      "line": 901,
+      "definitionLine": 469,
+      "page": "reference/crypt/base64_decode",
+      "signature": "base64_decode(encoded: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64decode",
+      "name": "base64.decode",
+      "line": 908,
+      "definitionLine": 453,
+      "page": "reference/crypt/base64_decode",
+      "signature": "base64_decode(encoded: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64decode",
+      "name": "crypt.base64decode",
+      "line": 915,
+      "definitionLine": 453,
+      "page": "reference/crypt/base64_decode",
+      "signature": "base64_decode(encoded: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64_decode",
+      "name": "crypt.base64_decode",
+      "line": 917,
+      "definitionLine": 469,
+      "page": "reference/crypt/base64_decode",
+      "signature": "base64_decode(encoded: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "base64decode",
+      "name": "crypt.base64.decode",
+      "line": 931,
+      "definitionLine": 453,
+      "page": "reference/crypt/base64_decode",
+      "signature": "base64_decode(encoded: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "lz4compress",
+      "name": "lz4compress",
+      "line": 902,
+      "definitionLine": 628,
+      "page": "reference/crypt/lz4compress",
+      "signature": "lz4compress(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "lz4compress",
+      "name": "crypt.lz4compress",
+      "line": 925,
+      "definitionLine": 628,
+      "page": "reference/crypt/lz4compress",
+      "signature": "lz4compress(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "lz4compress",
+      "name": "crypt.base64.lz4compress",
+      "line": 932,
+      "definitionLine": 628,
+      "page": "reference/crypt/lz4compress",
+      "signature": "lz4compress(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "lz4decompress",
+      "name": "lz4decompress",
+      "line": 903,
+      "definitionLine": 637,
+      "page": "reference/crypt/lz4decompress",
+      "signature": "lz4decompress(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "lz4decompress",
+      "name": "crypt.lz4decompress",
+      "line": 926,
+      "definitionLine": 637,
+      "page": "reference/crypt/lz4decompress",
+      "signature": "lz4decompress(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "lz4decompress",
+      "name": "crypt.base64.lz4decompress",
+      "line": 933,
+      "definitionLine": 637,
+      "page": "reference/crypt/lz4decompress",
+      "signature": "lz4decompress(data: string): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "crypt_encrypt",
+      "name": "crypt.encrypt",
+      "line": 918,
+      "definitionLine": 494,
+      "page": "reference/crypt/crypt-encrypt",
+      "signature": "crypt.encrypt(data: string, key: string, iv: string? = nil, mode: string? = \"CBC\"): (string, string)"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "crypt_decrypt",
+      "name": "crypt.decrypt",
+      "line": 919,
+      "definitionLine": 533,
+      "page": "reference/crypt/crypt-decrypt",
+      "signature": "crypt.decrypt(ciphertext: string, key: string, iv: string, mode: string? = \"CBC\"): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "generatebytes",
+      "name": "crypt.generatebytes",
+      "line": 920,
+      "definitionLine": 474,
+      "page": "reference/crypt/crypt-generatebytes",
+      "signature": "crypt.generatebytes(size: number): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "generatekey",
+      "name": "crypt.generatekey",
+      "line": 921,
+      "definitionLine": 488,
+      "page": "reference/crypt/crypt-generatekey",
+      "signature": "crypt.generatekey(): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "hash",
+      "name": "crypt.hash",
+      "line": 922,
+      "definitionLine": 566,
+      "page": "reference/crypt/crypt-hash",
+      "signature": "crypt.hash(data: string, algorithm: string? = \"sha384\"): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "hmac",
+      "name": "crypt.hmac",
+      "line": 923,
+      "definitionLine": 835,
+      "page": "reference/crypt/crypt-hmac",
+      "signature": "crypt.hmac(key: string, data: string, algorithm: string? = \"sha256\"): string"
+    },
+    {
+      "file": "Crypt.cpp",
+      "target": "random",
+      "name": "crypt.random",
+      "line": 924,
+      "definitionLine": 796,
+      "page": "reference/crypt/crypt-random",
+      "signature": "crypt.random(size: number): string"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "readfile",
+      "name": "readfile",
+      "line": 544,
+      "definitionLine": 258,
+      "page": "reference/filesystem/readfile",
+      "signature": "readfile(path: string): string"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "writefile",
+      "name": "writefile",
+      "line": 545,
+      "definitionLine": 271,
+      "page": "reference/filesystem/writefile",
+      "signature": "writefile(path: string, data: string): ()"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "appendfile",
+      "name": "appendfile",
+      "line": 546,
+      "definitionLine": 283,
+      "page": "reference/filesystem/appendfile",
+      "signature": "appendfile(path: string, data: string): ()"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "listfiles",
+      "name": "listfiles",
+      "line": 547,
+      "definitionLine": 296,
+      "page": "reference/filesystem/listfiles",
+      "signature": "listfiles(path: string? = \"\"): {string}"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "isfile",
+      "name": "isfile",
+      "line": 548,
+      "definitionLine": 333,
+      "page": "reference/filesystem/isfile",
+      "signature": "isfile(path: string): boolean"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "isfolder",
+      "name": "isfolder",
+      "line": 549,
+      "definitionLine": 344,
+      "page": "reference/filesystem/isfolder",
+      "signature": "isfolder(path: string? = \"\"): boolean"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "makefolder",
+      "name": "makefolder",
+      "line": 550,
+      "definitionLine": 355,
+      "page": "reference/filesystem/makefolder",
+      "signature": "makefolder(path: string): ()"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "delfile",
+      "name": "delfile",
+      "line": 551,
+      "definitionLine": 383,
+      "page": "reference/filesystem/delfile",
+      "signature": "delfile(path: string): ()"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "delfolder",
+      "name": "delfolder",
+      "line": 552,
+      "definitionLine": 395,
+      "page": "reference/filesystem/delfolder",
+      "signature": "delfolder(path: string): ()"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "loadfile",
+      "name": "loadfile",
+      "line": 553,
+      "definitionLine": 410,
+      "page": "reference/filesystem/loadfile",
+      "signature": "loadfile(path: string): (function?, string?)"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "dofile",
+      "name": "dofile",
+      "line": 554,
+      "definitionLine": 442,
+      "page": "reference/filesystem/dofile",
+      "signature": "dofile(path: string): (nil?, string?)"
+    },
+    {
+      "file": "Filesystem.hpp",
+      "target": "getcustomasset",
+      "name": "getcustomasset",
+      "line": 555,
+      "definitionLine": 450,
+      "page": "reference/filesystem/getcustomasset",
+      "signature": "getcustomasset(path: string): string"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsolecreate",
+      "line": 24,
+      "definitionLine": null,
+      "page": "reference/console/rconsolecreate",
+      "signature": "rconsolecreate(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "consolecreate",
+      "line": 24,
+      "definitionLine": null,
+      "page": "reference/console/rconsolecreate",
+      "signature": "rconsolecreate(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsoledestroy",
+      "line": 25,
+      "definitionLine": null,
+      "page": "reference/console/rconsoledestroy",
+      "signature": "rconsoledestroy(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "consoledestroy",
+      "line": 25,
+      "definitionLine": null,
+      "page": "reference/console/rconsoledestroy",
+      "signature": "rconsoledestroy(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsoleclear",
+      "line": 26,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleclear",
+      "signature": "rconsoleclear(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "consoleclear",
+      "line": 26,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleclear",
+      "signature": "rconsoleclear(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsoleprint",
+      "line": 27,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleprint",
+      "signature": "rconsoleprint(message: any?): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "consoleprint",
+      "line": 27,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleprint",
+      "signature": "rconsoleprint(message: any?): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsolesettitle",
+      "line": 28,
+      "definitionLine": null,
+      "page": "reference/console/rconsolesettitle",
+      "signature": "rconsolesettitle(title: any?): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsolename",
+      "line": 28,
+      "definitionLine": null,
+      "page": "reference/console/rconsolesettitle",
+      "signature": "rconsolesettitle(title: any?): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "consolesettitle",
+      "line": 28,
+      "definitionLine": null,
+      "page": "reference/console/rconsolesettitle",
+      "signature": "rconsolesettitle(title: any?): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsoleinfo",
+      "line": 29,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleinfo",
+      "signature": "rconsoleinfo(message: any?): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsoleshow",
+      "line": 29,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleshow",
+      "signature": "rconsoleshow(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "Noop",
+      "name": "rconsolehide",
+      "line": 29,
+      "definitionLine": null,
+      "page": "reference/console/rconsolehide",
+      "signature": "rconsolehide(): ()"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "NoopString",
+      "name": "rconsoleinput",
+      "line": 36,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleinput",
+      "signature": "rconsoleinput(): string"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "NoopString",
+      "name": "consoleinput",
+      "line": 36,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleinput",
+      "signature": "rconsoleinput(): string"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "NoopString",
+      "name": "rconsoleerr",
+      "line": 37,
+      "definitionLine": null,
+      "page": "reference/console/rconsoleerr",
+      "signature": "rconsoleerr(message: any?): string"
+    },
+    {
+      "file": "RConsole.hpp",
+      "target": "NoopString",
+      "name": "rconsolewarn",
+      "line": 37,
+      "definitionLine": null,
+      "page": "reference/console/rconsolewarn",
+      "signature": "rconsolewarn(message: any?): string"
+    },
+    {
+      "file": "Drawing.hpp",
+      "target": "L_ClearCache",
+      "name": "cleardrawcache",
+      "line": 987,
+      "definitionLine": 338,
+      "page": "reference/drawing/cleardrawcache",
+      "signature": "cleardrawcache(): ()"
+    },
+    {
+      "file": "Drawing.hpp",
+      "target": "L_IsRenderObj",
+      "name": "isrenderobj",
+      "line": 988,
+      "definitionLine": 339,
+      "page": "reference/drawing/isrenderobj",
+      "signature": "isrenderobj(value: any): boolean"
+    },
+    {
+      "file": "Drawing.hpp",
+      "target": "L_GetRenderProperty",
+      "name": "getrenderproperty",
+      "line": 989,
+      "definitionLine": 340,
+      "page": "reference/drawing/getrenderproperty",
+      "signature": "getrenderproperty(object: DrawingObject, property: string): any"
+    },
+    {
+      "file": "Drawing.hpp",
+      "target": "L_SetRenderProperty",
+      "name": "setrenderproperty",
+      "line": 990,
+      "definitionLine": 341,
+      "page": "reference/drawing/setrenderproperty",
+      "signature": "setrenderproperty(object: DrawingObject, property: string, value: any): ()"
+    },
+    {
+      "file": "Drawing.hpp",
+      "target": "L_New",
+      "name": "Drawing.new",
+      "line": 968,
+      "definitionLine": null,
+      "page": "reference/drawing/drawing-new",
+      "signature": "Drawing.new(class: string): DrawingObject"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "isrbxactive",
+      "name": "isrbxactive",
+      "line": 216,
+      "definitionLine": 22,
+      "page": "reference/input/isrbxactive",
+      "signature": "isrbxactive(): boolean"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "isrbxactive",
+      "name": "isgameactive",
+      "line": 217,
+      "definitionLine": 22,
+      "page": "reference/input/isrbxactive",
+      "signature": "isrbxactive(): boolean"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "isrbxactive",
+      "name": "iswindowactive",
+      "line": 218,
+      "definitionLine": 22,
+      "page": "reference/input/isrbxactive",
+      "signature": "isrbxactive(): boolean"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "keypress",
+      "name": "keyclick",
+      "line": 220,
+      "definitionLine": 29,
+      "page": "reference/input/keypress",
+      "signature": "keypress(key: number): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "keypress",
+      "name": "keypress",
+      "line": 221,
+      "definitionLine": 29,
+      "page": "reference/input/keypress",
+      "signature": "keypress(key: number): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "keytap",
+      "name": "keytap",
+      "line": 222,
+      "definitionLine": 40,
+      "page": "reference/input/keytap",
+      "signature": "keytap(key: number): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "keyrelease",
+      "name": "keyrelease",
+      "line": 223,
+      "definitionLine": 54,
+      "page": "reference/input/keyrelease",
+      "signature": "keyrelease(key: number): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mouse1click",
+      "name": "mouse1click",
+      "line": 224,
+      "definitionLine": 65,
+      "page": "reference/input/mouse1click",
+      "signature": "mouse1click(): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mouse1press",
+      "name": "mouse1press",
+      "line": 225,
+      "definitionLine": 73,
+      "page": "reference/input/mouse1press",
+      "signature": "mouse1press(): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mouse1release",
+      "name": "mouse1release",
+      "line": 226,
+      "definitionLine": 81,
+      "page": "reference/input/mouse1release",
+      "signature": "mouse1release(): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mouse2click",
+      "name": "mouse2click",
+      "line": 227,
+      "definitionLine": 89,
+      "page": "reference/input/mouse2click",
+      "signature": "mouse2click(): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mouse2press",
+      "name": "mouse2press",
+      "line": 228,
+      "definitionLine": 97,
+      "page": "reference/input/mouse2press",
+      "signature": "mouse2press(): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mouse2release",
+      "name": "mouse2release",
+      "line": 229,
+      "definitionLine": 105,
+      "page": "reference/input/mouse2release",
+      "signature": "mouse2release(): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mousemoveabs",
+      "name": "mousemoveabs",
+      "line": 230,
+      "definitionLine": 113,
+      "page": "reference/input/mousemoveabs",
+      "signature": "mousemoveabs(x: number, y: number): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mousemoverel",
+      "name": "mousemoverel",
+      "line": 231,
+      "definitionLine": 140,
+      "page": "reference/input/mousemoverel",
+      "signature": "mousemoverel(dx: number, dy: number): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "mousescroll",
+      "name": "mousescroll",
+      "line": 232,
+      "definitionLine": 154,
+      "page": "reference/input/mousescroll",
+      "signature": "mousescroll(delta: number): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "messagebox",
+      "name": "messagebox",
+      "line": 233,
+      "definitionLine": 166,
+      "page": "reference/input/messagebox",
+      "signature": "messagebox(text: string, caption: string, flags: number? = 0): number"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "setclipboard",
+      "name": "setclipboard",
+      "line": 234,
+      "definitionLine": 177,
+      "page": "reference/input/setclipboard",
+      "signature": "setclipboard(text: string): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "setclipboard",
+      "name": "setrbxclipboard",
+      "line": 235,
+      "definitionLine": 177,
+      "page": "reference/input/setclipboard",
+      "signature": "setclipboard(text: string): ()"
+    },
+    {
+      "file": "Input.hpp",
+      "target": "setclipboard",
+      "name": "toclipboard",
+      "line": 236,
+      "definitionLine": 177,
+      "page": "reference/input/setclipboard",
+      "signature": "setclipboard(text: string): ()"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "getinstances",
+      "name": "getinstances",
+      "line": 819,
+      "definitionLine": 32,
+      "page": "reference/instances/getinstances",
+      "signature": "getinstances(): {Instance}"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "getnilinstances",
+      "name": "getnilinstances",
+      "line": 820,
+      "definitionLine": 93,
+      "page": "reference/instances/getnilinstances",
+      "signature": "getnilinstances(): {Instance}?"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "gethui",
+      "name": "gethui",
+      "line": 822,
+      "definitionLine": 142,
+      "page": "reference/instances/gethui",
+      "signature": "gethui(): Folder"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "gethui",
+      "name": "gethiddenui",
+      "line": 823,
+      "definitionLine": 142,
+      "page": "reference/instances/gethui",
+      "signature": "gethui(): Folder"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "gethui",
+      "name": "gethiddenuserinterface",
+      "line": 824,
+      "definitionLine": 142,
+      "page": "reference/instances/gethui",
+      "signature": "gethui(): Folder"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "gethui",
+      "name": "get_hidden_gui",
+      "line": 825,
+      "definitionLine": 142,
+      "page": "reference/instances/gethui",
+      "signature": "gethui(): Folder"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "fireproximityprompt",
+      "name": "fireproximityprompt",
+      "line": 827,
+      "definitionLine": 237,
+      "page": "reference/instances/fireproximityprompt",
+      "signature": "fireproximityprompt(prompt: ProximityPrompt): ()"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "fireclickdetector",
+      "name": "fireclickdetector",
+      "line": 828,
+      "definitionLine": 266,
+      "page": "reference/instances/fireclickdetector",
+      "signature": "fireclickdetector(detector: ClickDetector, distance: number? = 0, event: string? = \"MouseClick\"): ()"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "firetouchinterest",
+      "name": "firetouchinterest",
+      "line": 829,
+      "definitionLine": 206,
+      "page": "reference/instances/firetouchinterest",
+      "signature": "firetouchinterest(a: BasePart, b: BasePart, toggle: boolean | number): ()"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "getcallbackvalue",
+      "name": "getcallbackvalue",
+      "line": 831,
+      "definitionLine": 559,
+      "page": "reference/instances/getcallbackvalue",
+      "signature": "getcallbackvalue(instance: Instance, member: string): function?"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "getcallbackvalue",
+      "name": "getcallbackmember",
+      "line": 832,
+      "definitionLine": 559,
+      "page": "reference/instances/getcallbackvalue",
+      "signature": "getcallbackvalue(instance: Instance, member: string): function?"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "getscripthash",
+      "name": "getscripthash",
+      "line": 834,
+      "definitionLine": 300,
+      "page": "reference/instances/getscripthash",
+      "signature": "getscripthash(script: Instance): string?"
+    },
+    {
+      "file": "Instance.hpp",
+      "target": "saveinstance",
+      "name": "saveinstance",
+      "line": 835,
+      "definitionLine": 741,
+      "page": "reference/instances/saveinstance",
+      "signature": "saveinstance(filename: string? = \"savefile.lua\"): boolean"
+    },
+    {
+      "file": "Reflection.hpp",
+      "target": "isscriptable",
+      "name": "isscriptable",
+      "line": 2371,
+      "definitionLine": 610,
+      "page": "reference/reflection/isscriptable",
+      "signature": "isscriptable(instance: Instance, property: string): boolean"
+    },
+    {
+      "file": "Reflection.hpp",
+      "target": "setscriptable",
+      "name": "setscriptable",
+      "line": 2372,
+      "definitionLine": 631,
+      "page": "reference/reflection/setscriptable",
+      "signature": "setscriptable(instance: Instance, property: string, enabled: boolean): boolean"
+    },
+    {
+      "file": "Reflection.hpp",
+      "target": "gethiddenproperty",
+      "name": "gethiddenproperty",
+      "line": 2373,
+      "definitionLine": 2245,
+      "page": "reference/reflection/gethiddenproperty",
+      "signature": "gethiddenproperty(instance: Instance, property: string): (any, boolean)"
+    },
+    {
+      "file": "Reflection.hpp",
+      "target": "sethiddenproperty",
+      "name": "sethiddenproperty",
+      "line": 2374,
+      "definitionLine": 2340,
+      "page": "reference/reflection/sethiddenproperty",
+      "signature": "sethiddenproperty(instance: Instance, property: string, value: any): boolean"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getscriptbytecode",
+      "name": "getscriptbytecode",
+      "line": 1940,
+      "definitionLine": 412,
+      "page": "reference/scripts/getscriptbytecode",
+      "signature": "getscriptbytecode(script: LocalScript | ModuleScript | Script): string?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getscriptbytecode",
+      "name": "dumpstring",
+      "line": 1941,
+      "definitionLine": 412,
+      "page": "reference/scripts/getscriptbytecode",
+      "signature": "getscriptbytecode(script: LocalScript | ModuleScript | Script): string?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "decompile",
+      "name": "decompile",
+      "line": 1942,
+      "definitionLine": 464,
+      "page": "reference/scripts/decompile",
+      "signature": "decompile(script: LocalScript | ModuleScript | Script): string"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getscriptfromthread",
+      "name": "getscriptfromthread",
+      "line": 1943,
+      "definitionLine": 580,
+      "page": "reference/scripts/getscriptfromthread",
+      "signature": "getscriptfromthread(thread: thread): Instance?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getscripts",
+      "name": "getscripts",
+      "line": 1944,
+      "definitionLine": 642,
+      "page": "reference/scripts/getscripts",
+      "signature": "getscripts(): {Instance}"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getcallingscript",
+      "name": "getcallingscript",
+      "line": 1945,
+      "definitionLine": 711,
+      "page": "reference/scripts/getcallingscript",
+      "signature": "getcallingscript(): Instance?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getsenv",
+      "name": "getsenv",
+      "line": 1946,
+      "definitionLine": 747,
+      "page": "reference/scripts/getsenv",
+      "signature": "getsenv(script: LocalScript | ModuleScript | Script): table?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getsenv",
+      "name": "getscriptenv",
+      "line": 1947,
+      "definitionLine": 747,
+      "page": "reference/scripts/getsenv",
+      "signature": "getsenv(script: LocalScript | ModuleScript | Script): table?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getgc",
+      "name": "getgc",
+      "line": 1948,
+      "definitionLine": 890,
+      "page": "reference/scripts/getgc",
+      "signature": "getgc(includeTables: boolean? = false): {any}"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "filtergc",
+      "name": "filtergc",
+      "line": 1949,
+      "definitionLine": 1300,
+      "page": "reference/scripts/filtergc",
+      "signature": "filtergc(kind: string, options: table? = {}, returnOne: boolean? = false): any"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getrunningscripts",
+      "name": "getrunningscripts",
+      "line": 1950,
+      "definitionLine": 1504,
+      "page": "reference/scripts/getrunningscripts",
+      "signature": "getrunningscripts(): {Instance}"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getscriptclosure",
+      "name": "getscriptfunction",
+      "line": 1951,
+      "definitionLine": 1735,
+      "page": "reference/scripts/getscriptclosure",
+      "signature": "getscriptclosure(script: Instance): function?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getscriptclosure",
+      "name": "getscriptclosure",
+      "line": 1952,
+      "definitionLine": 1735,
+      "page": "reference/scripts/getscriptclosure",
+      "signature": "getscriptclosure(script: Instance): function?"
+    },
+    {
+      "file": "Script.hpp",
+      "target": "getloadedmodules",
+      "name": "getloadedmodules",
+      "line": 1953,
+      "definitionLine": 1865,
+      "page": "reference/scripts/getloadedmodules",
+      "signature": "getloadedmodules(): {ModuleScript}"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "getconnectionsV2",
+      "name": "getconnections",
+      "line": 2419,
+      "definitionLine": 1062,
+      "page": "reference/signals/getconnections",
+      "signature": "getconnections(event: RBXScriptSignal): {Connection}"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "getconnection",
+      "name": "getconnection",
+      "line": 2421,
+      "definitionLine": 1243,
+      "page": "reference/signals/getconnection",
+      "signature": "getconnection(event: RBXScriptSignal, index: number): Connection?"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "firesignal",
+      "name": "firesignal",
+      "line": 2422,
+      "definitionLine": 1171,
+      "page": "reference/signals/firesignal",
+      "signature": "firesignal(event: RBXScriptSignal, ...: any): ()"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "replicatesignal",
+      "name": "replicatesignal",
+      "line": 2423,
+      "definitionLine": 1406,
+      "page": "reference/signals/replicatesignal",
+      "signature": "replicatesignal(event: RBXScriptSignal, ...: any): ()"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "setproximitypromptduration",
+      "name": "setproximitypromptduration",
+      "line": 2424,
+      "definitionLine": 1256,
+      "page": "reference/signals/setproximitypromptduration",
+      "signature": "setproximitypromptduration(prompt: ProximityPrompt, duration: number): ()"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "getproximitypromptduration",
+      "name": "getproximitypromptduration",
+      "line": 2425,
+      "definitionLine": 1275,
+      "page": "reference/signals/getproximitypromptduration",
+      "signature": "getproximitypromptduration(prompt: ProximityPrompt): number"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "getsignalwhitelist",
+      "name": "getsignalwhitelist",
+      "line": 2426,
+      "definitionLine": 1538,
+      "page": "reference/signals/getsignalwhitelist",
+      "signature": "getsignalwhitelist(): {SignalWhitelistEntry}"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "cansignalreplicate",
+      "name": "cansignalreplicate",
+      "line": 2427,
+      "definitionLine": 1591,
+      "page": "reference/signals/cansignalreplicate",
+      "signature": "cansignalreplicate(event: any): boolean"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "getsignalargumentsinfo",
+      "name": "getsignalargumentsinfo",
+      "line": 2428,
+      "definitionLine": 1920,
+      "page": "reference/signals/getsignalargumentsinfo",
+      "signature": "getsignalargumentsinfo(event: RBXScriptSignal): {SignalArgumentInfo}"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "getsignalarguments",
+      "name": "getsignalarguments",
+      "line": 2429,
+      "definitionLine": 1945,
+      "page": "reference/signals/getsignalarguments",
+      "signature": "getsignalarguments(event: RBXScriptSignal): {string}"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "hooksignal",
+      "name": "hooksignal",
+      "line": 2430,
+      "definitionLine": 2346,
+      "page": "reference/signals/hooksignal",
+      "signature": "hooksignal(event: RBXScriptSignal, callback: function): ()"
+    },
+    {
+      "file": "Signal.hpp",
+      "target": "issignalhooked",
+      "name": "issignalhooked",
+      "line": 2431,
+      "definitionLine": 2374,
+      "page": "reference/signals/issignalhooked",
+      "signature": "issignalhooked(event: RBXScriptSignal): boolean"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "WebSocket.connect",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "WebSocket.Connect",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "WebSocket.new",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "WebSocket.New",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "websocket.connect",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "websocket.Connect",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "websocket.new",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Websocket.hpp",
+      "target": "Connect",
+      "name": "websocket.New",
+      "line": 178,
+      "definitionLine": null,
+      "page": "reference/websocket/websocket-connect",
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "file": "Http.hpp",
+      "target": "HttpGet",
+      "name": "HttpGet",
+      "line": 959,
+      "definitionLine": 88,
+      "page": "reference/http/httpget",
+      "signature": "HttpGet(url: string): string"
+    },
+    {
+      "file": "Http.hpp",
+      "target": "HttpPost",
+      "name": "HttpPost",
+      "line": 965,
+      "definitionLine": 246,
+      "page": "reference/http/httppost",
+      "signature": "HttpPost(url: string, body: string? = \"\"): string"
+    },
+    {
+      "file": "Http.hpp",
+      "target": "HttpPostAsync",
+      "name": "HttpPostAsync",
+      "line": 971,
+      "definitionLine": 388,
+      "page": "reference/http/httppostasync",
+      "signature": "HttpPostAsync(url: string, body: string? = \"\"): string"
+    },
+    {
+      "file": "Http.hpp",
+      "target": "request",
+      "name": "request",
+      "line": 977,
+      "definitionLine": 393,
+      "page": "reference/http/request",
+      "signature": "request(options: HttpRequest): HttpResponse | string"
+    },
+    {
+      "file": "Http.hpp",
+      "target": "request",
+      "name": "http_request",
+      "line": 983,
+      "definitionLine": 393,
+      "page": "reference/http/request",
+      "signature": "request(options: HttpRequest): HttpResponse | string"
+    },
+    {
+      "file": "Http.hpp",
+      "target": "request",
+      "name": "http.request",
+      "line": 991,
+      "definitionLine": 393,
+      "page": "reference/http/request",
+      "signature": "request(options: HttpRequest): HttpResponse | string"
+    },
+    {
+      "file": "Raknet.hpp",
+      "target": "raknet_add_send_hook",
+      "name": "raknet.add_send_hook",
+      "line": 1677,
+      "definitionLine": 1141,
+      "page": "reference/raknet/raknet-add_send_hook",
+      "signature": "raknet.add_send_hook(callback: (RakNetPacket) -> ()): ()"
+    },
+    {
+      "file": "Raknet.hpp",
+      "target": "raknet_remove_send_hook",
+      "name": "raknet.remove_send_hook",
+      "line": 1683,
+      "definitionLine": 1197,
+      "page": "reference/raknet/raknet-remove_send_hook",
+      "signature": "raknet.remove_send_hook(callback: function): ()"
+    },
+    {
+      "file": "Raknet.hpp",
+      "target": "raknet_send",
+      "name": "raknet.send",
+      "line": 1689,
+      "definitionLine": 1243,
+      "page": "reference/raknet/raknet-send",
+      "signature": "raknet.send(data: string | buffer | {number}, priority: number? = 2, reliability: number? = 3, channel: number? = 0): ()"
+    },
+    {
+      "file": "Raknet.hpp",
+      "target": "raknet_debug",
+      "name": "raknet.debug",
+      "line": 1695,
+      "definitionLine": 1550,
+      "page": "reference/raknet/raknet-debug",
+      "signature": "raknet.debug(): RakNetDiagnostics"
+    },
+    {
+      "file": "Raknet.hpp",
+      "target": "raknet_probe",
+      "name": "raknet.probe",
+      "line": 1701,
+      "definitionLine": 1641,
+      "page": "reference/raknet/raknet-probe",
+      "signature": "raknet.probe(enabled: boolean? = true): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "loadstring",
+      "name": "loadstring",
+      "line": 1488,
+      "definitionLine": 1204,
+      "page": "reference/closures/loadstring",
+      "signature": "loadstring(source: string, chunkName: string? = \"ByteInternal\"): (function?, string?)"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "hookfunction",
+      "name": "hookfunction",
+      "line": 1489,
+      "definitionLine": 933,
+      "page": "reference/closures/hookfunction",
+      "signature": "hookfunction(target: function, replacement: function): function"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "hookfunction",
+      "name": "hookfunc",
+      "line": 1490,
+      "definitionLine": 933,
+      "page": "reference/closures/hookfunction",
+      "signature": "hookfunction(target: function, replacement: function): function"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "hookfunction",
+      "name": "replaceclosure",
+      "line": 1491,
+      "definitionLine": 933,
+      "page": "reference/closures/hookfunction",
+      "signature": "hookfunction(target: function, replacement: function): function"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "newcclosure",
+      "name": "newcclosure",
+      "line": 1492,
+      "definitionLine": 1011,
+      "page": "reference/closures/newcclosure",
+      "signature": "newcclosure(fn: function): function"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "isnewcclosure",
+      "name": "isnewcclosure",
+      "line": 1493,
+      "definitionLine": 1102,
+      "page": "reference/closures/isnewcclosure",
+      "signature": "isnewcclosure(fn: function): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "newlclosure",
+      "name": "newlclosure",
+      "line": 1494,
+      "definitionLine": 1125,
+      "page": "reference/closures/newlclosure",
+      "signature": "newlclosure(fn: function): function"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "isnewlclosure",
+      "name": "isnewlclosure",
+      "line": 1495,
+      "definitionLine": 1114,
+      "page": "reference/closures/isnewlclosure",
+      "signature": "isnewlclosure(fn: function): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "restorefunction",
+      "name": "restorefunction",
+      "line": 1496,
+      "definitionLine": 938,
+      "page": "reference/closures/restorefunction",
+      "signature": "restorefunction(target: function): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "restorefunction",
+      "name": "restorefunc",
+      "line": 1497,
+      "definitionLine": 938,
+      "page": "reference/closures/restorefunction",
+      "signature": "restorefunction(target: function): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "clonefunction",
+      "name": "clonefunction",
+      "line": 1498,
+      "definitionLine": 643,
+      "page": "reference/closures/clonefunction",
+      "signature": "clonefunction(fn: function): function"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "iscclosure",
+      "name": "iscclosure",
+      "line": 1499,
+      "definitionLine": 1225,
+      "page": "reference/closures/iscclosure",
+      "signature": "iscclosure(value: any? = nil): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "islclosure",
+      "name": "islclosure",
+      "line": 1500,
+      "definitionLine": 1233,
+      "page": "reference/closures/islclosure",
+      "signature": "islclosure(value: any? = nil): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "is_executor_closure",
+      "name": "isourclosure",
+      "line": 1501,
+      "definitionLine": 1280,
+      "page": "reference/closures/isexecutorclosure",
+      "signature": "isexecutorclosure(value: any? = nil): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "is_executor_closure",
+      "name": "checkclosure",
+      "line": 1502,
+      "definitionLine": 1280,
+      "page": "reference/closures/isexecutorclosure",
+      "signature": "isexecutorclosure(value: any? = nil): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "is_executor_closure",
+      "name": "isexecutorclosure",
+      "line": 1503,
+      "definitionLine": 1280,
+      "page": "reference/closures/isexecutorclosure",
+      "signature": "isexecutorclosure(value: any? = nil): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "is_executor_closure",
+      "name": "isexecutorfunction",
+      "line": 1504,
+      "definitionLine": 1280,
+      "page": "reference/closures/isexecutorclosure",
+      "signature": "isexecutorclosure(value: any? = nil): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "checkcaller",
+      "name": "checkcaller",
+      "line": 1505,
+      "definitionLine": 1312,
+      "page": "reference/closures/checkcaller",
+      "signature": "checkcaller(): boolean"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "gettenv",
+      "name": "gettenv",
+      "line": 1506,
+      "definitionLine": 1319,
+      "page": "reference/closures/gettenv",
+      "signature": "gettenv(thread: thread): table?"
+    },
+    {
+      "file": "Closures.hpp",
+      "target": "isfunctionhooked",
+      "name": "isfunctionhooked",
+      "line": 1507,
+      "definitionLine": 1334,
+      "page": "reference/closures/isfunctionhooked",
+      "signature": "isfunctionhooked(fn: function): boolean"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getupvalues",
+      "name": "debug.getupvalues",
+      "line": 1255,
+      "definitionLine": 442,
+      "page": "reference/debug/debug-getupvalues",
+      "signature": "debug.getupvalues(target: function | number): {any}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getupvalues",
+      "name": "getupvalues",
+      "line": 1282,
+      "definitionLine": 442,
+      "page": "reference/debug/debug-getupvalues",
+      "signature": "debug.getupvalues(target: function | number): {any}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getupvalue",
+      "name": "debug.getupvalue",
+      "line": 1256,
+      "definitionLine": 465,
+      "page": "reference/debug/debug-getupvalue",
+      "signature": "debug.getupvalue(target: function | number, index: number): any"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getupvalue",
+      "name": "getupvalue",
+      "line": 1283,
+      "definitionLine": 465,
+      "page": "reference/debug/debug-getupvalue",
+      "signature": "debug.getupvalue(target: function | number, index: number): any"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setupvalue",
+      "name": "debug.setupvalue",
+      "line": 1257,
+      "definitionLine": 485,
+      "page": "reference/debug/debug-setupvalue",
+      "signature": "debug.setupvalue(target: function | number, index: number, value: any): function"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setupvalue",
+      "name": "setupvalue",
+      "line": 1284,
+      "definitionLine": 485,
+      "page": "reference/debug/debug-setupvalue",
+      "signature": "debug.setupvalue(target: function | number, index: number, value: any): function"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getconstants",
+      "name": "debug.getconstants",
+      "line": 1258,
+      "definitionLine": 505,
+      "page": "reference/debug/debug-getconstants",
+      "signature": "debug.getconstants(target: function | number): {any}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getconstants",
+      "name": "getconstants",
+      "line": 1285,
+      "definitionLine": 505,
+      "page": "reference/debug/debug-getconstants",
+      "signature": "debug.getconstants(target: function | number): {any}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getconstant",
+      "name": "debug.getconstant",
+      "line": 1259,
+      "definitionLine": 521,
+      "page": "reference/debug/debug-getconstant",
+      "signature": "debug.getconstant(target: function | number, index: number): any"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getconstant",
+      "name": "getconstant",
+      "line": 1286,
+      "definitionLine": 521,
+      "page": "reference/debug/debug-getconstant",
+      "signature": "debug.getconstant(target: function | number, index: number): any"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setconstant",
+      "name": "debug.setconstant",
+      "line": 1260,
+      "definitionLine": 538,
+      "page": "reference/debug/debug-setconstant",
+      "signature": "debug.setconstant(target: function | number, index: number, value: any): ()"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setconstant",
+      "name": "setconstant",
+      "line": 1287,
+      "definitionLine": 538,
+      "page": "reference/debug/debug-setconstant",
+      "signature": "debug.setconstant(target: function | number, index: number, value: any): ()"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getproto",
+      "name": "debug.getproto",
+      "line": 1261,
+      "definitionLine": 631,
+      "page": "reference/debug/debug-getproto",
+      "signature": "debug.getproto(target: function | number, index: number, active: boolean? = false): function | {function} | nil"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getproto",
+      "name": "getproto",
+      "line": 1288,
+      "definitionLine": 631,
+      "page": "reference/debug/debug-getproto",
+      "signature": "debug.getproto(target: function | number, index: number, active: boolean? = false): function | {function} | nil"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getprotos",
+      "name": "debug.getprotos",
+      "line": 1262,
+      "definitionLine": 555,
+      "page": "reference/debug/debug-getprotos",
+      "signature": "debug.getprotos(target: function | number, active: boolean? = false): {any}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getprotos",
+      "name": "getprotos",
+      "line": 1289,
+      "definitionLine": 555,
+      "page": "reference/debug/debug-getprotos",
+      "signature": "debug.getprotos(target: function | number, active: boolean? = false): {any}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getstack",
+      "name": "debug.getstack",
+      "line": 1263,
+      "definitionLine": 907,
+      "page": "reference/debug/debug-getstack",
+      "signature": "debug.getstack(level: number, index: number? = -1): any"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getstack",
+      "name": "getstack",
+      "line": 1290,
+      "definitionLine": 907,
+      "page": "reference/debug/debug-getstack",
+      "signature": "debug.getstack(level: number, index: number? = -1): any"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setstack",
+      "name": "debug.setstack",
+      "line": 1264,
+      "definitionLine": 967,
+      "page": "reference/debug/debug-setstack",
+      "signature": "debug.setstack(level: number, index: number, value: any): ()"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setstack",
+      "name": "setstack",
+      "line": 1291,
+      "definitionLine": 967,
+      "page": "reference/debug/debug-setstack",
+      "signature": "debug.setstack(level: number, index: number, value: any): ()"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getinfo",
+      "name": "debug.getinfo",
+      "line": 1265,
+      "definitionLine": 1013,
+      "page": "reference/debug/debug-getinfo",
+      "signature": "debug.getinfo(target: function | number): DebugInfo"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getinfo",
+      "name": "getinfo",
+      "line": 1292,
+      "definitionLine": 1013,
+      "page": "reference/debug/debug-getinfo",
+      "signature": "debug.getinfo(target: function | number): DebugInfo"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getcallstack",
+      "name": "debug.getcallstack",
+      "line": 1266,
+      "definitionLine": 393,
+      "page": "reference/debug/debug-getcallstack",
+      "signature": "debug.getcallstack(thread: thread?): {DebugInfo}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getcallstack",
+      "name": "getcallstack",
+      "line": 1293,
+      "definitionLine": 393,
+      "page": "reference/debug/debug-getcallstack",
+      "signature": "debug.getcallstack(thread: thread?): {DebugInfo}"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getregistry",
+      "name": "debug.getregistry",
+      "line": 1267,
+      "definitionLine": 1100,
+      "page": "reference/debug/debug-getregistry",
+      "signature": "debug.getregistry(): table"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getregistry",
+      "name": "getregistry",
+      "line": 1295,
+      "definitionLine": 1100,
+      "page": "reference/debug/debug-getregistry",
+      "signature": "debug.getregistry(): table"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_getmetatable",
+      "name": "debug.getmetatable",
+      "line": 1268,
+      "definitionLine": 1105,
+      "page": "reference/debug/debug-getmetatable",
+      "signature": "debug.getmetatable(value: any): table?"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setmetatable",
+      "name": "debug.setmetatable",
+      "line": 1269,
+      "definitionLine": 1112,
+      "page": "reference/debug/debug-setmetatable",
+      "signature": "debug.setmetatable(value: any, mt: table?): any"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_validlevel",
+      "name": "debug.validlevel",
+      "line": 1270,
+      "definitionLine": 380,
+      "page": "reference/debug/debug-validlevel",
+      "signature": "debug.validlevel(level: number, thread: thread?): boolean"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_validlevel",
+      "name": "debug.isvalidlevel",
+      "line": 1271,
+      "definitionLine": 380,
+      "page": "reference/debug/debug-validlevel",
+      "signature": "debug.validlevel(level: number, thread: thread?): boolean"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_validlevel",
+      "name": "validlevel",
+      "line": 1279,
+      "definitionLine": 380,
+      "page": "reference/debug/debug-validlevel",
+      "signature": "debug.validlevel(level: number, thread: thread?): boolean"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_validlevel",
+      "name": "isvalidlevel",
+      "line": 1280,
+      "definitionLine": 380,
+      "page": "reference/debug/debug-validlevel",
+      "signature": "debug.validlevel(level: number, thread: thread?): boolean"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setinfo",
+      "name": "debug.setinfo",
+      "line": 1272,
+      "definitionLine": 264,
+      "page": "reference/debug/debug-setinfo",
+      "signature": "debug.setinfo(target: function | number, field: string, value: any): ()"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_setinfo",
+      "name": "setinfo",
+      "line": 1281,
+      "definitionLine": 264,
+      "page": "reference/debug/debug-setinfo",
+      "signature": "debug.setinfo(target: function | number, field: string, value: any): ()"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_traceback",
+      "name": "debug.traceback",
+      "line": 1273,
+      "definitionLine": 196,
+      "page": "reference/debug/traceback",
+      "signature": "traceback(message: string?): string"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "debug_traceback",
+      "name": "traceback",
+      "line": 1294,
+      "definitionLine": 196,
+      "page": "reference/debug/traceback",
+      "signature": "traceback(message: string?): string"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "setstackhidden",
+      "name": "debug.setstackhidden",
+      "line": 1274,
+      "definitionLine": 170,
+      "page": "reference/debug/debug-setstackhidden",
+      "signature": "debug.setstackhidden(fn: function, hidden: boolean? = false): ()"
+    },
+    {
+      "file": "Debug.hpp",
+      "target": "setstackhidden",
+      "name": "setstackhidden",
+      "line": 1296,
+      "definitionLine": 170,
+      "page": "reference/debug/debug-setstackhidden",
+      "signature": "debug.setstackhidden(fn: function, hidden: boolean? = false): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "getidentity",
+      "name": "getidentity",
+      "line": 234,
+      "definitionLine": 14,
+      "page": "reference/metatables/getidentity",
+      "signature": "getidentity(): number"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "getidentity",
+      "name": "getthreadidentity",
+      "line": 235,
+      "definitionLine": 14,
+      "page": "reference/metatables/getidentity",
+      "signature": "getidentity(): number"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "getidentity",
+      "name": "getthreadcontext",
+      "line": 236,
+      "definitionLine": 14,
+      "page": "reference/metatables/getidentity",
+      "signature": "getidentity(): number"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "setidentity",
+      "name": "setidentity",
+      "line": 238,
+      "definitionLine": 26,
+      "page": "reference/metatables/setidentity",
+      "signature": "setidentity(identity: number): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "setidentity",
+      "name": "setthreadidentity",
+      "line": 239,
+      "definitionLine": 26,
+      "page": "reference/metatables/setidentity",
+      "signature": "setidentity(identity: number): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "setidentity",
+      "name": "setthreadcontext",
+      "line": 240,
+      "definitionLine": 26,
+      "page": "reference/metatables/setidentity",
+      "signature": "setidentity(identity: number): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "setreadonly",
+      "name": "setreadonly",
+      "line": 242,
+      "definitionLine": 47,
+      "page": "reference/metatables/setreadonly",
+      "signature": "setreadonly(value: table, readonly: boolean): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "isreadonly",
+      "name": "isreadonly",
+      "line": 243,
+      "definitionLine": 58,
+      "page": "reference/metatables/isreadonly",
+      "signature": "isreadonly(value: table): boolean"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "make_writeable",
+      "name": "makewriteable",
+      "line": 245,
+      "definitionLine": 189,
+      "page": "reference/metatables/makewriteable",
+      "signature": "makewriteable(value: table): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "make_writeable",
+      "name": "make_writeable",
+      "line": 246,
+      "definitionLine": 189,
+      "page": "reference/metatables/makewriteable",
+      "signature": "makewriteable(value: table): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "make_readonly",
+      "name": "makereadonly",
+      "line": 248,
+      "definitionLine": 200,
+      "page": "reference/metatables/makereadonly",
+      "signature": "makereadonly(value: table): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "make_readonly",
+      "name": "make_readonly",
+      "line": 249,
+      "definitionLine": 200,
+      "page": "reference/metatables/makereadonly",
+      "signature": "makereadonly(value: table): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "setuntouched",
+      "name": "setuntouched",
+      "line": 251,
+      "definitionLine": 158,
+      "page": "reference/metatables/setuntouched",
+      "signature": "setuntouched(value: table | thread | function, untouched: boolean): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "isuntouched",
+      "name": "isuntouched",
+      "line": 252,
+      "definitionLine": 145,
+      "page": "reference/metatables/isuntouched",
+      "signature": "isuntouched(value: table): boolean"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "getnamecallmethod",
+      "name": "getnamecallmethod",
+      "line": 254,
+      "definitionLine": 119,
+      "page": "reference/metatables/getnamecallmethod",
+      "signature": "getnamecallmethod(): string?"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "setnamecallmethod",
+      "name": "setnamecallmethod",
+      "line": 255,
+      "definitionLine": 134,
+      "page": "reference/metatables/setnamecallmethod",
+      "signature": "setnamecallmethod(method: string): ()"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "getrawmetatable",
+      "name": "getrawmetatable",
+      "line": 257,
+      "definitionLine": 68,
+      "page": "reference/metatables/getrawmetatable",
+      "signature": "getrawmetatable(value: any): table?"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "setrawmetatable",
+      "name": "setrawmetatable",
+      "line": 258,
+      "definitionLine": 80,
+      "page": "reference/metatables/setrawmetatable",
+      "signature": "setrawmetatable(value: any, mt: table): any"
+    },
+    {
+      "file": "Metatable.hpp",
+      "target": "hookmetamethod",
+      "name": "hookmetamethod",
+      "line": 260,
+      "definitionLine": 211,
+      "page": "reference/metatables/hookmetamethod",
+      "signature": "hookmetamethod(value: any, method: string, replacement: function): function"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getrendersteppedlist",
+      "name": "getrendersteppedlist",
+      "line": 506,
+      "definitionLine": 334,
+      "page": "reference/runtime/getrendersteppedlist",
+      "signature": "getrendersteppedlist(): {RenderStepBinding}"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getrendersteppedlist",
+      "name": "get_render_stepped_list",
+      "line": 507,
+      "definitionLine": 334,
+      "page": "reference/runtime/getrendersteppedlist",
+      "signature": "getrendersteppedlist(): {RenderStepBinding}"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getgenv",
+      "name": "getgenv",
+      "line": 509,
+      "definitionLine": 65,
+      "page": "reference/runtime/getgenv",
+      "signature": "getgenv(): table"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getgenv",
+      "name": "getglobalenv",
+      "line": 510,
+      "definitionLine": 65,
+      "page": "reference/runtime/getgenv",
+      "signature": "getgenv(): table"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getrenv",
+      "name": "getrenv",
+      "line": 511,
+      "definitionLine": 82,
+      "page": "reference/runtime/getrenv",
+      "signature": "getrenv(): table"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getrenv",
+      "name": "getrobloxenv",
+      "line": 512,
+      "definitionLine": 82,
+      "page": "reference/runtime/getrenv",
+      "signature": "getrenv(): table"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "identifyexecutor",
+      "name": "identifyexecutor",
+      "line": 513,
+      "definitionLine": 140,
+      "page": "reference/runtime/identifyexecutor",
+      "signature": "identifyexecutor(): (string, string)"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getexecutorname",
+      "name": "getexecutorname",
+      "line": 514,
+      "definitionLine": 150,
+      "page": "reference/runtime/getexecutorname",
+      "signature": "getexecutorname(): string"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "gethwid",
+      "name": "gethwid",
+      "line": 515,
+      "definitionLine": 157,
+      "page": "reference/runtime/gethwid",
+      "signature": "gethwid(): string"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getobjects",
+      "name": "GetObjects",
+      "line": 516,
+      "definitionLine": 164,
+      "page": "reference/runtime/getobjects",
+      "signature": "GetObjects(receiver: Instance, assetId: string): {Instance}"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getreg",
+      "name": "getreg",
+      "line": 517,
+      "definitionLine": 196,
+      "page": "reference/runtime/getreg",
+      "signature": "getreg(): table"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getmenv",
+      "name": "getmenv",
+      "line": 519,
+      "definitionLine": 208,
+      "page": "reference/runtime/getmenv",
+      "signature": "getmenv(module: ModuleScript): table?"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getmenv",
+      "name": "getmoduleenv",
+      "line": 520,
+      "definitionLine": 208,
+      "page": "reference/runtime/getmenv",
+      "signature": "getmenv(module: ModuleScript): table?"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "queueonteleport",
+      "name": "queueonteleport",
+      "line": 522,
+      "definitionLine": 362,
+      "page": "reference/runtime/queueonteleport",
+      "signature": "queueonteleport(source: string): ()"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "queueonteleport",
+      "name": "queue_on_teleport",
+      "line": 523,
+      "definitionLine": 362,
+      "page": "reference/runtime/queueonteleport",
+      "signature": "queueonteleport(source: string): ()"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "queueonteleport",
+      "name": "queueteleport",
+      "line": 524,
+      "definitionLine": 362,
+      "page": "reference/runtime/queueonteleport",
+      "signature": "queueonteleport(source: string): ()"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "clearteleportqueue",
+      "name": "clearteleportqueue",
+      "line": 525,
+      "definitionLine": 371,
+      "page": "reference/runtime/clearteleportqueue",
+      "signature": "clearteleportqueue(): ()"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "clearteleportqueue",
+      "name": "clear_teleport_queue",
+      "line": 526,
+      "definitionLine": 371,
+      "page": "reference/runtime/clearteleportqueue",
+      "signature": "clearteleportqueue(): ()"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "clearteleportqueue",
+      "name": "clearqueueonteleport",
+      "line": 527,
+      "definitionLine": 371,
+      "page": "reference/runtime/clearteleportqueue",
+      "signature": "clearteleportqueue(): ()"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "SetFFlag",
+      "name": "setfflag",
+      "line": 529,
+      "definitionLine": 378,
+      "page": "reference/runtime/setfflag",
+      "signature": "setfflag(name: string, value: boolean | number | string): boolean"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "GetFFlag",
+      "name": "getfflag",
+      "line": 530,
+      "definitionLine": 427,
+      "page": "reference/runtime/getfflag",
+      "signature": "getfflag(name: string): string"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "setfpscap",
+      "name": "setfpscap",
+      "line": 532,
+      "definitionLine": 446,
+      "page": "reference/runtime/setfpscap",
+      "signature": "setfpscap(fps: number): boolean"
+    },
+    {
+      "file": "Misc.hpp",
+      "target": "getfpscap",
+      "name": "getfpscap",
+      "line": 533,
+      "definitionLine": 475,
+      "page": "reference/runtime/getfpscap",
+      "signature": "getfpscap(): number | string"
+    },
+    {
+      "file": "FileDialog.hpp",
+      "target": "openfiledialog",
+      "name": "openfiledialog",
+      "line": 118,
+      "definitionLine": 10,
+      "page": "reference/dialogs/openfiledialog",
+      "signature": "openfiledialog(filter: string?, title: string? = \"Open File\"): string?"
+    },
+    {
+      "file": "FileDialog.hpp",
+      "target": "openfilesdialog",
+      "name": "openfilesdialog",
+      "line": 119,
+      "definitionLine": 34,
+      "page": "reference/dialogs/openfilesdialog",
+      "signature": "openfilesdialog(filter: string?, title: string? = \"Open Files\"): {string}"
+    },
+    {
+      "file": "FileDialog.hpp",
+      "target": "openfolderdialog",
+      "name": "openfolderdialog",
+      "line": 120,
+      "definitionLine": 71,
+      "page": "reference/dialogs/openfolderdialog",
+      "signature": "openfolderdialog(title: string? = \"Select Folder\"): string?"
+    },
+    {
+      "file": "FileDialog.hpp",
+      "target": "savefiledialog",
+      "name": "savefiledialog",
+      "line": 121,
+      "definitionLine": 92,
+      "page": "reference/dialogs/savefiledialog",
+      "signature": "savefiledialog(filter: string?, title: string? = \"Save File\"): string?"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_hook",
+      "name": "oth.hook",
+      "line": 1189,
+      "definitionLine": 30,
+      "page": "reference/oth/oth-hook",
+      "signature": "oth.hook(target: function, hook: function): function"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_unhook",
+      "name": "oth.unhook",
+      "line": 1190,
+      "definitionLine": 31,
+      "page": "reference/oth/oth-unhook",
+      "signature": "oth.unhook(target: function): boolean"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_grc",
+      "name": "oth.get_root_callback",
+      "line": 1191,
+      "definitionLine": 34,
+      "page": "reference/oth/oth-get_root_callback",
+      "signature": "oth.get_root_callback(): function?"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_iht",
+      "name": "oth.is_hook_thread",
+      "line": 1192,
+      "definitionLine": 32,
+      "page": "reference/oth/oth-is_hook_thread",
+      "signature": "oth.is_hook_thread(): boolean"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_got",
+      "name": "oth.get_original_thread",
+      "line": 1193,
+      "definitionLine": 33,
+      "page": "reference/oth/oth-get_original_thread",
+      "signature": "oth.get_original_thread(): thread?"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_ih",
+      "name": "oth.is_hooked",
+      "line": 1194,
+      "definitionLine": 35,
+      "page": "reference/oth/oth-is_hooked",
+      "signature": "oth.is_hooked(target: function): boolean"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_gh",
+      "name": "oth.get_hook",
+      "line": 1195,
+      "definitionLine": 36,
+      "page": "reference/oth/oth-get_hook",
+      "signature": "oth.get_hook(target: function): function?"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "api_rh",
+      "name": "oth.replace_hook",
+      "line": 1196,
+      "definitionLine": 37,
+      "page": "reference/oth/oth-replace_hook",
+      "signature": "oth.replace_hook(target: function, hook: function): boolean"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "tc",
+      "name": "oth.trampoline_call",
+      "line": 1197,
+      "definitionLine": 38,
+      "page": "reference/oth/trampoline_call",
+      "signature": "trampoline_call(fn: function, callstack: {CallFrame}, options: TrampolineOptions?, ...: any): (boolean, ...any)"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "tc",
+      "name": "trampoline_call",
+      "line": 1200,
+      "definitionLine": 38,
+      "page": "reference/oth/trampoline_call",
+      "signature": "trampoline_call(fn: function, callstack: {CallFrame}, options: TrampolineOptions?, ...: any): (boolean, ...any)"
+    },
+    {
+      "file": "Oth.hpp",
+      "target": "tc",
+      "name": "trampolinecall",
+      "line": 1201,
+      "definitionLine": 38,
+      "page": "reference/oth/trampoline_call",
+      "signature": "trampoline_call(fn: function, callstack: {CallFrame}, options: TrampolineOptions?, ...: any): (boolean, ...any)"
+    }
+  ],
+  "functions": [
+    {
+      "name": "cache.invalidate",
+      "page": "reference/cache/cache-invalidate",
+      "library": "cache",
+      "aliases": [],
+      "signature": "cache.invalidate(instance: Instance): ()"
+    },
+    {
+      "name": "cache.validate",
+      "page": "reference/cache/cache-validate",
+      "library": "cache",
+      "aliases": [],
+      "signature": "cache.validate(instance: Instance): boolean"
+    },
+    {
+      "name": "cache.iscached",
+      "page": "reference/cache/cache-iscached",
+      "library": "cache",
+      "aliases": [],
+      "signature": "cache.iscached(instance: Instance): boolean"
+    },
+    {
+      "name": "cache.replace",
+      "page": "reference/cache/cache-replace",
+      "library": "cache",
+      "aliases": [],
+      "signature": "cache.replace(old: Instance, new: Instance): ()"
+    },
+    {
+      "name": "cloneref",
+      "page": "reference/cache/cloneref",
+      "library": "cache",
+      "aliases": [
+        "clonereference"
+      ],
+      "signature": "cloneref(instance: Instance): Instance"
+    },
+    {
+      "name": "compareinstances",
+      "page": "reference/cache/compareinstances",
+      "library": "cache",
+      "aliases": [],
+      "signature": "compareinstances(a: Instance, b: Instance): boolean"
+    },
+    {
+      "name": "getfunctionhash",
+      "page": "reference/crypt/getfunctionhash",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "getfunctionhash(fn: function): string"
+    },
+    {
+      "name": "base64_encode",
+      "page": "reference/crypt/base64_encode",
+      "library": "crypt",
+      "aliases": [
+        "base64encode",
+        "base64.encode",
+        "crypt.base64encode",
+        "crypt.base64_encode",
+        "crypt.base64.encode"
+      ],
+      "signature": "base64_encode(data: string): string"
+    },
+    {
+      "name": "base64_decode",
+      "page": "reference/crypt/base64_decode",
+      "library": "crypt",
+      "aliases": [
+        "base64decode",
+        "base64.decode",
+        "crypt.base64decode",
+        "crypt.base64_decode",
+        "crypt.base64.decode"
+      ],
+      "signature": "base64_decode(encoded: string): string"
+    },
+    {
+      "name": "lz4compress",
+      "page": "reference/crypt/lz4compress",
+      "library": "crypt",
+      "aliases": [
+        "crypt.lz4compress",
+        "crypt.base64.lz4compress"
+      ],
+      "signature": "lz4compress(data: string): string"
+    },
+    {
+      "name": "lz4decompress",
+      "page": "reference/crypt/lz4decompress",
+      "library": "crypt",
+      "aliases": [
+        "crypt.lz4decompress",
+        "crypt.base64.lz4decompress"
+      ],
+      "signature": "lz4decompress(data: string): string"
+    },
+    {
+      "name": "crypt.encrypt",
+      "page": "reference/crypt/crypt-encrypt",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "crypt.encrypt(data: string, key: string, iv: string? = nil, mode: string? = \"CBC\"): (string, string)"
+    },
+    {
+      "name": "crypt.decrypt",
+      "page": "reference/crypt/crypt-decrypt",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "crypt.decrypt(ciphertext: string, key: string, iv: string, mode: string? = \"CBC\"): string"
+    },
+    {
+      "name": "crypt.generatebytes",
+      "page": "reference/crypt/crypt-generatebytes",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "crypt.generatebytes(size: number): string"
+    },
+    {
+      "name": "crypt.generatekey",
+      "page": "reference/crypt/crypt-generatekey",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "crypt.generatekey(): string"
+    },
+    {
+      "name": "crypt.hash",
+      "page": "reference/crypt/crypt-hash",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "crypt.hash(data: string, algorithm: string? = \"sha384\"): string"
+    },
+    {
+      "name": "crypt.hmac",
+      "page": "reference/crypt/crypt-hmac",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "crypt.hmac(key: string, data: string, algorithm: string? = \"sha256\"): string"
+    },
+    {
+      "name": "crypt.random",
+      "page": "reference/crypt/crypt-random",
+      "library": "crypt",
+      "aliases": [],
+      "signature": "crypt.random(size: number): string"
+    },
+    {
+      "name": "readfile",
+      "page": "reference/filesystem/readfile",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "readfile(path: string): string"
+    },
+    {
+      "name": "writefile",
+      "page": "reference/filesystem/writefile",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "writefile(path: string, data: string): ()"
+    },
+    {
+      "name": "appendfile",
+      "page": "reference/filesystem/appendfile",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "appendfile(path: string, data: string): ()"
+    },
+    {
+      "name": "listfiles",
+      "page": "reference/filesystem/listfiles",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "listfiles(path: string? = \"\"): {string}"
+    },
+    {
+      "name": "isfile",
+      "page": "reference/filesystem/isfile",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "isfile(path: string): boolean"
+    },
+    {
+      "name": "isfolder",
+      "page": "reference/filesystem/isfolder",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "isfolder(path: string? = \"\"): boolean"
+    },
+    {
+      "name": "makefolder",
+      "page": "reference/filesystem/makefolder",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "makefolder(path: string): ()"
+    },
+    {
+      "name": "delfile",
+      "page": "reference/filesystem/delfile",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "delfile(path: string): ()"
+    },
+    {
+      "name": "delfolder",
+      "page": "reference/filesystem/delfolder",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "delfolder(path: string): ()"
+    },
+    {
+      "name": "loadfile",
+      "page": "reference/filesystem/loadfile",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "loadfile(path: string): (function?, string?)"
+    },
+    {
+      "name": "dofile",
+      "page": "reference/filesystem/dofile",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "dofile(path: string): (nil?, string?)"
+    },
+    {
+      "name": "getcustomasset",
+      "page": "reference/filesystem/getcustomasset",
+      "library": "filesystem",
+      "aliases": [],
+      "signature": "getcustomasset(path: string): string"
+    },
+    {
+      "name": "rconsolecreate",
+      "page": "reference/console/rconsolecreate",
+      "library": "console",
+      "aliases": [
+        "consolecreate"
+      ],
+      "signature": "rconsolecreate(): ()"
+    },
+    {
+      "name": "rconsoledestroy",
+      "page": "reference/console/rconsoledestroy",
+      "library": "console",
+      "aliases": [
+        "consoledestroy"
+      ],
+      "signature": "rconsoledestroy(): ()"
+    },
+    {
+      "name": "rconsoleclear",
+      "page": "reference/console/rconsoleclear",
+      "library": "console",
+      "aliases": [
+        "consoleclear"
+      ],
+      "signature": "rconsoleclear(): ()"
+    },
+    {
+      "name": "rconsoleprint",
+      "page": "reference/console/rconsoleprint",
+      "library": "console",
+      "aliases": [
+        "consoleprint"
+      ],
+      "signature": "rconsoleprint(message: any?): ()"
+    },
+    {
+      "name": "rconsolesettitle",
+      "page": "reference/console/rconsolesettitle",
+      "library": "console",
+      "aliases": [
+        "rconsolename",
+        "consolesettitle"
+      ],
+      "signature": "rconsolesettitle(title: any?): ()"
+    },
+    {
+      "name": "rconsoleinfo",
+      "page": "reference/console/rconsoleinfo",
+      "library": "console",
+      "aliases": [],
+      "signature": "rconsoleinfo(message: any?): ()"
+    },
+    {
+      "name": "rconsoleshow",
+      "page": "reference/console/rconsoleshow",
+      "library": "console",
+      "aliases": [],
+      "signature": "rconsoleshow(): ()"
+    },
+    {
+      "name": "rconsolehide",
+      "page": "reference/console/rconsolehide",
+      "library": "console",
+      "aliases": [],
+      "signature": "rconsolehide(): ()"
+    },
+    {
+      "name": "rconsoleinput",
+      "page": "reference/console/rconsoleinput",
+      "library": "console",
+      "aliases": [
+        "consoleinput"
+      ],
+      "signature": "rconsoleinput(): string"
+    },
+    {
+      "name": "rconsoleerr",
+      "page": "reference/console/rconsoleerr",
+      "library": "console",
+      "aliases": [],
+      "signature": "rconsoleerr(message: any?): string"
+    },
+    {
+      "name": "rconsolewarn",
+      "page": "reference/console/rconsolewarn",
+      "library": "console",
+      "aliases": [],
+      "signature": "rconsolewarn(message: any?): string"
+    },
+    {
+      "name": "cleardrawcache",
+      "page": "reference/drawing/cleardrawcache",
+      "library": "drawing",
+      "aliases": [],
+      "signature": "cleardrawcache(): ()"
+    },
+    {
+      "name": "isrenderobj",
+      "page": "reference/drawing/isrenderobj",
+      "library": "drawing",
+      "aliases": [],
+      "signature": "isrenderobj(value: any): boolean"
+    },
+    {
+      "name": "getrenderproperty",
+      "page": "reference/drawing/getrenderproperty",
+      "library": "drawing",
+      "aliases": [],
+      "signature": "getrenderproperty(object: DrawingObject, property: string): any"
+    },
+    {
+      "name": "setrenderproperty",
+      "page": "reference/drawing/setrenderproperty",
+      "library": "drawing",
+      "aliases": [],
+      "signature": "setrenderproperty(object: DrawingObject, property: string, value: any): ()"
+    },
+    {
+      "name": "Drawing.new",
+      "page": "reference/drawing/drawing-new",
+      "library": "drawing",
+      "aliases": [],
+      "signature": "Drawing.new(class: string): DrawingObject"
+    },
+    {
+      "name": "isrbxactive",
+      "page": "reference/input/isrbxactive",
+      "library": "input",
+      "aliases": [
+        "isgameactive",
+        "iswindowactive"
+      ],
+      "signature": "isrbxactive(): boolean"
+    },
+    {
+      "name": "keypress",
+      "page": "reference/input/keypress",
+      "library": "input",
+      "aliases": [
+        "keyclick"
+      ],
+      "signature": "keypress(key: number): ()"
+    },
+    {
+      "name": "keytap",
+      "page": "reference/input/keytap",
+      "library": "input",
+      "aliases": [],
+      "signature": "keytap(key: number): ()"
+    },
+    {
+      "name": "keyrelease",
+      "page": "reference/input/keyrelease",
+      "library": "input",
+      "aliases": [],
+      "signature": "keyrelease(key: number): ()"
+    },
+    {
+      "name": "mouse1click",
+      "page": "reference/input/mouse1click",
+      "library": "input",
+      "aliases": [],
+      "signature": "mouse1click(): ()"
+    },
+    {
+      "name": "mouse1press",
+      "page": "reference/input/mouse1press",
+      "library": "input",
+      "aliases": [],
+      "signature": "mouse1press(): ()"
+    },
+    {
+      "name": "mouse1release",
+      "page": "reference/input/mouse1release",
+      "library": "input",
+      "aliases": [],
+      "signature": "mouse1release(): ()"
+    },
+    {
+      "name": "mouse2click",
+      "page": "reference/input/mouse2click",
+      "library": "input",
+      "aliases": [],
+      "signature": "mouse2click(): ()"
+    },
+    {
+      "name": "mouse2press",
+      "page": "reference/input/mouse2press",
+      "library": "input",
+      "aliases": [],
+      "signature": "mouse2press(): ()"
+    },
+    {
+      "name": "mouse2release",
+      "page": "reference/input/mouse2release",
+      "library": "input",
+      "aliases": [],
+      "signature": "mouse2release(): ()"
+    },
+    {
+      "name": "mousemoveabs",
+      "page": "reference/input/mousemoveabs",
+      "library": "input",
+      "aliases": [],
+      "signature": "mousemoveabs(x: number, y: number): ()"
+    },
+    {
+      "name": "mousemoverel",
+      "page": "reference/input/mousemoverel",
+      "library": "input",
+      "aliases": [],
+      "signature": "mousemoverel(dx: number, dy: number): ()"
+    },
+    {
+      "name": "mousescroll",
+      "page": "reference/input/mousescroll",
+      "library": "input",
+      "aliases": [],
+      "signature": "mousescroll(delta: number): ()"
+    },
+    {
+      "name": "messagebox",
+      "page": "reference/input/messagebox",
+      "library": "input",
+      "aliases": [],
+      "signature": "messagebox(text: string, caption: string, flags: number? = 0): number"
+    },
+    {
+      "name": "setclipboard",
+      "page": "reference/input/setclipboard",
+      "library": "input",
+      "aliases": [
+        "setrbxclipboard",
+        "toclipboard"
+      ],
+      "signature": "setclipboard(text: string): ()"
+    },
+    {
+      "name": "getinstances",
+      "page": "reference/instances/getinstances",
+      "library": "instances",
+      "aliases": [],
+      "signature": "getinstances(): {Instance}"
+    },
+    {
+      "name": "getnilinstances",
+      "page": "reference/instances/getnilinstances",
+      "library": "instances",
+      "aliases": [],
+      "signature": "getnilinstances(): {Instance}?"
+    },
+    {
+      "name": "gethui",
+      "page": "reference/instances/gethui",
+      "library": "instances",
+      "aliases": [
+        "gethiddenui",
+        "gethiddenuserinterface",
+        "get_hidden_gui"
+      ],
+      "signature": "gethui(): Folder"
+    },
+    {
+      "name": "fireproximityprompt",
+      "page": "reference/instances/fireproximityprompt",
+      "library": "instances",
+      "aliases": [],
+      "signature": "fireproximityprompt(prompt: ProximityPrompt): ()"
+    },
+    {
+      "name": "fireclickdetector",
+      "page": "reference/instances/fireclickdetector",
+      "library": "instances",
+      "aliases": [],
+      "signature": "fireclickdetector(detector: ClickDetector, distance: number? = 0, event: string? = \"MouseClick\"): ()"
+    },
+    {
+      "name": "firetouchinterest",
+      "page": "reference/instances/firetouchinterest",
+      "library": "instances",
+      "aliases": [],
+      "signature": "firetouchinterest(a: BasePart, b: BasePart, toggle: boolean | number): ()"
+    },
+    {
+      "name": "getcallbackvalue",
+      "page": "reference/instances/getcallbackvalue",
+      "library": "instances",
+      "aliases": [
+        "getcallbackmember"
+      ],
+      "signature": "getcallbackvalue(instance: Instance, member: string): function?"
+    },
+    {
+      "name": "getscripthash",
+      "page": "reference/instances/getscripthash",
+      "library": "instances",
+      "aliases": [],
+      "signature": "getscripthash(script: Instance): string?"
+    },
+    {
+      "name": "saveinstance",
+      "page": "reference/instances/saveinstance",
+      "library": "instances",
+      "aliases": [],
+      "signature": "saveinstance(filename: string? = \"savefile.lua\"): boolean"
+    },
+    {
+      "name": "isscriptable",
+      "page": "reference/reflection/isscriptable",
+      "library": "reflection",
+      "aliases": [],
+      "signature": "isscriptable(instance: Instance, property: string): boolean"
+    },
+    {
+      "name": "setscriptable",
+      "page": "reference/reflection/setscriptable",
+      "library": "reflection",
+      "aliases": [],
+      "signature": "setscriptable(instance: Instance, property: string, enabled: boolean): boolean"
+    },
+    {
+      "name": "gethiddenproperty",
+      "page": "reference/reflection/gethiddenproperty",
+      "library": "reflection",
+      "aliases": [],
+      "signature": "gethiddenproperty(instance: Instance, property: string): (any, boolean)"
+    },
+    {
+      "name": "sethiddenproperty",
+      "page": "reference/reflection/sethiddenproperty",
+      "library": "reflection",
+      "aliases": [],
+      "signature": "sethiddenproperty(instance: Instance, property: string, value: any): boolean"
+    },
+    {
+      "name": "getscriptbytecode",
+      "page": "reference/scripts/getscriptbytecode",
+      "library": "scripts",
+      "aliases": [
+        "dumpstring"
+      ],
+      "signature": "getscriptbytecode(script: LocalScript | ModuleScript | Script): string?"
+    },
+    {
+      "name": "decompile",
+      "page": "reference/scripts/decompile",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "decompile(script: LocalScript | ModuleScript | Script): string"
+    },
+    {
+      "name": "getscriptfromthread",
+      "page": "reference/scripts/getscriptfromthread",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "getscriptfromthread(thread: thread): Instance?"
+    },
+    {
+      "name": "getscripts",
+      "page": "reference/scripts/getscripts",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "getscripts(): {Instance}"
+    },
+    {
+      "name": "getcallingscript",
+      "page": "reference/scripts/getcallingscript",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "getcallingscript(): Instance?"
+    },
+    {
+      "name": "getsenv",
+      "page": "reference/scripts/getsenv",
+      "library": "scripts",
+      "aliases": [
+        "getscriptenv"
+      ],
+      "signature": "getsenv(script: LocalScript | ModuleScript | Script): table?"
+    },
+    {
+      "name": "getgc",
+      "page": "reference/scripts/getgc",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "getgc(includeTables: boolean? = false): {any}"
+    },
+    {
+      "name": "filtergc",
+      "page": "reference/scripts/filtergc",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "filtergc(kind: string, options: table? = {}, returnOne: boolean? = false): any"
+    },
+    {
+      "name": "getrunningscripts",
+      "page": "reference/scripts/getrunningscripts",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "getrunningscripts(): {Instance}"
+    },
+    {
+      "name": "getscriptclosure",
+      "page": "reference/scripts/getscriptclosure",
+      "library": "scripts",
+      "aliases": [
+        "getscriptfunction"
+      ],
+      "signature": "getscriptclosure(script: Instance): function?"
+    },
+    {
+      "name": "getloadedmodules",
+      "page": "reference/scripts/getloadedmodules",
+      "library": "scripts",
+      "aliases": [],
+      "signature": "getloadedmodules(): {ModuleScript}"
+    },
+    {
+      "name": "getconnections",
+      "page": "reference/signals/getconnections",
+      "library": "signals",
+      "aliases": [],
+      "signature": "getconnections(event: RBXScriptSignal): {Connection}"
+    },
+    {
+      "name": "getconnection",
+      "page": "reference/signals/getconnection",
+      "library": "signals",
+      "aliases": [],
+      "signature": "getconnection(event: RBXScriptSignal, index: number): Connection?"
+    },
+    {
+      "name": "firesignal",
+      "page": "reference/signals/firesignal",
+      "library": "signals",
+      "aliases": [],
+      "signature": "firesignal(event: RBXScriptSignal, ...: any): ()"
+    },
+    {
+      "name": "replicatesignal",
+      "page": "reference/signals/replicatesignal",
+      "library": "signals",
+      "aliases": [],
+      "signature": "replicatesignal(event: RBXScriptSignal, ...: any): ()"
+    },
+    {
+      "name": "setproximitypromptduration",
+      "page": "reference/signals/setproximitypromptduration",
+      "library": "signals",
+      "aliases": [],
+      "signature": "setproximitypromptduration(prompt: ProximityPrompt, duration: number): ()"
+    },
+    {
+      "name": "getproximitypromptduration",
+      "page": "reference/signals/getproximitypromptduration",
+      "library": "signals",
+      "aliases": [],
+      "signature": "getproximitypromptduration(prompt: ProximityPrompt): number"
+    },
+    {
+      "name": "getsignalwhitelist",
+      "page": "reference/signals/getsignalwhitelist",
+      "library": "signals",
+      "aliases": [],
+      "signature": "getsignalwhitelist(): {SignalWhitelistEntry}"
+    },
+    {
+      "name": "cansignalreplicate",
+      "page": "reference/signals/cansignalreplicate",
+      "library": "signals",
+      "aliases": [],
+      "signature": "cansignalreplicate(event: any): boolean"
+    },
+    {
+      "name": "getsignalargumentsinfo",
+      "page": "reference/signals/getsignalargumentsinfo",
+      "library": "signals",
+      "aliases": [],
+      "signature": "getsignalargumentsinfo(event: RBXScriptSignal): {SignalArgumentInfo}"
+    },
+    {
+      "name": "getsignalarguments",
+      "page": "reference/signals/getsignalarguments",
+      "library": "signals",
+      "aliases": [],
+      "signature": "getsignalarguments(event: RBXScriptSignal): {string}"
+    },
+    {
+      "name": "hooksignal",
+      "page": "reference/signals/hooksignal",
+      "library": "signals",
+      "aliases": [],
+      "signature": "hooksignal(event: RBXScriptSignal, callback: function): ()"
+    },
+    {
+      "name": "issignalhooked",
+      "page": "reference/signals/issignalhooked",
+      "library": "signals",
+      "aliases": [],
+      "signature": "issignalhooked(event: RBXScriptSignal): boolean"
+    },
+    {
+      "name": "WebSocket.connect",
+      "page": "reference/websocket/websocket-connect",
+      "library": "websocket",
+      "aliases": [
+        "WebSocket.Connect",
+        "WebSocket.new",
+        "WebSocket.New",
+        "websocket.connect",
+        "websocket.Connect",
+        "websocket.new",
+        "websocket.New"
+      ],
+      "signature": "WebSocket.connect(url: string): WebSocketObject"
+    },
+    {
+      "name": "HttpGet",
+      "page": "reference/http/httpget",
+      "library": "http",
+      "aliases": [],
+      "signature": "HttpGet(url: string): string"
+    },
+    {
+      "name": "HttpPost",
+      "page": "reference/http/httppost",
+      "library": "http",
+      "aliases": [],
+      "signature": "HttpPost(url: string, body: string? = \"\"): string"
+    },
+    {
+      "name": "HttpPostAsync",
+      "page": "reference/http/httppostasync",
+      "library": "http",
+      "aliases": [],
+      "signature": "HttpPostAsync(url: string, body: string? = \"\"): string"
+    },
+    {
+      "name": "request",
+      "page": "reference/http/request",
+      "library": "http",
+      "aliases": [
+        "http_request",
+        "http.request"
+      ],
+      "signature": "request(options: HttpRequest): HttpResponse | string"
+    },
+    {
+      "name": "raknet.add_send_hook",
+      "page": "reference/raknet/raknet-add_send_hook",
+      "library": "raknet",
+      "aliases": [],
+      "signature": "raknet.add_send_hook(callback: (RakNetPacket) -> ()): ()"
+    },
+    {
+      "name": "raknet.remove_send_hook",
+      "page": "reference/raknet/raknet-remove_send_hook",
+      "library": "raknet",
+      "aliases": [],
+      "signature": "raknet.remove_send_hook(callback: function): ()"
+    },
+    {
+      "name": "raknet.send",
+      "page": "reference/raknet/raknet-send",
+      "library": "raknet",
+      "aliases": [],
+      "signature": "raknet.send(data: string | buffer | {number}, priority: number? = 2, reliability: number? = 3, channel: number? = 0): ()"
+    },
+    {
+      "name": "raknet.debug",
+      "page": "reference/raknet/raknet-debug",
+      "library": "raknet",
+      "aliases": [],
+      "signature": "raknet.debug(): RakNetDiagnostics"
+    },
+    {
+      "name": "raknet.probe",
+      "page": "reference/raknet/raknet-probe",
+      "library": "raknet",
+      "aliases": [],
+      "signature": "raknet.probe(enabled: boolean? = true): boolean"
+    },
+    {
+      "name": "loadstring",
+      "page": "reference/closures/loadstring",
+      "library": "closures",
+      "aliases": [],
+      "signature": "loadstring(source: string, chunkName: string? = \"ByteInternal\"): (function?, string?)"
+    },
+    {
+      "name": "hookfunction",
+      "page": "reference/closures/hookfunction",
+      "library": "closures",
+      "aliases": [
+        "hookfunc",
+        "replaceclosure"
+      ],
+      "signature": "hookfunction(target: function, replacement: function): function"
+    },
+    {
+      "name": "newcclosure",
+      "page": "reference/closures/newcclosure",
+      "library": "closures",
+      "aliases": [],
+      "signature": "newcclosure(fn: function): function"
+    },
+    {
+      "name": "isnewcclosure",
+      "page": "reference/closures/isnewcclosure",
+      "library": "closures",
+      "aliases": [],
+      "signature": "isnewcclosure(fn: function): boolean"
+    },
+    {
+      "name": "newlclosure",
+      "page": "reference/closures/newlclosure",
+      "library": "closures",
+      "aliases": [],
+      "signature": "newlclosure(fn: function): function"
+    },
+    {
+      "name": "isnewlclosure",
+      "page": "reference/closures/isnewlclosure",
+      "library": "closures",
+      "aliases": [],
+      "signature": "isnewlclosure(fn: function): boolean"
+    },
+    {
+      "name": "restorefunction",
+      "page": "reference/closures/restorefunction",
+      "library": "closures",
+      "aliases": [
+        "restorefunc"
+      ],
+      "signature": "restorefunction(target: function): boolean"
+    },
+    {
+      "name": "clonefunction",
+      "page": "reference/closures/clonefunction",
+      "library": "closures",
+      "aliases": [],
+      "signature": "clonefunction(fn: function): function"
+    },
+    {
+      "name": "iscclosure",
+      "page": "reference/closures/iscclosure",
+      "library": "closures",
+      "aliases": [],
+      "signature": "iscclosure(value: any? = nil): boolean"
+    },
+    {
+      "name": "islclosure",
+      "page": "reference/closures/islclosure",
+      "library": "closures",
+      "aliases": [],
+      "signature": "islclosure(value: any? = nil): boolean"
+    },
+    {
+      "name": "isexecutorclosure",
+      "page": "reference/closures/isexecutorclosure",
+      "library": "closures",
+      "aliases": [
+        "isourclosure",
+        "checkclosure",
+        "isexecutorfunction"
+      ],
+      "signature": "isexecutorclosure(value: any? = nil): boolean"
+    },
+    {
+      "name": "checkcaller",
+      "page": "reference/closures/checkcaller",
+      "library": "closures",
+      "aliases": [],
+      "signature": "checkcaller(): boolean"
+    },
+    {
+      "name": "gettenv",
+      "page": "reference/closures/gettenv",
+      "library": "closures",
+      "aliases": [],
+      "signature": "gettenv(thread: thread): table?"
+    },
+    {
+      "name": "isfunctionhooked",
+      "page": "reference/closures/isfunctionhooked",
+      "library": "closures",
+      "aliases": [],
+      "signature": "isfunctionhooked(fn: function): boolean"
+    },
+    {
+      "name": "debug.getupvalues",
+      "page": "reference/debug/debug-getupvalues",
+      "library": "debug",
+      "aliases": [
+        "getupvalues"
+      ],
+      "signature": "debug.getupvalues(target: function | number): {any}"
+    },
+    {
+      "name": "debug.getupvalue",
+      "page": "reference/debug/debug-getupvalue",
+      "library": "debug",
+      "aliases": [
+        "getupvalue"
+      ],
+      "signature": "debug.getupvalue(target: function | number, index: number): any"
+    },
+    {
+      "name": "debug.setupvalue",
+      "page": "reference/debug/debug-setupvalue",
+      "library": "debug",
+      "aliases": [
+        "setupvalue"
+      ],
+      "signature": "debug.setupvalue(target: function | number, index: number, value: any): function"
+    },
+    {
+      "name": "debug.getconstants",
+      "page": "reference/debug/debug-getconstants",
+      "library": "debug",
+      "aliases": [
+        "getconstants"
+      ],
+      "signature": "debug.getconstants(target: function | number): {any}"
+    },
+    {
+      "name": "debug.getconstant",
+      "page": "reference/debug/debug-getconstant",
+      "library": "debug",
+      "aliases": [
+        "getconstant"
+      ],
+      "signature": "debug.getconstant(target: function | number, index: number): any"
+    },
+    {
+      "name": "debug.setconstant",
+      "page": "reference/debug/debug-setconstant",
+      "library": "debug",
+      "aliases": [
+        "setconstant"
+      ],
+      "signature": "debug.setconstant(target: function | number, index: number, value: any): ()"
+    },
+    {
+      "name": "debug.getproto",
+      "page": "reference/debug/debug-getproto",
+      "library": "debug",
+      "aliases": [
+        "getproto"
+      ],
+      "signature": "debug.getproto(target: function | number, index: number, active: boolean? = false): function | {function} | nil"
+    },
+    {
+      "name": "debug.getprotos",
+      "page": "reference/debug/debug-getprotos",
+      "library": "debug",
+      "aliases": [
+        "getprotos"
+      ],
+      "signature": "debug.getprotos(target: function | number, active: boolean? = false): {any}"
+    },
+    {
+      "name": "debug.getstack",
+      "page": "reference/debug/debug-getstack",
+      "library": "debug",
+      "aliases": [
+        "getstack"
+      ],
+      "signature": "debug.getstack(level: number, index: number? = -1): any"
+    },
+    {
+      "name": "debug.setstack",
+      "page": "reference/debug/debug-setstack",
+      "library": "debug",
+      "aliases": [
+        "setstack"
+      ],
+      "signature": "debug.setstack(level: number, index: number, value: any): ()"
+    },
+    {
+      "name": "debug.getinfo",
+      "page": "reference/debug/debug-getinfo",
+      "library": "debug",
+      "aliases": [
+        "getinfo"
+      ],
+      "signature": "debug.getinfo(target: function | number): DebugInfo"
+    },
+    {
+      "name": "debug.getcallstack",
+      "page": "reference/debug/debug-getcallstack",
+      "library": "debug",
+      "aliases": [
+        "getcallstack"
+      ],
+      "signature": "debug.getcallstack(thread: thread?): {DebugInfo}"
+    },
+    {
+      "name": "debug.getregistry",
+      "page": "reference/debug/debug-getregistry",
+      "library": "debug",
+      "aliases": [
+        "getregistry"
+      ],
+      "signature": "debug.getregistry(): table"
+    },
+    {
+      "name": "debug.getmetatable",
+      "page": "reference/debug/debug-getmetatable",
+      "library": "debug",
+      "aliases": [],
+      "signature": "debug.getmetatable(value: any): table?"
+    },
+    {
+      "name": "debug.setmetatable",
+      "page": "reference/debug/debug-setmetatable",
+      "library": "debug",
+      "aliases": [],
+      "signature": "debug.setmetatable(value: any, mt: table?): any"
+    },
+    {
+      "name": "debug.validlevel",
+      "page": "reference/debug/debug-validlevel",
+      "library": "debug",
+      "aliases": [
+        "debug.isvalidlevel",
+        "validlevel",
+        "isvalidlevel"
+      ],
+      "signature": "debug.validlevel(level: number, thread: thread?): boolean"
+    },
+    {
+      "name": "debug.setinfo",
+      "page": "reference/debug/debug-setinfo",
+      "library": "debug",
+      "aliases": [
+        "setinfo"
+      ],
+      "signature": "debug.setinfo(target: function | number, field: string, value: any): ()"
+    },
+    {
+      "name": "traceback",
+      "page": "reference/debug/traceback",
+      "library": "debug",
+      "aliases": [
+        "debug.traceback"
+      ],
+      "signature": "traceback(message: string?): string"
+    },
+    {
+      "name": "debug.setstackhidden",
+      "page": "reference/debug/debug-setstackhidden",
+      "library": "debug",
+      "aliases": [
+        "setstackhidden"
+      ],
+      "signature": "debug.setstackhidden(fn: function, hidden: boolean? = false): ()"
+    },
+    {
+      "name": "getidentity",
+      "page": "reference/metatables/getidentity",
+      "library": "metatables",
+      "aliases": [
+        "getthreadidentity",
+        "getthreadcontext"
+      ],
+      "signature": "getidentity(): number"
+    },
+    {
+      "name": "setidentity",
+      "page": "reference/metatables/setidentity",
+      "library": "metatables",
+      "aliases": [
+        "setthreadidentity",
+        "setthreadcontext"
+      ],
+      "signature": "setidentity(identity: number): ()"
+    },
+    {
+      "name": "setreadonly",
+      "page": "reference/metatables/setreadonly",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "setreadonly(value: table, readonly: boolean): ()"
+    },
+    {
+      "name": "isreadonly",
+      "page": "reference/metatables/isreadonly",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "isreadonly(value: table): boolean"
+    },
+    {
+      "name": "makewriteable",
+      "page": "reference/metatables/makewriteable",
+      "library": "metatables",
+      "aliases": [
+        "make_writeable"
+      ],
+      "signature": "makewriteable(value: table): ()"
+    },
+    {
+      "name": "makereadonly",
+      "page": "reference/metatables/makereadonly",
+      "library": "metatables",
+      "aliases": [
+        "make_readonly"
+      ],
+      "signature": "makereadonly(value: table): ()"
+    },
+    {
+      "name": "setuntouched",
+      "page": "reference/metatables/setuntouched",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "setuntouched(value: table | thread | function, untouched: boolean): ()"
+    },
+    {
+      "name": "isuntouched",
+      "page": "reference/metatables/isuntouched",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "isuntouched(value: table): boolean"
+    },
+    {
+      "name": "getnamecallmethod",
+      "page": "reference/metatables/getnamecallmethod",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "getnamecallmethod(): string?"
+    },
+    {
+      "name": "setnamecallmethod",
+      "page": "reference/metatables/setnamecallmethod",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "setnamecallmethod(method: string): ()"
+    },
+    {
+      "name": "getrawmetatable",
+      "page": "reference/metatables/getrawmetatable",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "getrawmetatable(value: any): table?"
+    },
+    {
+      "name": "setrawmetatable",
+      "page": "reference/metatables/setrawmetatable",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "setrawmetatable(value: any, mt: table): any"
+    },
+    {
+      "name": "hookmetamethod",
+      "page": "reference/metatables/hookmetamethod",
+      "library": "metatables",
+      "aliases": [],
+      "signature": "hookmetamethod(value: any, method: string, replacement: function): function"
+    },
+    {
+      "name": "getrendersteppedlist",
+      "page": "reference/runtime/getrendersteppedlist",
+      "library": "runtime",
+      "aliases": [
+        "get_render_stepped_list"
+      ],
+      "signature": "getrendersteppedlist(): {RenderStepBinding}"
+    },
+    {
+      "name": "getgenv",
+      "page": "reference/runtime/getgenv",
+      "library": "runtime",
+      "aliases": [
+        "getglobalenv"
+      ],
+      "signature": "getgenv(): table"
+    },
+    {
+      "name": "getrenv",
+      "page": "reference/runtime/getrenv",
+      "library": "runtime",
+      "aliases": [
+        "getrobloxenv"
+      ],
+      "signature": "getrenv(): table"
+    },
+    {
+      "name": "identifyexecutor",
+      "page": "reference/runtime/identifyexecutor",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "identifyexecutor(): (string, string)"
+    },
+    {
+      "name": "getexecutorname",
+      "page": "reference/runtime/getexecutorname",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "getexecutorname(): string"
+    },
+    {
+      "name": "gethwid",
+      "page": "reference/runtime/gethwid",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "gethwid(): string"
+    },
+    {
+      "name": "GetObjects",
+      "page": "reference/runtime/getobjects",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "GetObjects(receiver: Instance, assetId: string): {Instance}"
+    },
+    {
+      "name": "getreg",
+      "page": "reference/runtime/getreg",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "getreg(): table"
+    },
+    {
+      "name": "getmenv",
+      "page": "reference/runtime/getmenv",
+      "library": "runtime",
+      "aliases": [
+        "getmoduleenv"
+      ],
+      "signature": "getmenv(module: ModuleScript): table?"
+    },
+    {
+      "name": "queueonteleport",
+      "page": "reference/runtime/queueonteleport",
+      "library": "runtime",
+      "aliases": [
+        "queue_on_teleport",
+        "queueteleport"
+      ],
+      "signature": "queueonteleport(source: string): ()"
+    },
+    {
+      "name": "clearteleportqueue",
+      "page": "reference/runtime/clearteleportqueue",
+      "library": "runtime",
+      "aliases": [
+        "clear_teleport_queue",
+        "clearqueueonteleport"
+      ],
+      "signature": "clearteleportqueue(): ()"
+    },
+    {
+      "name": "setfflag",
+      "page": "reference/runtime/setfflag",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "setfflag(name: string, value: boolean | number | string): boolean"
+    },
+    {
+      "name": "getfflag",
+      "page": "reference/runtime/getfflag",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "getfflag(name: string): string"
+    },
+    {
+      "name": "setfpscap",
+      "page": "reference/runtime/setfpscap",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "setfpscap(fps: number): boolean"
+    },
+    {
+      "name": "getfpscap",
+      "page": "reference/runtime/getfpscap",
+      "library": "runtime",
+      "aliases": [],
+      "signature": "getfpscap(): number | string"
+    },
+    {
+      "name": "openfiledialog",
+      "page": "reference/dialogs/openfiledialog",
+      "library": "dialogs",
+      "aliases": [],
+      "signature": "openfiledialog(filter: string?, title: string? = \"Open File\"): string?"
+    },
+    {
+      "name": "openfilesdialog",
+      "page": "reference/dialogs/openfilesdialog",
+      "library": "dialogs",
+      "aliases": [],
+      "signature": "openfilesdialog(filter: string?, title: string? = \"Open Files\"): {string}"
+    },
+    {
+      "name": "openfolderdialog",
+      "page": "reference/dialogs/openfolderdialog",
+      "library": "dialogs",
+      "aliases": [],
+      "signature": "openfolderdialog(title: string? = \"Select Folder\"): string?"
+    },
+    {
+      "name": "savefiledialog",
+      "page": "reference/dialogs/savefiledialog",
+      "library": "dialogs",
+      "aliases": [],
+      "signature": "savefiledialog(filter: string?, title: string? = \"Save File\"): string?"
+    },
+    {
+      "name": "oth.hook",
+      "page": "reference/oth/oth-hook",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.hook(target: function, hook: function): function"
+    },
+    {
+      "name": "oth.unhook",
+      "page": "reference/oth/oth-unhook",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.unhook(target: function): boolean"
+    },
+    {
+      "name": "oth.get_root_callback",
+      "page": "reference/oth/oth-get_root_callback",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.get_root_callback(): function?"
+    },
+    {
+      "name": "oth.is_hook_thread",
+      "page": "reference/oth/oth-is_hook_thread",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.is_hook_thread(): boolean"
+    },
+    {
+      "name": "oth.get_original_thread",
+      "page": "reference/oth/oth-get_original_thread",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.get_original_thread(): thread?"
+    },
+    {
+      "name": "oth.is_hooked",
+      "page": "reference/oth/oth-is_hooked",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.is_hooked(target: function): boolean"
+    },
+    {
+      "name": "oth.get_hook",
+      "page": "reference/oth/oth-get_hook",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.get_hook(target: function): function?"
+    },
+    {
+      "name": "oth.replace_hook",
+      "page": "reference/oth/oth-replace_hook",
+      "library": "oth",
+      "aliases": [],
+      "signature": "oth.replace_hook(target: function, hook: function): boolean"
+    },
+    {
+      "name": "trampoline_call",
+      "page": "reference/oth/trampoline_call",
+      "library": "oth",
+      "aliases": [
+        "oth.trampoline_call",
+        "trampolinecall"
+      ],
+      "signature": "trampoline_call(fn: function, callstack: {CallFrame}, options: TrampolineOptions?, ...: any): (boolean, ...any)"
+    },
+    {
+      "name": "DrawingObject.Remove",
+      "page": "reference/drawing/drawingobject-remove",
+      "library": "drawing",
+      "aliases": [
+        "DrawingObject.Destroy"
+      ],
+      "signature": "object:Remove(): ()"
+    },
+    {
+      "name": "WebSocketObject.Send",
+      "page": "reference/websocket/websocketobject-send",
+      "library": "websocket",
+      "aliases": [
+        "WebSocketObject.send"
+      ],
+      "signature": "socket:Send(data: string, binary: boolean? = false): (boolean, string?)"
+    },
+    {
+      "name": "WebSocketObject.Close",
+      "page": "reference/websocket/websocketobject-close",
+      "library": "websocket",
+      "aliases": [
+        "WebSocketObject.close"
+      ],
+      "signature": "socket:Close(): ()"
+    },
+    {
+      "name": "RakNetPacket.Block",
+      "page": "reference/raknet/raknetpacket-block",
+      "library": "raknet",
+      "aliases": [],
+      "signature": "packet:Block(): ()"
+    },
+    {
+      "name": "RakNetPacket.SetData",
+      "page": "reference/raknet/raknetpacket-setdata",
+      "library": "raknet",
+      "aliases": [],
+      "signature": "packet:SetData(data: string | buffer | {number}): ()"
+    },
+    {
+      "name": "Connection.Fire",
+      "page": "reference/signals/connection-fire",
+      "library": "signals",
+      "aliases": [],
+      "signature": "connection:Fire(...: any): ()"
+    },
+    {
+      "name": "Connection.Defer",
+      "page": "reference/signals/connection-defer",
+      "library": "signals",
+      "aliases": [],
+      "signature": "connection:Defer(...: any): ()"
+    },
+    {
+      "name": "Connection.Disable",
+      "page": "reference/signals/connection-disable",
+      "library": "signals",
+      "aliases": [],
+      "signature": "connection:Disable(): ()"
+    },
+    {
+      "name": "Connection.Enable",
+      "page": "reference/signals/connection-enable",
+      "library": "signals",
+      "aliases": [],
+      "signature": "connection:Enable(): ()"
+    },
+    {
+      "name": "Connection.Disconnect",
+      "page": "reference/signals/connection-disconnect",
+      "library": "signals",
+      "aliases": [],
+      "signature": "connection:Disconnect(): ()"
+    },
+    {
+      "name": "Signal.new",
+      "page": "reference/signals/signal-new",
+      "library": "signals",
+      "aliases": [
+        "Signal.New",
+        "signal.new",
+        "signal.New"
+      ],
+      "signature": "Signal.new(): SignalObject"
+    },
+    {
+      "name": "SignalObject.Connect",
+      "page": "reference/signals/signalobject-connect",
+      "library": "signals",
+      "aliases": [
+        "SignalObject.connect"
+      ],
+      "signature": "event:Connect(callback: function): SignalConnection"
+    },
+    {
+      "name": "SignalObject.Once",
+      "page": "reference/signals/signalobject-once",
+      "library": "signals",
+      "aliases": [
+        "SignalObject.once"
+      ],
+      "signature": "event:Once(callback: function): SignalConnection"
+    },
+    {
+      "name": "SignalObject.Fire",
+      "page": "reference/signals/signalobject-fire",
+      "library": "signals",
+      "aliases": [
+        "SignalObject.fire"
+      ],
+      "signature": "event:Fire(...: any): ()"
+    },
+    {
+      "name": "SignalObject.Wait",
+      "page": "reference/signals/signalobject-wait",
+      "library": "signals",
+      "aliases": [
+        "SignalObject.wait"
+      ],
+      "signature": "event:Wait(): ...any"
+    },
+    {
+      "name": "SignalObject.DisconnectAll",
+      "page": "reference/signals/signalobject-disconnectall",
+      "library": "signals",
+      "aliases": [
+        "SignalObject.Destroy",
+        "SignalObject.destroy"
+      ],
+      "signature": "event:DisconnectAll(): ()"
+    },
+    {
+      "name": "SignalConnection.Disconnect",
+      "page": "reference/signals/signalconnection-disconnect",
+      "library": "signals",
+      "aliases": [
+        "SignalConnection.disconnect",
+        "SignalConnection.Destroy",
+        "SignalConnection.destroy"
+      ],
+      "signature": "connection:Disconnect(): ()"
+    },
+    {
+      "name": "getactors",
+      "page": "reference/actors/getactors",
+      "library": "actors",
+      "aliases": [],
+      "signature": "getactors(): {Actor}"
+    },
+    {
+      "name": "isparallel",
+      "page": "reference/actors/isparallel",
+      "library": "actors",
+      "aliases": [],
+      "signature": "isparallel(): boolean"
+    },
+    {
+      "name": "run_on_actor",
+      "page": "reference/actors/run_on_actor",
+      "library": "actors",
+      "aliases": [],
+      "signature": "run_on_actor(actor: Actor, source: string, ...: any): ()"
+    },
+    {
+      "name": "create_comm_channel",
+      "page": "reference/actors/create_comm_channel",
+      "library": "actors",
+      "aliases": [],
+      "signature": "create_comm_channel(): (number, CommChannel)"
+    },
+    {
+      "name": "get_comm_channel",
+      "page": "reference/actors/get_comm_channel",
+      "library": "actors",
+      "aliases": [],
+      "signature": "get_comm_channel(id: number): CommChannel?"
+    }
+  ]
+}

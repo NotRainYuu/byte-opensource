@@ -1,0 +1,38 @@
+---
+title: "checkcaller"
+description: "Checks whether the current execution context is considered an executor caller."
+---
+
+```lua
+checkcaller(): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="result" type="boolean">
+  Whether the queried condition holds.
+</ResponseField>
+
+This is execution-context information, not a network/server trust signal.
+
+---
+
+## Example
+
+```lua
+print("Executor caller:", checkcaller())
+```

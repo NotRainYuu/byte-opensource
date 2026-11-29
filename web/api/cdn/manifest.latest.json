@@ -1,0 +1,269 @@
+{
+  "version": "1",
+  "signedAt": "2026-11-07T16:32:21.540Z",
+  "entries": {
+    "module": {
+      "name": "module",
+      "version": "2.0.5",
+      "size": 5236240,
+      "sha256": "b37697123eb494ab6458acd1af9b6ddb1fc5a22aca30c53a05c5a5c9437741cb",
+      "blobPathname": "cdn/module/2.0.5/Module_protected-VzLTHdlVRbJxqcvZYLQXfoCOaXfnUw.dll",
+      "uploadedAt": "2026-11-07T16:17:31.665Z"
+    },
+    "byte-exe": {
+      "name": "byte-exe",
+      "version": "2.0.5",
+      "size": 4168720,
+      "sha256": "43496a8cf734c0159e5e9384d080d5cb1fc569cb27738cb02c816b181748bfaf",
+      "blobPathname": "cdn/byte-exe/2.0.5/Byte-aPVRwDikKyZRF8glpkTIhGUr9iTEkj.exe",
+      "uploadedAt": "2026-10-30T18:32:47.927Z"
+    },
+    "byte-injector": {
+      "name": "byte-injector",
+      "version": "1.0.1",
+      "size": 78336,
+      "sha256": "b8f350f1a2cc62d4f783baf500c2ea4c16d2a466167d9572cff08a44c3496763",
+      "blobPathname": "cdn/byte-injector/1.0.1/Byte-Injector-1kpiLVTm1U6ynjchz3iIkDUXpKJvvu.exe",
+      "uploadedAt": "2026-10-24T18:34:44.183Z"
+    },
+    "ui": {
+      "name": "ui",
+      "version": "1.0.4",
+      "size": 2459495,
+      "sha256": "1bb6d91d076a449cb8c336e28d3d911c7cbff0cf1f73301faf295c47899843c4",
+      "blobPathname": "cdn/ui/1.0.4/ui-lb3ZxtJH502bH8oEb9fQwGVBvt1uEI.zip",
+      "uploadedAt": "2026-10-30T18:34:47.186Z"
+    },
+    "byte-installer": {
+      "name": "byte-installer",
+      "version": "1.0.23",
+      "size": 1053184,
+      "sha256": "be2cb34ccec263ac69f1f318ece69229445906b8c37fbc98be56aa86354ec800",
+      "blobPathname": "cdn/byte-installer/1.0.23/ByteInstaller-1.0.23-mhCXFAyQKWuXLwqHXewjc9dA0gFl5d.exe",
+      "uploadedAt": "2026-10-30T19:28:02.432Z"
+    },
+    "roblox": {
+      "name": "roblox",
+      "version": "1.0.2",
+      "size": 37381136,
+      "sha256": "66bf61177bec0751f1435a2734d653ce8ee17567d0e4fc1538d06f94aa4b30a7",
+      "blobPathname": "cdn/roblox/1.0.2/RobloxPlayerBeta_protected-vOl7RdGZrkhJx12pe5cQJl8QpbWse2.dll",
+      "uploadedAt": "2026-11-07T16:32:21.539Z"
+    },
+    "byte-mcp": {
+      "name": "byte-mcp",
+      "version": "2.0.0",
+      "size": 35219904,
+      "sha256": "1a3dde4fae699f765484d6a81633d9fdcbe0df9186e154987eda126de0663ff8",
+      "blobPathname": "cdn/byte-mcp/2.0.0/byte-mcp-m99KjL56VrRLYaZNSa06jF3YtjV5f7.zip",
+      "uploadedAt": "2026-10-25T12:28:45.580Z"
+    }
+  },
+  "history": {
+    "module": [
+      {
+        "name": "module",
+        "version": "1.0.0",
+        "size": 5982208,
+        "sha256": "ae83765990f29747e857e337786376dd0f8b092068e2b6b827bd3c0ac783285f",
+        "blobPathname": "cdn/module/1.0.0/Module-V3Z2cso4fo3siWzXB1xnXjtOgFKzFM.dll",
+        "uploadedAt": "2026-10-24T16:09:26.146Z"
+      },
+      {
+        "name": "module",
+        "version": "2.0.0",
+        "size": 4883472,
+        "sha256": "3dd1e9e2b4210c058eb27e88cd38a30c0e81fed6876e90ec36626e87f3e8a5bf",
+        "blobPathname": "cdn/module/2.0.0/Module-DqZYsyRU6Vybh6KXqiCfV7wperESIn.dll",
+        "uploadedAt": "2026-10-24T17:50:29.404Z"
+      },
+      {
+        "name": "module",
+        "version": "2.0.1",
+        "size": 4848656,
+        "sha256": "3e5a470b65957bb11521bc0acb2e7bf743deb99cd84aadcbeeedce2bd37a0a45",
+        "blobPathname": "cdn/module/2.0.1/Module-oCfcxUXVNWwFo3dDG6BQQ6drbDFeqn.dll",
+        "uploadedAt": "2026-10-25T10:31:29.578Z"
+      },
+      {
+        "name": "module",
+        "version": "2.0.2",
+        "size": 5101584,
+        "sha256": "ef33baff2b41e4a8c5a0cae955410ce058a075d4828750db0a9fb28204df253c",
+        "blobPathname": "cdn/module/2.0.2/Module-Nm1EHm7CVV1hPCOoajlyVdsoWbWwF6.dll",
+        "uploadedAt": "2026-10-30T18:33:55.413Z"
+      },
+      {
+        "name": "module",
+        "version": "2.0.3",
+        "size": 8675344,
+        "sha256": "99dd7fa844738c73b59dc8ae509e9e30abc5a2919028f00db82c04ce2f3f3521",
+        "blobPathname": "cdn/module/2.0.3/Module-YDh1nHEbyc4D7T7zr9TN9pn2Yo3c7J.dll",
+        "uploadedAt": "2026-10-31T11:03:20.415Z"
+      },
+      {
+        "name": "module",
+        "version": "2.0.4",
+        "size": 8896528,
+        "sha256": "8a73d1953d15cff0927ea3bdccc88866a0c30d6f0a90f25d04b7029a6ac2c864",
+        "blobPathname": "cdn/module/2.0.4/Module-6WdUXPeFCmVfmRdOaHaD4pachdCe7H.dll",
+        "uploadedAt": "2026-11-07T14:49:14.919Z"
+      }
+    ],
+    "byte-installer": [
+      {
+        "name": "byte-installer",
+        "version": "1.0.18",
+        "size": 2860032,
+        "sha256": "f00e3555cf1a1a9255ec22d281d1006239fe81958138169ea441fd00cdc19f23",
+        "blobPathname": "cdn/byte-installer/1.0.18/ByteInstaller-fR2jZsXHpJGrdEi2Z8tzwY9GKVQNcl.exe",
+        "uploadedAt": "2026-10-24T16:10:20.201Z"
+      },
+      {
+        "name": "byte-installer",
+        "version": "1.0.19",
+        "size": 1034752,
+        "sha256": "800ea700d3ed2476203529cc82cd2fbfbeb2e2a5d51dab5b8a8a73da4e0a327d",
+        "blobPathname": "cdn/byte-installer/1.0.19/ByteInstaller-k4v9HXGgqcGPg2adijQDvgmTwLIB4z.exe",
+        "uploadedAt": "2026-10-24T18:20:35.835Z"
+      },
+      {
+        "name": "byte-installer",
+        "version": "1.0.20",
+        "size": 1128448,
+        "sha256": "1bd78c3fdcb516950f05bcaaec52fdb704103758fb354f57cd763caf4b6ea509",
+        "blobPathname": "cdn/byte-installer/1.0.20/ByteInstaller-ubH7rGqE6z2vdWzhBwyTOy4W1hAgwA.exe",
+        "uploadedAt": "2026-10-24T19:26:07.784Z"
+      },
+      {
+        "name": "byte-installer",
+        "version": "1.0.21",
+        "size": 1037312,
+        "sha256": "7861fccad7857805bbadbea5eb5ca693776e5e1dcbf3f79e85d14db4961b6ab8",
+        "blobPathname": "cdn/byte-installer/1.0.21/ByteInstaller-1.0.21-RJ4xGzA5NNZocKi15kPohhpuNIP8CT.exe",
+        "uploadedAt": "2026-10-24T20:23:12.726Z"
+      },
+      {
+        "name": "byte-installer",
+        "version": "1.0.22",
+        "size": 4326416,
+        "sha256": "96c02a819606c508917662f7a8f7e37de7eb4a8768ff3dcaa8377571b51003c0",
+        "blobPathname": "cdn/byte-installer/1.0.22/ByteInstaller-1.0.22-LxJW1WvIIY5H8XNbmUUxCfu19qxfjL.exe",
+        "uploadedAt": "2026-10-30T18:35:52.897Z"
+      }
+    ],
+    "byte-exe": [
+      {
+        "name": "byte-exe",
+        "version": "1.0.0",
+        "size": 707584,
+        "sha256": "8bc2dae89e3316627b0bbb650e6fd40a3b65835144d5f2f8d2c633b7dbec6f30",
+        "blobPathname": "cdn/byte-exe/1.0.0/Byte-wbG5Y1gKKdXYt2Sts0F8XUcHfrtQJC.exe",
+        "uploadedAt": "2026-10-24T16:09:35.114Z"
+      },
+      {
+        "name": "byte-exe",
+        "version": "2.0.0",
+        "size": 918016,
+        "sha256": "2f9f144c9d1349b2df32d1042df2226ba8f4e98f15fe5f7f8e7fc9477c157ca7",
+        "blobPathname": "cdn/byte-exe/2.0.0/Byte-MrZevHXbSXCOb5NyNzjEYDTwnzgXiT.exe",
+        "uploadedAt": "2026-10-24T18:34:44.183Z"
+      },
+      {
+        "name": "byte-exe",
+        "version": "2.0.1",
+        "size": 918016,
+        "sha256": "732987243b809154bb12d9d5f7a690f35eaaf4028935b49bc7ecb50c1c125351",
+        "blobPathname": "cdn/byte-exe/2.0.1/Byte-MZfjbcsJkf4vQejV3CbA5bw2lqxlOY.exe",
+        "uploadedAt": "2026-10-24T19:21:16.637Z"
+      },
+      {
+        "name": "byte-exe",
+        "version": "2.0.2",
+        "size": 792576,
+        "sha256": "a9b50188d2d41cba056722f76f1745a5db7e0f051a19936003643eb8f71600e8",
+        "blobPathname": "cdn/byte-exe/2.0.2/Byte-E4QYNGkNmQjFTdbrcPojRsTEhc4jeN.exe",
+        "uploadedAt": "2026-10-25T09:09:51.342Z"
+      },
+      {
+        "name": "byte-exe",
+        "version": "2.0.3",
+        "size": 794112,
+        "sha256": "276862790c9c7f93bb1e2787bd054d2525f84acaec28f40bc8acbfbcd9fb80dd",
+        "blobPathname": "cdn/byte-exe/2.0.3/Byte-rekBIZ3fQM9JbiHAL8xlNyCEr9XaWk.exe",
+        "uploadedAt": "2026-10-25T10:31:43.540Z"
+      },
+      {
+        "name": "byte-exe",
+        "version": "2.0.4",
+        "size": 827392,
+        "sha256": "17ab57b8d0e859d2fd82fb8987dc12bebc37845722a369099ea68aa8cf311942",
+        "blobPathname": "cdn/byte-exe/2.0.4/Byte-H0AxT76cqUIazToZZo6x2g0GebHUBT.exe",
+        "uploadedAt": "2026-10-25T12:35:34.249Z"
+      }
+    ],
+    "byte-injector": [
+      {
+        "name": "byte-injector",
+        "version": "1.0.0",
+        "size": 80384,
+        "sha256": "97a33f10c1f55d2d8f19d978f83ab20d9455b51088f773527379074fd44f39d8",
+        "blobPathname": "cdn/byte-injector/1.0.0/Byte-Injector-csR91uswCviYloLdEidbXg7XdWqqMa.exe",
+        "uploadedAt": "2026-10-24T16:09:36.950Z"
+      }
+    ],
+    "ui": [
+      {
+        "name": "ui",
+        "version": "1.0.0",
+        "size": 732949,
+        "sha256": "95ff85954d2486d5f920c8c2ba534c65ce4ad650ae1238ebed62e122ded24e82",
+        "blobPathname": "cdn/ui/1.0.0/ui-Nlm1dMDbMAq0E4gBJMP4FsXTrljHWd.zip",
+        "uploadedAt": "2026-10-24T16:09:46.156Z"
+      },
+      {
+        "name": "ui",
+        "version": "1.0.1",
+        "size": 733728,
+        "sha256": "17c5069cac04912efe4fa8d20dbd0fbc7fde7ddeebfdf7399be2e9efb9d882b4",
+        "blobPathname": "cdn/ui/1.0.1/ui-rJcnrdlSlntWgZguXVP78orYcuoL89.zip",
+        "uploadedAt": "2026-10-24T19:21:32.600Z"
+      },
+      {
+        "name": "ui",
+        "version": "1.0.2",
+        "size": 734134,
+        "sha256": "c477333d1897b2314947ee05666bd7d172a24b7b0fbfcd8ad719b71064086319",
+        "blobPathname": "cdn/ui/1.0.2/ui-XxCZPyAqstT7fgy07ePdrVjVQ1IibM.zip",
+        "uploadedAt": "2026-10-25T09:09:59.811Z"
+      },
+      {
+        "name": "ui",
+        "version": "1.0.3",
+        "size": 738748,
+        "sha256": "4050e171c0578df207f605170d4e19ab17aeacf7dcf5d605c4b70cf99a5aab35",
+        "blobPathname": "cdn/ui/1.0.3/ui-nUnEWE2on4GCVKihezJPYr3oqnSCoD.zip",
+        "uploadedAt": "2026-10-25T12:35:47.443Z"
+      }
+    ],
+    "roblox": [
+      {
+        "name": "roblox",
+        "version": "1.0.0",
+        "size": 40856592,
+        "sha256": "d81793752426dcd92d5bc2e551b6b914f105d499048361379e601e6051b63fe9",
+        "blobPathname": "cdn/roblox/1.0.0/RobloxPlayerBeta-gTcKjR5zh820yAxBfEhGBEDRtgaH3E.dll",
+        "uploadedAt": "2026-10-24T17:50:29.404Z"
+      },
+      {
+        "name": "roblox",
+        "version": "1.0.1",
+        "size": 40799760,
+        "sha256": "e46e9acfb6e366d473bd109f363a8a078b26be4ce60bd373abc0ac025e70e075",
+        "blobPathname": "cdn/roblox/1.0.1/RobloxPlayerBeta-rqyWU9xxGEYxeHhpLjYQbvK31gt4sK.dll",
+        "uploadedAt": "2026-10-30T19:27:31.921Z"
+      }
+    ]
+  },
+  "sig": "877c8154b3bf1420fa545cdd33d544ad36b5fbb626151ca4b452d8b1381a0dc9"
+}

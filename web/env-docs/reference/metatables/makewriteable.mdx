@@ -1,0 +1,39 @@
+---
+title: "makewriteable"
+description: "Clears a table's readonly flag."
+---
+
+```lua
+makewriteable(value: table): ()
+```
+
+---
+
+## Aliases
+
+- `make_writeable`
+
+---
+
+## Arguments
+
+<ParamField body="value" type="table" required>
+  The value used by this operation.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+---
+
+## Example
+
+```lua
+local t = {}
+setreadonly(t, true)
+makewriteable(t)
+t.value = 1
+```

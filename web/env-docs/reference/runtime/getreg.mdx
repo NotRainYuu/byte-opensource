@@ -1,0 +1,39 @@
+---
+title: "getreg"
+description: "Returns the live VM registry."
+---
+
+```lua
+getreg(): table
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="registry" type="table">
+  The live VM registry table.
+</ResponseField>
+
+The registry is shared VM state; this is not a copy.
+
+---
+
+## Example
+
+```lua
+local registry = getreg()
+print(type(registry))
+```

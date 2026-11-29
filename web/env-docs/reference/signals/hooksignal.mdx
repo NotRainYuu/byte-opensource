@@ -1,0 +1,60 @@
+---
+title: "hooksignal"
+description: "Intercepts the Lua listeners connected to a signal: each time one of them is about to run, callback decides whether it runs and with which arguments."
+---
+
+```lua
+hooksignal(event: RBXScriptSignal, callback: function): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="event" type="RBXScriptSignal" required>
+  The native RBXScriptSignal to inspect or invoke.
+</ParamField>
+
+<ParamField body="callback" type="function" required>
+  Called as callback(info, ...) before each hooked listener runs. Return true to let it run, plus optional replacement arguments.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+The callback receives info followed by the event arguments. info.Connection is the connection wrapper (the same shape getconnections returns, or nil if it cannot be resolved), info.Function is the listener, and info.Index is the listener's 0-based position in getconnections(event), resolved when first read. Return true to let the listener run; any further return values replace its arguments. Returning anything other than true (including nothing) skips the listener for that firing. Errors raised in the callback propagate into the listener call.
+
+Only Lua listeners in this VM are intercepted; C-function listeners and listeners owned by another VM (such as an Actor) are left alone. Listeners connected after the call are picked up on a periodic rescan, so a brand-new listener can run unhooked once. Calling hooksignal again on the same signal replaces the callback for every hooked listener. This build has no unhook function: return true from the callback to pass everything through. Raises for a value that is not an RBXScriptSignal or a signal that cannot be resolved.
+
+**Related types:** [Signals types & behavior](/reference/signals/types).
+
+---
+
+## Example
+
+```lua
+local event = Instance.new("BindableEvent")
+local listener = event.Event:Connect(function(value)
+    print("listener received", value)
+end)
+
+hooksignal(event.Event, function(info, value)
+    print("about to call listener", info.Index, info.Function)
+    return true, value .. " (edited)"
+end)
+
+print(issignalhooked(event.Event))
+event:Fire("hello")
+task.wait()
+listener:Disconnect()
+event:Destroy()
+```

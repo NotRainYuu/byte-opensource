@@ -1,0 +1,51 @@
+---
+title: "oth.hook"
+description: "Hooks a native C function in place, so every existing reference to it runs hook instead."
+---
+
+```lua
+oth.hook(target: function, hook: function): function
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="target" type="function" required>
+  The function whose hook is installed, restored, or queried.
+</ParamField>
+
+<ParamField body="hook" type="function" required>
+  The Lua function that runs in place of the hooked function.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="hooked" type="function">
+  The target function itself, now hooked.
+</ResponseField>
+
+target must be a C function and hook a Lua function; otherwise this raises. Returns target itself, now hooked. Hooking an already hooked function replaces the earlier hook. The hook runs on its own thread with the caller's arguments (namecall method included); inside it, oth.get_root_callback() returns a function that calls the original. Its return values become the call's results, and errors propagate to the caller. If the hook yields, the hooked call returns no values. Calls compiled as fast-path builtins (for example math functions) can bypass the hook.
+
+---
+
+## Example
+
+```lua
+oth.hook(print, function(...)
+    local original = oth.get_root_callback()
+    return original("[hooked]", ...)
+end)
+
+print("hello") -- prints "[hooked] hello"
+oth.unhook(print)
+print("hello") -- prints "hello"
+```

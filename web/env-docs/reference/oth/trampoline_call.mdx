@@ -1,0 +1,69 @@
+---
+title: "trampoline_call"
+description: "Calls a function on a fresh thread whose call stack is made to look like the frames you supply."
+---
+
+```lua
+trampoline_call(fn: function, callstack: {CallFrame}, options: TrampolineOptions?, ...: any): (boolean, ...any)
+```
+
+---
+
+## Aliases
+
+- `oth.trampoline_call`
+- `trampolinecall`
+
+---
+
+## Arguments
+
+<ParamField body="fn" type="function" required>
+  The function to call on the prepared thread.
+</ParamField>
+
+<ParamField body="callstack" type="{CallFrame}" required>
+  An array of `{ func, currentline }` frame records; callstack[1] is the frame directly below fn.
+</ParamField>
+
+<ParamField body="options" type="TrampolineOptions">
+  Optional TrampolineOptions: thread, identity, env, and script. See the notes below.
+</ParamField>
+
+<ParamField body="..." type="any">
+  Arguments passed to fn.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="ok" type="boolean">
+  True when fn returned normally, false when it raised.
+</ResponseField>
+
+<ResponseField name="..." type="...any">
+  fn's return values, or the error value when ok is false.
+</ResponseField>
+
+Behaves like pcall: returns true followed by fn's results, or false and the error. callstack is an array of `{ func = function, currentline = number }` records; callstack[1] is the frame directly below fn and the last entry is the outermost. Up to 190 frames are accepted. While fn runs, each Lua frame function reports its currentline; the functions are restored afterwards.
+
+options is optional. thread uses a fresh, never-started coroutine from this VM instead of creating one (identity, env, and script are then ignored). identity sets the thread identity; otherwise the caller's identity and capabilities are copied. env is a table whose fields are copied into a new environment that falls back to the globals, with _G set to that environment. script sets the Instance reported as the thread's script.
+
+Raises for malformed input, for example "callstack[1].func must be a function" or "thread_options.thread must be a fresh coroutine".
+
+---
+
+## Example
+
+```lua
+local function caller() end
+
+local ok, line = trampoline_call(function()
+    return debug.info(2, "l")
+end, {
+    { func = caller, currentline = 42 },
+})
+
+print(ok, line) -- true 42
+```

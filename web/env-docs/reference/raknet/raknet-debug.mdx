@@ -1,0 +1,42 @@
+---
+title: "raknet.debug"
+description: "Returns a snapshot of the RakNet send hook's state and counters."
+---
+
+```lua
+raknet.debug(): RakNetDiagnostics
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="info" type="RakNetDiagnostics">
+  A table of hook state, counters, and the last captured packet's addresses. See the notes for its fields.
+</ResponseField>
+
+Works while the library is turned off. Fields: enabled and hooked (booleans), peer (hexadecimal address string), vtable_is_ours (whether the hooked peer still uses Byte's table), callbacks (registered send hooks), and the counters entered, null_wrapper, null_stream, bad_layout, dispatched, and blocked. probe_active reports whether raknet.probe is installed, and slot_hits lists per-slot call counts while it is. After the first captured packet, wrapper_addr and stream_addr (with wrapper_bytes and stream_bytes when readable) describe that packet. Intended for diagnosing the hook, not for gameplay logic.
+
+**Related types:** [RakNet types & behavior](/reference/raknet/types).
+
+---
+
+## Example
+
+```lua
+local info = raknet.debug()
+print("enabled:", info.enabled, "hooked:", info.hooked)
+print("callbacks:", info.callbacks, "dispatched:", info.dispatched, "blocked:", info.blocked)
+```

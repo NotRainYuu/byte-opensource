@@ -1,0 +1,39 @@
+---
+title: "isnewcclosure"
+description: "Checks whether Byte tracks the function as a newcclosure wrapper."
+---
+
+```lua
+isnewcclosure(fn: function): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="fn" type="function" required>
+  The function to inspect or wrap.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="result" type="boolean">
+  Whether the queried condition holds.
+</ResponseField>
+
+---
+
+## Example
+
+```lua
+local wrapped = newcclosure(function() end)
+print(isnewcclosure(wrapped))
+```

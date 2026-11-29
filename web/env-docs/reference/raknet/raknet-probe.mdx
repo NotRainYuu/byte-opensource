@@ -1,0 +1,47 @@
+---
+title: "raknet.probe"
+description: "Installs or removes per-slot call counters on the hooked RakNet peer, for diagnostics."
+---
+
+```lua
+raknet.probe(enabled: boolean? = true): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="enabled" type="boolean" default={"true"}>
+  Pass false to remove the probe; omit or pass true to install it.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="installed" type="boolean">
+  Whether the probe is installed, or true after removing it.
+</ResponseField>
+
+Passing false (or any falsy value other than nil) removes the probe and returns true. Otherwise returns whether the probe was installed and resets the entered counter. Raises when the RakNet library is turned off in Byte Settings or not initialized. Read the counts through raknet.debug().slot_hits.
+
+**Related types:** [RakNet types & behavior](/reference/raknet/types).
+
+---
+
+## Example
+
+```lua
+local ok, installed = pcall(raknet.probe, true)
+if ok and installed then
+    task.wait(2)
+    print(raknet.debug().slot_hits)
+    raknet.probe(false)
+end
+```

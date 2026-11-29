@@ -1,0 +1,24 @@
+{
+  "name": "byte-environment-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:site": "node scripts/export-site.mjs",
+    "dev": "mint dev",
+    "validate": "mint validate",
+    "links": "node scripts/links.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/check.mjs",
+    "check:preview": "node scripts/preview-check.mjs",
+    "check:ui": "node scripts/check-ui.mjs"
+  },
+  "devDependencies": {
+    "@mintlify/link-rot": "3.0.1434",
+    "jsdom": "30.1.2",
+    "mint": "4.2.1006"
+  },
+  "engines": {
+    "node": ">=20.17.0"
+  }
+}

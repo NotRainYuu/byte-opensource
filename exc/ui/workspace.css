@@ -1,0 +1,184 @@
+/* Byte workspace: its own shape, not an IDE clone.
+   - no menu bar: every command lives in the palette (Ctrl+K) and shortcuts
+   - tabs are pills; the toolbar is a floating dock with Run as the hero
+   - no line/column/encoding status strip
+   - tighter sidebar and scripts panel so the editor gets the room */
+
+:root { --sb-w: 196px; --tb-h: 44px; }
+
+/* ---------- title bar ---------- */
+.tb-menubar { display: none !important; }
+.tb-left { gap: 10px; }
+
+/* ---------- sidebar ---------- */
+.nav-item { height: 34px; font-size: 13px; }
+.sidebar .nav-scroll { padding: 8px 8px; }
+
+/* ---------- scripts panel ---------- */
+.ws-explorer { width: var(--exp-w, 208px); }
+.exp-head { padding: 12px 12px 6px; }
+.exp-title { font: 600 13px/1 var(--font-sans); letter-spacing: -0.01em; color: var(--tx-1); }
+.exp-search-wrap { padding: 0 10px 8px; }
+/* Each section is its own container: a header that reads as a header
+   (icon chip, title, chevron) and its entries grouped inside a tinted well,
+   so the hierarchy is obvious at a glance. */
+.exp-tree { padding: 2px 8px 10px; display: flex; flex-direction: column; gap: 8px; }
+.exp-group {
+  border-radius: var(--r-3);
+  background: oklch(1 0 0 / 0.025);
+  box-shadow: var(--spec);
+  padding: 4px;
+}
+.exp-group-btn {
+  height: 34px; padding: 0 8px 0 6px; gap: 9px; border-radius: var(--r-2);
+  font: 600 13px/1 var(--font-sans); letter-spacing: -0.01em; text-transform: none;
+  color: var(--tx-1);
+}
+.exp-group-btn:hover { background: oklch(1 0 0 / 0.05); color: var(--tx-1); }
+.exp-group-btn .exp-icon {
+  display: grid; place-items: center; order: -1;
+  width: 24px; height: 24px; padding: 5px; border-radius: var(--r-1);
+  background: var(--ac-bg); color: var(--ac-tx); box-shadow: inset 0 0 0 1px var(--ac-bd);
+}
+.exp-group-btn .exp-arrow { order: 2; margin-left: auto; width: 11px; height: 11px; color: var(--tx-4); transition: transform 200ms var(--ease); }
+.exp-group.is-open .exp-group-btn .exp-arrow { transform: rotate(90deg); }
+.exp-items { padding: 2px 0 2px 0; gap: 1px; }
+.exp-leaf {
+  height: 30px; margin: 0; padding: 0 10px 0 12px !important; gap: 9px;
+  border-radius: var(--r-2); font-size: 12.5px; color: var(--tx-2);
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.exp-leaf .ic { width: 12px; height: 12px; color: var(--tx-4); }
+.exp-leaf:hover { background: oklch(1 0 0 / 0.07) !important; color: var(--tx-1); }
+.exp-leaf:hover .ic { color: var(--ac-tx); }
+.exp-leaf.active, .exp-leaf[aria-current="true"] { background: var(--ac-bg) !important; box-shadow: inset 0 0 0 1px var(--ac-bd); color: var(--tx-1); }
+
+/* ---------- editor card ---------- */
+.editor-shell { position: relative; }
+/* The strip sizes to its pills (it was a fixed 34px box that cut the
+   bottom off a 30px pill once padding was added). */
+.editor-bar { height: auto; min-height: 46px; align-items: center; padding: 8px 8px 0; gap: 6px; border: 0 !important; }
+.editor-tabs { gap: 4px; align-items: center; overflow-y: visible; padding: 2px 1px; }
+.editor-tab {
+  height: 30px; border-radius: 999px !important; padding: 0 12px;
+  background: oklch(1 0 0 / 0.04); border: 0 !important;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.editor-tab:hover { background: oklch(1 0 0 / 0.08); }
+.editor-tab.active { background: oklch(1 0 0 / 0.11); box-shadow: var(--spec-hi); color: var(--tx-1); }
+.editor-tab.active::before, .editor-tab.active::after { display: none !important; }
+.tab-add { width: 30px; height: 30px; border-radius: 50%; }
+.editor-status { display: none !important; }
+
+/* Toolbar: one row under the tabs. Run leads on the left, Launch sits on
+   the far right, both in the theme accent; the rest are icon buttons named
+   by their tooltips. */
+.ws-action-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 6px 10px; border-bottom: 1px solid var(--bd-1);
+}
+.editor-shell.on-home .ws-action-bar { display: none; }
+.ws-acts-left, .ws-acts-right { display: flex; align-items: center; gap: 2px; }
+.ws-acts-right { gap: 8px; }
+.ws-act-btn {
+  width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: var(--r-2);
+  color: var(--tx-2);
+}
+.ws-act-btn span { display: none; }
+.ws-act-btn .ic { width: 16px; height: 16px; }
+.ws-act-btn:hover { background: oklch(1 0 0 / 0.08); color: var(--tx-1); }
+
+#btn-execute, .ws-launch {
+  display: inline-flex; align-items: center; gap: 8px;
+  width: auto; height: 32px; padding: 0 12px 0 11px; border: 0; border-radius: var(--r-2);
+  background: var(--ac); color: var(--ac-ink);
+  font: 600 13px/1 var(--font-sans); letter-spacing: -0.005em; cursor: pointer;
+  transition: background-color var(--t-1) var(--ease), transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#btn-execute { margin-right: 6px; }
+#btn-execute span, .ws-launch span { display: inline; }
+#btn-execute .ic, .ws-launch .ic { color: currentColor; width: 15px; height: 15px; }
+/* Run: a solid play glyph. Launch: Lucide's rocket, drawn as a line icon. */
+#btn-execute .run-ic { fill: currentColor; stroke: currentColor; stroke-width: 1.5; width: 13px; height: 13px; }
+.ws-launch .launch-ic { fill: none; stroke: currentColor; stroke-width: 2; }
+.run-kbd {
+  margin-left: 2px; padding: 3px 5px; border-radius: 5px;
+  font: 600 10.5px/1 var(--font-sans); letter-spacing: 0.02em;
+  background: oklch(0 0 0 / 0.10); color: oklch(from var(--ac-ink) l c h / 0.7);
+}
+#btn-execute:hover, .ws-launch:hover { background: var(--ac-hi); color: var(--ac-ink); }
+#btn-execute:active, .ws-launch:active { background: var(--ac-lo); transform: scale(0.97); transition-duration: 80ms; }
+.ws-launch:hover .launch-ic { transform: translate(1px, -1px); }
+.ws-launch .launch-ic { transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+#btn-execute.loading, .ws-launch.loading { opacity: 0.7; pointer-events: none; }
+
+/* Rescue attach: only visible when auto-attach didn't happen. */
+.attach-rescue {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 32px; padding: 0 12px; border-radius: var(--r-2);
+  background: oklch(0.80 0.15 85 / 0.16); color: var(--warn);
+  box-shadow: inset 0 0 0 1px oklch(0.80 0.15 85 / 0.35);
+  font: 600 12.5px/1 var(--font-sans);
+  animation: rescue-in 260ms var(--ease) both;
+  transition: background-color 140ms var(--ease), transform 120ms var(--ease);
+}
+.attach-rescue[hidden] { display: none; }
+.attach-rescue:hover { background: oklch(0.80 0.15 85 / 0.26); }
+.attach-rescue:active { transform: scale(0.96); }
+.attach-rescue .ic { width: 14px; height: 14px; }
+@keyframes rescue-in { from { opacity: 0; transform: scale(0.9); } }
+
+/* Leave room so the dock never covers the last lines of code. */
+.editor-host { padding-bottom: 0; }
+#monaco-host .monaco-scrollable-element { padding-bottom: 0; }
+
+/* ---------- console panel ---------- */
+.output-panel .panel-head { height: 34px; padding: 0 6px 0 14px; }
+.panel-title { font: 600 12.5px/1 var(--font-sans) !important; letter-spacing: -0.01em !important; text-transform: none !important; color: var(--tx-1) !important; }
+
+/* Group open/close: the list glides to its natural height and the entries
+   cascade in, a few ms apart. Closing glides shut the same way. */
+:root { interpolate-size: allow-keywords; }
+.exp-items {
+  display: flex !important; overflow: hidden;
+  height: 0; opacity: 0;
+  transition: height 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms var(--ease);
+}
+.exp-group.is-open .exp-items { height: auto; opacity: 1; }
+.exp-group.is-open .exp-leaf { animation: leaf-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.exp-group.is-open .exp-leaf:nth-child(2) { animation-delay: 25ms; }
+.exp-group.is-open .exp-leaf:nth-child(3) { animation-delay: 50ms; }
+.exp-group.is-open .exp-leaf:nth-child(4) { animation-delay: 75ms; }
+.exp-group.is-open .exp-leaf:nth-child(5) { animation-delay: 100ms; }
+.exp-group.is-open .exp-leaf:nth-child(6) { animation-delay: 125ms; }
+.exp-group.is-open .exp-leaf:nth-child(7) { animation-delay: 150ms; }
+.exp-group.is-open .exp-leaf:nth-child(n+8) { animation-delay: 170ms; }
+@keyframes leaf-in { from { opacity: 0; transform: translateY(-6px); } }
+.exp-group-btn .exp-arrow { transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.exp-group:not(.is-open) .exp-items { padding-top: 0; padding-bottom: 0; }
+
+/* Scripts panel: hide from its header, bring back from the tab bar. */
+.exp-head-actions { display: flex; align-items: center; gap: 2px; }
+.exp-show { display: none; margin-right: 4px; flex-shrink: 0; }
+.exp-show .ic { width: 14px; height: 14px; }
+.workspace.exp-hidden .exp-show { display: grid; place-items: center; }
+
+/* Auto Execute leaves: remove button on hover, quiet empty state. */
+.exp-auto-leaf { position: relative; }
+.exp-leaf-x {
+  margin-left: auto; width: 20px; height: 20px; flex-shrink: 0; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: var(--r-1);
+  background: transparent; color: var(--tx-3); cursor: pointer; opacity: 0;
+  transition: opacity 140ms, background-color 140ms, color 140ms;
+}
+.exp-leaf-x .ic { width: 11px; height: 11px; }
+.exp-auto-leaf:hover .exp-leaf-x, .exp-leaf-x:focus-visible { opacity: 1; }
+.exp-leaf-x:hover { background: var(--bg-3); color: var(--tx-1); }
+.exp-empty { padding: 6px 12px 8px 14px; font-size: 12px; line-height: 1.45; color: var(--tx-3); }
+
+/* Clients button: a small dot when scripts go to only some clients. */
+#btn-clients { position: relative; }
+#btn-clients.narrowed::after {
+  content: ""; position: absolute; top: 6px; right: 6px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ac);
+}

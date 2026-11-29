@@ -1,0 +1,47 @@
+---
+title: "oth.replace_hook"
+description: "Swaps the hook on an already hooked function without restoring the original in between."
+---
+
+```lua
+oth.replace_hook(target: function, hook: function): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="target" type="function" required>
+  The function whose hook is installed, restored, or queried.
+</ParamField>
+
+<ParamField body="hook" type="function" required>
+  The Lua function that runs in place of the hooked function.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="replaced" type="boolean">
+  Always true; failures raise instead.
+</ResponseField>
+
+Returns true. Raises "not hooked" when target has no oth hook and "Lua closure expected" when hook is a C function.
+
+---
+
+## Example
+
+```lua
+oth.hook(print, function(...) return oth.get_root_callback()("first", ...) end)
+oth.replace_hook(print, function(...) return oth.get_root_callback()("second", ...) end)
+print("call")
+oth.unhook(print)
+```

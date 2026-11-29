@@ -1,0 +1,5 @@
+LIBRARY "RobloxPlayerBeta"
+EXPORTS
+    run
+    byte_emu_status
+    byte_emu_last_error

@@ -1,0 +1,48 @@
+---
+title: "issignalhooked"
+description: "Reports whether hooksignal has been called for a signal."
+---
+
+```lua
+issignalhooked(event: RBXScriptSignal): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="event" type="RBXScriptSignal" required>
+  The native RBXScriptSignal to inspect or invoke.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="hooked" type="boolean">
+  True when hooksignal has registered a callback for this signal.
+</ResponseField>
+
+True as soon as a callback is registered for the signal, even when it currently has no Lua listeners to intercept. Raises for a value that is not an RBXScriptSignal or a signal that cannot be resolved.
+
+**Related types:** [Signals types & behavior](/reference/signals/types).
+
+---
+
+## Example
+
+```lua
+local event = Instance.new("BindableEvent")
+print(issignalhooked(event.Event)) -- false
+hooksignal(event.Event, function(info, ...)
+    return true, ...
+end)
+print(issignalhooked(event.Event)) -- true
+event:Destroy()
+```

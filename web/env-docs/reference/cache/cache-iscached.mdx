@@ -1,0 +1,40 @@
+---
+title: "cache.iscached"
+description: "Checks whether the underlying instance pointer has a cache entry."
+---
+
+```lua
+cache.iscached(instance: Instance): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="instance" type="Instance" required>
+  The Roblox Instance to operate on.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="result" type="boolean">
+  Whether the queried condition holds.
+</ResponseField>
+
+---
+
+## Example
+
+```lua
+local part = Instance.new("Part")
+print(cache.iscached(part))
+part:Destroy()
+```

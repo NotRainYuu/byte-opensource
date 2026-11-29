@@ -1,0 +1,42 @@
+---
+title: "mousemoveabs"
+description: "Moves the cursor using coordinates relative to the foreground Roblox client area."
+---
+
+```lua
+mousemoveabs(x: number, y: number): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="x" type="number" required>
+  The horizontal position in Roblox client-area pixels.
+</ParamField>
+
+<ParamField body="y" type="number" required>
+  The vertical position in Roblox client-area pixels.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+Converts to Windows absolute screen coordinates. Native integer scaling and screen setup can affect precision.
+
+---
+
+## Example
+
+```lua
+if isrbxactive() then mousemoveabs(100, 100) end
+```

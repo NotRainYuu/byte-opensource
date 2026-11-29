@@ -1,0 +1,40 @@
+# Visual Studio build output
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+ipch/
+.vs/
+
+# Compiled binaries and debug info
+*.exe
+*.dll
+*.pdb
+*.ipdb
+*.iobj
+*.ilk
+*.exp
+*.lib
+*.obj
+*.o
+*.a
+
+# VS user/session files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.opendb
+*.VC.db
+*.VC.VC.opendb
+
+# Build logs / intermediates
+*.tlog
+*.log
+*.idb
+*.res
+
+# Editor
+.vscode/

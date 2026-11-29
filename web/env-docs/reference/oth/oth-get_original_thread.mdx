@@ -1,0 +1,43 @@
+---
+title: "oth.get_original_thread"
+description: "Inside an oth hook, returns the thread that called the hooked function."
+---
+
+```lua
+oth.get_original_thread(): thread?
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="caller" type="thread?">
+  The thread that called the hooked function, or nil outside a hook.
+</ResponseField>
+
+Returns nil outside a hook thread.
+
+---
+
+## Example
+
+```lua
+oth.hook(print, function(...)
+    local caller = oth.get_original_thread()
+    return oth.get_root_callback()(tostring(caller), ...)
+end)
+print("from")
+oth.unhook(print)
+```

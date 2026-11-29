@@ -1,0 +1,39 @@
+---
+title: "queueonteleport"
+description: "Queues Luau source for the next environment initialization after teleport."
+---
+
+```lua
+queueonteleport(source: string): ()
+```
+
+---
+
+## Aliases
+
+- `queue_on_teleport`
+- `queueteleport`
+
+---
+
+## Arguments
+
+<ParamField body="source" type="string" required>
+  Luau source text.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+Source is queued as text. Initialization swaps/drains the queue; queue again if you need another teleport.
+
+---
+
+## Example
+
+```lua
+queueonteleport([[print("Byte environment initialized after teleport")]])
+```

@@ -1,0 +1,41 @@
+---
+title: "rconsoleprint"
+description: "Compatibility stub for writing console output."
+---
+
+```lua
+rconsoleprint(message: any?): ()
+```
+
+---
+
+## Aliases
+
+- `consoleprint`
+
+---
+
+## Arguments
+
+<ParamField body="message" type="any">
+  Optional compatibility argument; ignored by this stub.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+This compatibility stub ignores all arguments. It does not create, modify, display, or read a console. print and warn write to Roblox's Developer Console (F9); script errors also appear in Byte's Output.
+
+**Related types:** [Console types & behavior](/reference/console/types).
+
+---
+
+## Example
+
+```lua
+rconsoleprint("Example")
+print("print output appears in the Developer Console (F9)")
+```

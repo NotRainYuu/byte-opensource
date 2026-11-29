@@ -1,0 +1,1605 @@
+﻿<!doctype html>
+<html lang="en" data-motion="system" data-sidebar="expanded">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>IRIS</title>
+<link rel="icon" href="/logo.png" />
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.0/min/vs/editor/editor.main.css" />
+
+<script>
+  // Apply the saved theme hue before first paint so the boot curtain is
+  // already the right colour (theme.js takes over once modules load).
+  try {
+    var t = JSON.parse(localStorage.getItem("byte.theme") || "null");
+    if (t) { var d = document.documentElement.style; d.setProperty("--hue", String(t.hue)); d.setProperty("--chroma", String(t.chroma)); if (t.light) { d.setProperty("--ac-l", String(t.light)); d.setProperty("--ac-bright", t.light > 0.9 ? "1" : "0"); } }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="/styles.css?v=20261005a" />
+<link rel="stylesheet" href="/liquid.css?v=20261030a" />
+<link rel="stylesheet" href="/dashboard.css?v=20261030a" />
+<link rel="stylesheet" href="/workspace.css?v=20261030a" />
+<link rel="stylesheet" href="/accounts.css?v=20261030a" />
+<link rel="stylesheet" href="/welcome.css?v=20261030a" />
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-plug" viewBox="0 0 16 16"><path d="M5.5 1.8v3M10.5 1.8v3M3.6 4.8h8.8v2.6a4.4 4.4 0 0 1-8.8 0zM8 11.8v2.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M4.5 2.8v10.4l8.3-5.2z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="M5.2 4.6L1.9 8l3.3 3.4M10.8 4.6L14.1 8l-3.3 3.4M9.3 2.8L6.7 13.2"/></symbol>
+  <symbol id="i-inject" viewBox="0 0 16 16"><path d="M8 2.3v6.6M5.3 5L8 2.3 10.7 5"/><rect x="2.3" y="10.2" width="11.4" height="3.6" rx="1"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 16 16"><rect x="3.8" y="3" width="8.4" height="11" rx="1.4"/><path d="M6 3V2.2h4V3M6.2 7.2h3.6M6.2 9.8h2.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.8 4.5h10.4M6 4.5V3h4v1.5M4.8 4.5l.6 8.4c.04.5.5.9 1 .9h3.2c.5 0 .96-.4 1-.9l.6-8.4"/></symbol>
+  <symbol id="i-library" viewBox="0 0 16 16"><path d="M3 2.5h6l3.5 3.5v7.5H3z" stroke-linejoin="round"/><path d="M9 2.5V6h3.5M5.5 9h5M5.5 11.3h3.2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.4"/><path d="M4.6 6.3L6.6 8l-2 1.7M8.3 9.8h3.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 16 16"><path class="fill" d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm4 5.5c0-2.2-1.8-4-4-4s-4 1.8-4 4a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke-width="1.8"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path d="M8 13.5l-5.3-5.3a3.5 3.5 0 0 1 5-5L8 3.5l.3-.3a3.5 3.5 0 0 1 5 5z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-src-rscripts" viewBox="0 0 16 16"><path class="fill" d="M3 2.5h5.5a3.5 3.5 0 0 1 2.5 5.9L13.5 13.5h-3L8.2 9.5H5.5V13.5H3V2.5zm2.5 2.2v3h3a1.5 1.5 0 0 0 0-3H5.5z"/></symbol>
+  <symbol id="i-src-scriptblox" viewBox="0 0 16 16"><path d="M2.5 4.5L8 1.8l5.5 2.7v7L8 14.2l-5.5-2.7z" stroke-linejoin="round"/><path d="M8 1.8v12.4M2.5 4.5l5.5 3.5 5.5-3.5"/></symbol>
+  <symbol id="i-src-robloxscripts" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" transform="rotate(-15 8 8)" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-src-haxhell" viewBox="0 0 16 16"><path d="M9 1.5L4 9h4l-1 5.5 6-7.5H9z" fill="currentColor"/></symbol>
+  <symbol id="i-src-rixel" viewBox="0 0 16 16"><path d="M8 1.5L14 5v6l-6 3.5L2 11V5l6-3.5z" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linejoin="round"/><path d="M5.5 6.5L8 8l2.5-1.5M8 8v3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 16 16"><path class="fill" d="M13.55 3.47A11.46 11.46 0 0 0 10.75 2.6a.05.05 0 0 0-.05.02c-.12.22-.26.5-.36.73a10.75 10.75 0 0 0-3.17 0c-.1-.23-.24-.51-.36-.73a.05.05 0 0 0-.05-.02 11.5 11.5 0 0 0-2.8.87.04.04 0 0 0-.02.02C1.78 6.32 1.28 9.06 1.53 11.77c0 .02.01.03.03.04a11.44 11.44 0 0 0 3.44 1.71.05.05 0 0 0 .05-.02c.27-.36.5-.75.7-1.16a.05.05 0 0 0-.03-.07 7.68 7.68 0 0 1-1.08-.51.05.05 0 0 1 0-.08l.22-.17a.05.05 0 0 1 .05 0c2.27 1.04 4.72 1.04 6.96 0a.05.05 0 0 1 .05 0l.22.17a.05.05 0 0 1 0 .08c-.34.2-.7.37-1.08.51a.05.05 0 0 0-.03.07c.2.4.43.79.7 1.15a.05.05 0 0 0 .05.03 11.4 11.4 0 0 0 3.44-1.71.05.05 0 0 0 .03-.04c.3-3.13-.5-5.85-2.12-8.28a.04.04 0 0 0-.02-.02ZM5.86 10.13c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44s1.29.65 1.28 1.44c0 .8-.57 1.44-1.28 1.44Zm4.28 0c-.7 0-1.28-.65-1.28-1.44 0-.8.56-1.44 1.28-1.44.72 0 1.29.65 1.28 1.44 0 .8-.56 1.44-1.28 1.44Z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M7 3.5H3.5A1.5 1.5 0 0 0 2 5v7.5A1.5 1.5 0 0 0 3.5 14H11a1.5 1.5 0 0 0 1.5-1.5V9M10 2h4v4M7.5 8.5L13.8 2.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3.2v9.6M3.2 8h9.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></symbol>
+  <!-- Lucide icons (lucide.dev, ISC licence): window controls, launch -->
+  <symbol id="lc-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="lc-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+  <symbol id="lc-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="lc-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="lc-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="lc-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+  <symbol id="i-min" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
+  <symbol id="i-max" viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 16 16"><rect x="2.8" y="5.4" width="7.8" height="7.8" rx="1"/><path d="M5.4 5.4V3.8c0-.6.4-1 1-1h5.8c.6 0 1 .4 1 1v5.8c0 .6-.4 1-1 1h-1.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.4 8.4l3 3 6.2-6.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.3"/><path d="M10.5 5.5V3.8c0-.7-.6-1.3-1.3-1.3H3.8c-.7 0-1.3.6-1.3 1.3v5.4c0 .7.6 1.3 1.3 1.3h1.7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S3.8 3.5 8 3.5 14.5 8 14.5 8 12.2 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="1.9"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 16 16"><path d="M2.5 2.5l11 11M6.6 6.7a1.9 1.9 0 0 0 2.7 2.7M4.4 4.9C2.6 6.1 1.5 8 1.5 8s2.3 4.5 6.5 4.5c1.3 0 2.5-.4 3.5-1M7 3.6l1-.1c4.2 0 6.5 4.5 6.5 4.5s-.5 1.1-1.6 2.2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 16 16"><circle cx="5.3" cy="10.7" r="2.9"/><path d="M7.4 8.6L13.4 2.6M11.4 4.6l1.6 1.6M9.9 6.1l1.2 1.2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><path class="fill" d="M8 2a3 3 0 0 0-3 3v2H4.2A1.2 1.2 0 0 0 3 8.2v5.6A1.2 1.2 0 0 0 4.2 15h7.6a1.2 1.2 0 0 0 1.2-1.2V8.2A1.2 1.2 0 0 0 11.8 7H11V5a3 3 0 0 0-3-3zm1.6 5H6.4V5a1.6 1.6 0 0 1 3.2 0v2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M8 11.2h.01M6.5 6.2a1.6 1.6 0 0 1 3.1.6c0 1-1.6 1.4-1.6 2.4"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 16 16"><path d="M6.2 2.5H3.8c-.7 0-1.3.6-1.3 1.3v8.4c0 .7.6 1.3 1.3 1.3h2.4M10.4 11l3-3-3-3M13.4 8H6"/></symbol>
+  <symbol id="i-update" viewBox="0 0 16 16"><path d="M8 10.2V2.6M5 5.6l3-3 3 3"/><path d="M2.5 10.8v1.9c0 .5.4.8.8.8h9.4c.4 0 .8-.3.8-.8v-1.9"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.2 3.2v3.2H10M2.8 12.8V9.6H6"/><path d="M12.7 6.4A5 5 0 0 0 3.6 5.2M3.3 9.6a5 5 0 0 0 9.1 1.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 16 16"><path d="M8 1.9l1.9 3.8 4.2.6-3 3 .7 4.2L8 11.5l-3.8 2 .7-4.2-3-3 4.2-.6z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M8 7.3v4M8 4.8h.01"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M5.2 8.2l1.9 1.9 3.7-4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.3l6 10.4H2z" stroke-linejoin="round"/><path d="M8 6.6v3M8 11.2h.01"/></symbol>
+  <symbol id="i-err" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.4"/><path d="M8 4.9v3.5M8 10.9h.01"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2 4.4c0-.6.4-1 1-1h3.1l1.5 1.5H13c.6 0 1 .4 1 1v6.6c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><path d="M3 2.5h8l2.5 2.5v8.5H3z" stroke-linejoin="round"/><path d="M5.5 2.5v3h4.5v-3M5.5 13.5V9.5h5v4"/></symbol>
+  <symbol id="i-sidebar" viewBox="0 0 16 16"><rect x="1.8" y="2.8" width="12.4" height="10.4" rx="1.4"/><path d="M6 2.8v10.4"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 16 16"><rect x="1.5" y="4" width="13" height="8" rx="1.3"/><path d="M4 6.6h.01M6.5 6.6h.01M9 6.6h.01M11.5 6.6h.01M4.6 9.5h6.8"/></symbol>
+  <symbol id="i-wrap" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h9a2 2 0 0 1 0 4H8.6M10 10.6L8.6 12 10 13.4M2.5 12h3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.8V8l2.2 1.4"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 16 16"><path d="M10.6 2.6l2.8 2.8-7.9 7.9H2.7v-2.8z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-power" viewBox="0 0 16 16"><path d="M8 1.8v5.6M4.5 4a5.4 5.4 0 1 0 7 0"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 16 16"><path d="M9.6 2.6h3.8v3.8M6.4 13.4H2.6V9.6M13.4 2.6L9 7M2.6 13.4L7 9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2.5V10M5 7l3 3 3-3"/><path d="M2.5 10.8v1.9c0 .5.4.8.8.8h9.4c.4 0 .8-.3.8-.8v-1.9"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 16 16"><path d="M2.5 11.5a5.5 5.5 0 1 1 11 0"/><path d="M8 11.5l2.6-3.4"/><circle cx="8" cy="11.5" r=".9" class="fill"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3-6 3-6-3z" stroke-linejoin="round"/><path d="M2 8.2l6 3 6-3M2 11.2l6 3 6-3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.7 1.8 2.6 3.8 2.6 6S9.7 12.2 8 14C6.3 12.2 5.4 10.2 5.4 8S6.3 3.8 8 2z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 16 16"><path d="M2.6 2.8v3.6h3.6"/><path d="M2.9 6.4A5.4 5.4 0 1 1 3.4 11"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.5L8 3l5.5 4.5v6H9.5V9.5h-3v4H2.5z" stroke-linejoin="round"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><polygon points="10.8,5.2 8.8,9.2 5.2,10.8 7.2,6.8" fill="currentColor"/></symbol>
+  <symbol id="i-users" viewBox="0 0 16 16"><circle cx="6" cy="5" r="2.4"/><path d="M1.5 13.5c0-2.4 2-4.2 4.5-4.2s4.5 1.8 4.5 4.2"/><circle cx="11.5" cy="5.5" r="2"/><path d="M11 9.3c1.8.4 3.5 1.8 3.5 4.2"/></symbol>
+
+  <symbol id="i-roblox" viewBox="0 0 48 48">
+    <image href="/roblox.png" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+  </symbol>
+
+  <symbol id="i-bloxstrap" viewBox="0 0 48 48">
+    <image href="/bloxstrap.png" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+  </symbol>
+
+  <symbol id="i-fishstrap" viewBox="0 0 48 48">
+    <image href="/fishstrap.png" x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+  </symbol>
+  <symbol id="i-voidstrap" viewBox="0 0 16 16"><polygon points="8,2.5 14,13.5 2,13.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="boot" id="app-boot" role="status" aria-label="Starting IRIS"></div>
+
+<div class="gate" id="license-gate" role="dialog" aria-modal="true" aria-labelledby="login-title" aria-describedby="login-sub" hidden>
+  <div class="signin-container" id="gate-card">
+    <div class="signin-logo-wrap">
+      <img class="signin-logo" src="/byte-logo.png" alt="IRIS Logo" />
+    </div>
+
+    <!-- ============= Panel: Sign in ================================= -->
+    <section class="gate-panel active" data-panel="signin">
+      <h1 class="signin-title" id="login-title">Sign in to IRIS</h1>
+      <p class="signin-sub" id="login-sub">Use your username and password, or sign in with Discord.</p>
+
+      <form class="signin-form" id="signin-form" onsubmit="return false;">
+        <div class="signin-field">
+          <label for="login-username" class="signin-label">Username</label>
+          <div class="signin-input-wrap" id="username-wrap">
+            <svg class="ic lead"><use href="#i-user"/></svg>
+            <input type="text" id="login-username" placeholder="Username" spellcheck="false" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="signin-field">
+          <label for="login-password" class="signin-label">Password</label>
+          <div class="signin-input-wrap" id="password-wrap">
+            <svg class="ic lead"><use href="#i-lock"/></svg>
+            <input type="password" id="login-password" placeholder="Enter your password" spellcheck="false" autocomplete="current-password" />
+            <button type="button" class="btn-toggle-eye" id="btn-toggle-pwd" aria-label="Toggle password visibility">
+              <svg class="ic eye-open"><use href="#i-eye"/></svg>
+              <svg class="ic eye-closed" hidden><use href="#i-eye-off"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="signin-submit-btn" id="license-submit">
+          <svg class="ic lead"><use href="#i-lock"/></svg>
+          <span class="btn-label">Sign in</span>
+        </button>
+
+        <div class="signin-divider"><span>or</span></div>
+
+        <button type="button" class="signin-submit-btn signin-discord-btn" id="btn-signin-discord">
+          <svg class="ic lead" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.5A19 19 0 0 0 15.9 3l-.2.4a17 17 0 0 1 4 1.3 15 15 0 0 0-7.7-.5A15 15 0 0 0 4.3 4.7a17 17 0 0 1 4-1.3L8.1 3A19 19 0 0 0 3.7 4.5a19.5 19.5 0 0 0-2.1 12 15.8 15.8 0 0 0 4.8 2.5l.4-.6a11.3 11.3 0 0 1-1.7-.8l.2-.1a13.6 13.6 0 0 0 11.4 0l.2.1a11 11 0 0 1-1.7.8l.4.6a15.8 15.8 0 0 0 4.8-2.5 19.5 19.5 0 0 0-2.1-12ZM8.5 14.5a1.7 1.7 0 0 1-1.6-1.8 1.7 1.7 0 0 1 1.6-1.8 1.7 1.7 0 0 1 1.6 1.8 1.7 1.7 0 0 1-1.6 1.8Zm7 0a1.7 1.7 0 0 1-1.6-1.8 1.7 1.7 0 0 1 1.6-1.8 1.7 1.7 0 0 1 1.6 1.8 1.7 1.7 0 0 1-1.6 1.8Z"/></svg>
+          <span class="btn-label">Sign in with Discord</span>
+        </button>
+
+        <button type="button" class="signin-submit-btn signin-getkey-btn" id="btn-signin-getkey">
+          <svg class="ic lead"><use href="#i-clock"/></svg>
+          <span class="btn-label">Get a free 24-hour key</span>
+        </button>
+
+        <div class="workink-progress" id="signin-workink-progress" hidden>
+          <div class="wp-bar"><span></span></div>
+          <div class="wp-row">
+            <span class="wp-time" id="signin-workink-elapsed">0:00</span>
+            <button type="button" class="wp-cancel" id="signin-workink-cancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="signin-status" id="license-status" role="status" aria-live="polite" hidden>
+          <span class="sl-dot"></span><span class="sl-text"></span>
+        </div>
+
+        <div class="signin-actions">
+          <button type="button" class="signin-sec-btn" id="btn-create-account">
+            <svg class="ic"><use href="#i-user"/></svg>
+            <span>Create account</span>
+          </button>
+          <button type="button" class="signin-sec-btn" id="btn-login-help">
+            <svg class="ic"><use href="#i-help"/></svg>
+            <span>Help</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============= Panel: Register — license key ==================== -->
+    <section class="gate-panel" data-panel="register-license" hidden>
+      <h1 class="signin-title">Register with a license key</h1>
+      <p class="signin-sub">Enter the license key you were given. We'll verify it before creating your account.</p>
+
+      <form class="signin-form" onsubmit="return false;">
+        <div class="signin-field">
+          <label for="register-license-input" class="signin-label">License key</label>
+          <div class="signin-input-wrap" id="register-license-wrap">
+            <svg class="ic lead"><use href="#i-lock"/></svg>
+            <input type="text" id="register-license-input" placeholder="BYTE-XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off" />
+          </div>
+        </div>
+
+        <button type="submit" class="signin-submit-btn" id="register-license-next">
+          <span class="btn-label">Verify & continue</span>
+        </button>
+
+        <button type="button" class="signin-submit-btn signin-getkey-btn" id="btn-register-getkey">
+          <svg class="ic lead"><use href="#i-clock"/></svg>
+          <span class="btn-label">Get a free 24-hour key</span>
+        </button>
+
+        <div class="workink-progress" id="register-workink-progress" hidden>
+          <div class="wp-bar"><span></span></div>
+          <div class="wp-row">
+            <span class="wp-time" id="register-workink-elapsed">0:00</span>
+            <button type="button" class="wp-cancel" id="register-workink-cancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="signin-status" role="status" aria-live="polite" hidden>
+          <span class="sl-dot"></span><span class="sl-text"></span>
+        </div>
+
+        <div class="signin-actions">
+          <button type="button" class="signin-sec-btn" id="register-license-back">
+            <span>Back to sign in</span>
+          </button>
+          <button type="button" class="signin-sec-btn" id="register-help">
+            <svg class="ic"><use href="#i-help"/></svg>
+            <span>Help</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============= Panel: Register — account ========================= -->
+    <section class="gate-panel" data-panel="register-account" hidden>
+      <h1 class="signin-title">Create your account</h1>
+      <p class="signin-sub">Pick a username and a strong password. You'll link Discord in the next step.</p>
+
+      <form class="signin-form" onsubmit="return false;">
+        <div class="signin-field">
+          <label for="register-username" class="signin-label">Username</label>
+          <div class="signin-input-wrap" id="register-username-wrap">
+            <svg class="ic lead"><use href="#i-user"/></svg>
+            <input type="text" id="register-username" placeholder="Pick a username" spellcheck="false" autocomplete="username" />
+          </div>
+        </div>
+
+        <div class="signin-field">
+          <label for="register-password" class="signin-label">Password</label>
+          <div class="signin-input-wrap" id="register-password-wrap">
+            <svg class="ic lead"><use href="#i-lock"/></svg>
+            <input type="password" id="register-password" placeholder="At least 8 characters" spellcheck="false" autocomplete="new-password" />
+          </div>
+        </div>
+
+        <div class="signin-field">
+          <label for="register-confirm" class="signin-label">Confirm password</label>
+          <div class="signin-input-wrap" id="register-confirm-wrap">
+            <svg class="ic lead"><use href="#i-lock"/></svg>
+            <input type="password" id="register-confirm" placeholder="Confirm password" spellcheck="false" autocomplete="new-password" />
+          </div>
+        </div>
+
+        <button type="submit" class="signin-submit-btn" id="register-account-next">
+          <span class="btn-label">Create account</span>
+        </button>
+
+        <div class="signin-status" role="status" aria-live="polite" hidden>
+          <span class="sl-dot"></span><span class="sl-text"></span>
+        </div>
+
+        <div class="signin-actions">
+          <button type="button" class="signin-sec-btn" id="register-account-back">
+            <span>Back</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============= Panel: Register — link Discord ==================== -->
+    <section class="gate-panel" data-panel="register-discord" hidden>
+      <h1 class="signin-title">Link your Discord</h1>
+      <p class="signin-sub">Connect Discord so you can sign in with it, and we can reach you through the server.</p>
+
+      <div class="signin-form">
+        <button type="button" class="signin-submit-btn signin-discord-btn" id="register-discord-connect">
+          <svg class="ic lead" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.5A19 19 0 0 0 15.9 3l-.2.4a17 17 0 0 1 4 1.3 15 15 0 0 0-7.7-.5A15 15 0 0 0 4.3 4.7a17 17 0 0 1 4-1.3L8.1 3A19 19 0 0 0 3.7 4.5a19.5 19.5 0 0 0-2.1 12 15.8 15.8 0 0 0 4.8 2.5l.4-.6a11.3 11.3 0 0 1-1.7-.8l.2-.1a13.6 13.6 0 0 0 11.4 0l.2.1a11 11 0 0 1-1.7.8l.4.6a15.8 15.8 0 0 0 4.8-2.5 19.5 19.5 0 0 0-2.1-12ZM8.5 14.5a1.7 1.7 0 0 1-1.6-1.8 1.7 1.7 0 0 1 1.6-1.8 1.7 1.7 0 0 1 1.6 1.8 1.7 1.7 0 0 1-1.6 1.8Zm7 0a1.7 1.7 0 0 1-1.6-1.8 1.7 1.7 0 0 1 1.6-1.8 1.7 1.7 0 0 1 1.6 1.8 1.7 1.7 0 0 1-1.6 1.8Z"/></svg>
+          <span class="btn-label">Connect Discord</span>
+        </button>
+
+        <div class="signin-status" role="status" aria-live="polite" hidden>
+          <span class="sl-dot"></span><span class="sl-text"></span>
+        </div>
+
+        <div class="signin-actions">
+          <button type="button" class="signin-sec-btn" id="register-discord-skip">
+            <span>Skip for now</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Service kill-switch overlay. Shown when /auth/state says
+     service.status != 'up'. Sits above the sign-in gate AND the app so an
+     admin flip takes effect even for a signed-in user mid-session. -->
+<div class="service-overlay" id="service-overlay" role="alertdialog" aria-modal="true" aria-live="assertive" hidden>
+  <div class="svc-card">
+    <div class="svc-badge" aria-hidden="true"><svg class="ic"><use href="#i-info"/></svg></div>
+    <h2 class="svc-title">Byte is temporarily offline</h2>
+    <p class="svc-sub" id="service-overlay-message">We're performing maintenance. Byte will come back automatically once it's back online.</p>
+    <div class="svc-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<header class="titlebar" id="titlebar">
+  <div class="tb-left">
+    <div class="brand">
+      <span class="brand-logo"><img src="/byte-logo.png" alt="" onerror="this.style.display='none'" /></span>
+      <span class="brand-name">Byte</span>
+    </div>
+    <nav class="tb-menubar" id="tb-menubar" aria-label="Main Menu">
+      <button class="mb-item" data-menu="file" type="button">File</button>
+      <button class="mb-item" data-menu="edit" type="button">Edit</button>
+      <button class="mb-item" data-menu="selection" type="button">Selection</button>
+      <button class="mb-item" data-menu="view" type="button">View</button>
+      <button class="mb-item" data-menu="go" type="button">Go</button>
+      <button class="mb-item" data-menu="run" type="button">Run</button>
+      <button class="mb-item" data-menu="terminal" type="button">Terminal</button>
+    </nav>
+  </div>
+
+  <nav class="topnav" id="nav-scroll" aria-label="Primary">
+    <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+    <button class="nav-item active" data-page="execution" aria-current="page" aria-label="Workspace" data-tip="Workspace" data-tip-pos="bottom" data-kbd="Ctrl+1"><svg class="ic"><use href="#i-code"/></svg></button>
+    <button class="nav-item" data-page="dashboard" aria-label="Dashboard" data-tip="Dashboard" data-tip-pos="bottom" data-kbd="Ctrl+6"><svg class="ic"><use href="#i-gauge"/></svg></button>
+    <button class="nav-item" data-page="library" aria-label="Script Hub" data-tip="Script Hub" data-tip-pos="bottom" data-kbd="Ctrl+2"><svg class="ic"><use href="#i-library"/></svg></button>
+    <button class="nav-item" data-page="versions" aria-label="Versions" data-tip="Versions" data-tip-pos="bottom" data-kbd="Ctrl+3"><svg class="ic"><use href="#i-layers"/></svg></button>
+    <button class="nav-item" data-page="accounts" aria-label="Accounts" data-tip="Accounts" data-tip-pos="bottom" data-kbd="Ctrl+4"><svg class="ic"><use href="#i-user"/></svg></button>
+    <button class="nav-item" data-page="ai" aria-label="AI Connect" data-tip="AI Connect" data-tip-pos="bottom"><svg class="ic"><use href="#i-plug"/></svg></button>
+    <button class="nav-item" data-page="settings" aria-label="Settings" data-tip="Settings" data-tip-pos="bottom" data-kbd="Ctrl+5"><svg class="ic"><use href="#i-gear"/></svg></button>
+    <span class="topnav-sep" aria-hidden="true"></span>
+    <button class="nav-item external" data-url="https://discord.gg/invite/xbyte" aria-label="Discord" data-tip="Discord" data-tip-pos="bottom"><svg class="ic"><use href="#i-discord"/></svg></button>
+  </nav>
+
+  <div class="tb-right">
+    <button class="identity" id="sidebar-identity" aria-label="Account and sign out" data-tip="Account" data-tip-pos="bottom">
+      <span class="avatar" id="sidebar-avatar" aria-hidden="true"></span>
+      <span class="who" hidden><span class="name" id="sidebar-name">Not signed in</span><span id="sidebar-tier">Free</span><span id="sidebar-version">0.0.0</span></span>
+    </button>
+    <div class="win-controls">
+      <button id="win-min" aria-label="Minimize"><svg class="ic lc"><use href="#lc-minus"/></svg></button>
+      <button id="win-max" aria-label="Maximize">
+        <svg class="ic lc when-normal"><use href="#lc-square"/></svg>
+        <svg class="ic lc when-max"><use href="#lc-copy"/></svg>
+      </button>
+      <button id="win-close" class="close" aria-label="Close"><svg class="ic lc"><use href="#lc-x"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="app" id="app">
+
+
+  <main class="main" id="main" tabindex="-1">
+
+    <div class="update-banner" id="update-banner" role="region" aria-label="Update available" hidden>
+      <svg class="ic ub-ic"><use href="#i-update"/></svg>
+      <div class="ub-body">
+        <span class="ub-title">Update <b id="update-version">?</b> available</span>
+        <span class="ub-desc" id="update-desc">A new build is on GitHub.</span>
+      </div>
+      <div class="ub-acts">
+        <button class="btn primary sm" id="update-apply"><span class="btn-label">Install &amp; restart</span></button>
+        <button class="btn ghost sm" id="update-dismiss"><span class="btn-label">Later</span></button>
+      </div>
+      <div class="ub-progress" id="update-progress"><span></span></div>
+    </div>
+
+    <div class="pages" id="pages">
+
+      <section class="page active" data-page="execution" aria-labelledby="h-execution">
+        <div class="page-head" style="display: none;">
+          <div class="heading">
+            <h1 id="h-execution">Workspace</h1>
+            <span class="sub">Write Luau and run it in the attached session.</span>
+          </div>
+          <div class="head-actions">
+            <span class="badge target" id="exec-target"><span class="dot"></span><span id="exec-target-text">No target</span></span>
+          </div>
+        </div>
+
+        <div class="workspace" id="workspace">
+
+          <aside class="ws-explorer" id="ws-explorer" aria-label="File Explorer">
+            <div class="exp-head">
+              <span class="exp-title">Workspace</span>
+              <span class="exp-head-actions">
+                <button class="icon-btn sm" id="btn-exp-new" data-tip="New script" aria-label="New script"><svg class="ic"><use href="#i-plus"/></svg></button>
+                <button class="icon-btn sm" id="btn-exp-hide" data-tip="Hide scripts panel" data-kbd="Ctrl+Shift+B" aria-label="Hide scripts panel" aria-controls="ws-explorer"><svg class="ic"><use href="#i-sidebar"/></svg></button>
+              </span>
+            </div>
+            <div class="exp-search-wrap">
+              <div class="search sm exp-search">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" id="exp-search-input" placeholder="Search files…" spellcheck="false" autocomplete="off" />
+              </div>
+            </div>
+            <div class="exp-tree" id="exp-tree">
+              <div class="exp-group is-open" data-group="library">
+                <button class="exp-group-btn" type="button">
+                  <svg class="ic exp-arrow"><use href="#i-chevron"/></svg>
+                  <svg class="ic exp-icon"><use href="#i-library"/></svg>
+                  <span class="exp-label">Library</span>
+                </button>
+                <div class="exp-items" id="exp-library-items"></div>
+              </div>
+              <div class="exp-group is-open" data-group="scripts">
+                <button class="exp-group-btn" type="button">
+                  <svg class="ic exp-arrow"><use href="#i-chevron"/></svg>
+                  <svg class="ic exp-icon"><use href="#i-code"/></svg>
+                  <span class="exp-label">Scripts</span>
+                </button>
+                <div class="exp-items" id="exp-scripts-items"></div>
+              </div>
+              <div class="exp-group is-open" data-group="autoexecute">
+                <button class="exp-group-btn" type="button">
+                  <svg class="ic exp-arrow"><use href="#i-chevron"/></svg>
+                  <svg class="ic exp-icon"><use href="#i-play"/></svg>
+                  <span class="exp-label">Auto Execute</span>
+                </button>
+                <div class="exp-items" id="exp-autoexec-items"></div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="ws-splitter" id="ws-splitter" role="separator" tabindex="0" aria-orientation="vertical"
+               aria-label="Resize scripts panel. Arrow keys resize, Enter hides or shows it.">
+            <span class="grip"></span>
+          </div>
+
+          <div class="workspace-main" id="workspace-main">
+            <div class="editor-shell" id="editor-shell">
+              <div class="editor-bar">
+                <button class="tab-add exp-show" id="btn-exp-show" aria-label="Show scripts panel" aria-controls="ws-explorer" data-tip="Show scripts panel" data-tip-pos="bottom" data-kbd="Ctrl+Shift+B">
+                  <svg class="ic"><use href="#i-sidebar"/></svg>
+                </button>
+                <div class="editor-tabs scrollbar-none" id="editor-tabs" role="tablist" aria-label="Open scripts"></div>
+                <button class="tab-add" id="tab-add" aria-label="New tab" data-tip="New tab" data-tip-pos="bottom" data-kbd="Ctrl+T">
+                  <svg class="ic"><use href="#i-plus"/></svg>
+                </button>
+              </div>
+
+              <div class="ws-action-bar" id="ws-action-bar">
+                <div class="ws-acts-left">
+                  <button class="ws-act-btn" id="btn-execute" aria-label="Run script" data-tip="Run script" data-kbd="Ctrl+Enter">
+                    <svg class="ic lc run-ic"><use href="#lc-play"/></svg>
+                    <span>Run</span>
+                    <kbd class="run-kbd" aria-hidden="true">Ctrl ↵</kbd>
+                  </button>
+                  <button class="ws-act-btn" id="btn-clear" aria-label="Clear editor" data-tip="Clear editor">
+                    <svg class="ic"><use href="#i-trash"/></svg>
+                    <span>Clear</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-open-file" aria-label="Open file" data-tip="Open file" data-kbd="Ctrl+O">
+                    <svg class="ic"><use href="#i-folder"/></svg>
+                    <span>Open</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-save-file" aria-label="Save file" data-tip="Save file" data-kbd="Ctrl+S">
+                    <svg class="ic"><use href="#i-save"/></svg>
+                    <span>Save</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-clipboard" aria-label="Paste / Copy clipboard" data-tip="Clipboard">
+                    <svg class="ic"><use href="#i-copy"/></svg>
+                    <span>Copy</span>
+                  </button>
+                  <button class="ws-act-btn" id="btn-clients" aria-label="Clients status" data-tip="Roblox Clients">
+                    <svg class="ic"><use href="#i-users"/></svg>
+                    <span>Clients</span>
+                  </button>
+                </div>
+                <div class="ws-acts-right">
+                  <button class="attach-rescue" id="btn-inject" hidden aria-label="Attach Byte to Roblox" data-tip="Roblox is running but Byte has not attached. Attach now.">
+                    <svg class="ic"><use href="#i-inject"/></svg>
+                    <span class="btn-label">Attach</span>
+                  </button>
+                  <button class="ws-launch" id="ws-launch" aria-label="Launch Roblox" data-tip="Open the supported Roblox client and attach">
+                    <svg class="ic lc launch-ic"><use href="#lc-rocket"/></svg>
+                    <span>Launch</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="editor-host" id="editor-host" role="tabpanel">
+
+                <div class="home-dashboard" id="home-dashboard">
+                  <header class="home-hero">
+                    <div class="hero-copy">
+                      <span class="hero-greet" id="home-greet">Welcome back</span>
+                      <h1 class="home-title" id="home-title">Waiting for Roblox</h1>
+                      <div class="hero-meta">
+                        <span class="home-account-badge" title="Time left on your key">
+                          <svg class="ic"><use href="#i-clock"/></svg>
+                          <span class="hab-val" id="hab-time">Checking</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="hero-orb" id="home-orb" data-kind="" aria-hidden="true">
+                      <img src="/byte-logo.png" alt="" onerror="this.remove()" />
+                    </div>
+                  </header>
+
+                  <div class="home-cards-grid">
+                    <div class="home-card" id="hcard-launch-roblox" role="button" tabindex="0">
+                      <span class="hcard-icon"><svg class="ic lc"><use href="#lc-rocket"/></svg></span>
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">Launch Roblox</h2>
+                        <p class="hcard-desc">Open the supported client and attach.</p>
+                      </div>
+                      <svg class="ic hcard-go"><use href="#i-chevron"/></svg>
+                    </div>
+                    <div class="home-card" id="hcard-new-script" role="button" tabindex="0">
+                      <span class="hcard-icon"><svg class="ic"><use href="#i-code"/></svg></span>
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">New script</h2>
+                        <p class="hcard-desc">Start from a blank tab.</p>
+                      </div>
+                      <svg class="ic hcard-go"><use href="#i-chevron"/></svg>
+                    </div>
+                    <div class="home-card" id="hcard-script-hub" role="button" tabindex="0">
+                      <span class="hcard-icon"><svg class="ic"><use href="#i-compass"/></svg></span>
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">Script Hub</h2>
+                        <p class="hcard-desc">Browse and run community scripts.</p>
+                      </div>
+                      <svg class="ic hcard-go"><use href="#i-chevron"/></svg>
+                    </div>
+                    <div class="home-card" id="hcard-settings" role="button" tabindex="0">
+                      <span class="hcard-icon"><svg class="ic"><use href="#i-gear"/></svg></span>
+                      <div class="hcard-content">
+                        <h2 class="hcard-title">Appearance</h2>
+                        <p class="hcard-desc">Colour, motion and sound.</p>
+                      </div>
+                      <svg class="ic hcard-go"><use href="#i-chevron"/></svg>
+                    </div>
+                  </div>
+
+                  <div class="home-footer-grid">
+                    <div class="home-col">
+                      <h3 class="home-col-title">Quick actions</h3>
+                      <div class="home-col-list">
+                        <button class="home-item-row" id="hact-open-file" type="button">
+                          <svg class="ic"><use href="#i-folder"/></svg>
+                          <span class="hir-label">Open file</span>
+                          <kbd class="kbd">Ctrl+O</kbd>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="home-col">
+                      <h3 class="home-col-title">Recent</h3>
+                      <div class="home-col-list" id="home-recent-list"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="monaco-host" style="display: none;"></div>
+                <textarea id="fallback-editor" spellcheck="false" placeholder="-- Luau code here" aria-label="Script editor" style="display: none;"></textarea>
+                <div class="editor-loading" id="editor-loading"><span class="spinner"></span><span>Loading editor</span></div>
+                <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+                  <div class="drop-card">
+                    <svg class="ic"><use href="#i-folder"/></svg>
+                    <b>Drop to open</b>
+                    <span>.lua, .luau or .txt opens in a new tab</span>
+                  </div>
+                </div>
+              </div>
+              <div class="editor-status" id="editor-status" aria-live="off">
+                <span id="es-pos">Ln 1, Col 1</span>
+                <span id="es-sel" hidden></span>
+                <span class="sp"></span>
+                <span id="es-lines">1 line</span>
+                <span id="es-size">0 B</span>
+                <span id="es-indent">Spaces: 4</span>
+                <span class="es-lang">Luau</span>
+              </div>
+            </div>
+
+            <div class="splitter" id="splitter" role="separator" tabindex="0" aria-orientation="horizontal"
+                 aria-label="Resize output panel" aria-controls="output-panel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30">
+              <span class="grip"></span>
+            </div>
+
+            <div class="output-panel" id="output-panel">
+              <div class="panel-head">
+                <span class="panel-title">Console<span class="count" id="mini-count"></span></span>
+                <span class="sp"></span>
+                <button class="icon-btn sm" id="btn-mini-copy" aria-label="Copy output" data-tip="Copy output"><svg class="ic"><use href="#i-copy"/></svg></button>
+                <button class="icon-btn sm" id="btn-mini-clear" aria-label="Clear output" data-tip="Clear output" data-kbd="Ctrl+L"><svg class="ic"><use href="#i-trash"/></svg></button>
+                <button class="icon-btn sm" id="btn-mini-expand" aria-label="Open console" data-tip="Open console" data-kbd="Ctrl+3"><svg class="ic"><use href="#i-expand"/></svg></button>
+              </div>
+              <div class="console-wrap">
+                <div class="console mini" id="console" role="log" aria-label="Execution log" tabindex="0"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="dashboard" aria-labelledby="h-dashboard">
+        <div class="page-head">
+          <div class="heading">
+            <h1 id="h-dashboard">Dashboard</h1>
+            <span class="sub" id="dash-sub">Your account, your Roblox profile and the live game.</span>
+          </div>
+        </div>
+
+        <div class="page-scroll">
+          <div class="dash-empty" id="dash-empty">
+            <div class="hero-orb" data-kind="" aria-hidden="true">
+              <img src="/byte-logo.png" alt="" onerror="this.remove()" />
+            </div>
+            <h2>Join a game to light this up</h2>
+            <p>Live stats, the Roblox console, an explorer and your profile appear here as soon as Byte attaches.</p>
+            <button class="btn primary" id="dash-launch"><svg class="ic"><use href="#i-play"/></svg><span class="btn-label">Launch Roblox</span></button>
+          </div>
+
+          <div class="dash-grid" id="dash-grid" hidden>
+            <section class="card dash-profile">
+              <div class="card-title">Profile</div>
+              <div class="dp-row">
+                <img class="dp-avatar" id="dp-avatar" alt="" referrerpolicy="no-referrer" />
+                <div class="dp-who">
+                  <div class="dp-name" id="dp-name">Player</div>
+                  <div class="dp-handle" id="dp-handle">@player</div>
+                </div>
+                <button class="btn sm dp-edit" id="dp-rename" type="button"><svg class="ic"><use href="#i-edit"/></svg><span class="btn-label">Display name</span></button>
+              </div>
+              <dl class="kv" id="dp-kv"></dl>
+            </section>
+
+            <section class="card dash-session">
+              <div class="card-title">Session</div>
+              <div class="ds-game" id="ds-game">Loading game</div>
+              <dl class="kv" id="ds-kv"></dl>
+            </section>
+
+            <section class="dash-stats">
+              <div class="stat-tile" data-stat="fps"><span class="st-label">FPS</span><span class="st-val" id="st-fps">0</span><canvas class="st-spark" id="sp-fps" aria-hidden="true"></canvas></div>
+              <div class="stat-tile" data-stat="ping"><span class="st-label">Ping</span><span class="st-val" id="st-ping">0<small>ms</small></span><canvas class="st-spark" id="sp-ping" aria-hidden="true"></canvas></div>
+              <div class="stat-tile" data-stat="mem"><span class="st-label">Memory</span><span class="st-val" id="st-mem">0<small>MB</small></span><canvas class="st-spark" id="sp-mem" aria-hidden="true"></canvas></div>
+              <div class="stat-tile" data-stat="players"><span class="st-label">Players</span><span class="st-val" id="st-players">0</span><canvas class="st-spark" id="sp-players" aria-hidden="true"></canvas></div>
+            </section>
+
+            <section class="card dash-boost">
+              <div class="card-title dash-title-row">
+                <span>Performance boost</span>
+                <div class="boost-actions">
+                  <button class="btn sm" id="boost-none" type="button"><span class="btn-label">Restore all</span></button>
+                  <button class="btn primary sm" id="boost-all" type="button"><span class="btn-label">Boost all</span></button>
+                </div>
+              </div>
+              <div class="setting-row boost-cap">
+                <div class="sr-text"><div class="label" id="lbl-fpscap">FPS cap</div><div class="desc">Unlimited removes Roblox's 60 FPS limit.</div></div>
+                <div class="seg" id="seg-fpscap" role="radiogroup" aria-labelledby="lbl-fpscap">
+                  <span class="seg-thumb" aria-hidden="true"></span>
+                  <button role="radio" aria-checked="false" data-value="60">60</button>
+                  <button role="radio" aria-checked="false" data-value="144">144</button>
+                  <button role="radio" aria-checked="false" data-value="240">240</button>
+                  <button role="radio" aria-checked="true" data-value="0">Unlimited</button>
+                </div>
+              </div>
+              <div class="boost-sub">In game</div>
+              <div class="rows boost-list" id="boost-list"></div>
+              <div class="boost-sub">Windows <span class="boost-sub-note" id="sys-status"></span></div>
+              <div class="rows boost-list" id="boost-sys">
+                <div class="setting-row">
+                  <div class="sr-text"><div class="label" id="lbl-sys-prio">CPU priority</div><div class="desc" id="desc-sys-prio">How much CPU time Windows gives Roblox over other apps.</div></div>
+                  <div class="action"><div class="seg" id="seg-sysprio" role="radiogroup" aria-labelledby="lbl-sys-prio"><span class="seg-thumb" aria-hidden="true"></span><button role="radio" aria-checked="false" data-value="normal">Normal</button><button role="radio" aria-checked="false" data-value="above">Above</button><button role="radio" aria-checked="false" data-value="high">High</button></div></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text"><div class="label" id="lbl-sys-throttle">No power throttling</div><div class="desc" id="desc-sys-throttle">Stops Windows slowing Roblox down when its window is in the background.</div></div>
+                  <div class="action"><button class="switch" id="sys-throttle" role="switch" aria-checked="false" aria-labelledby="lbl-sys-throttle"><span class="knob"></span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text"><div class="label" id="lbl-sys-power">Performance power mode</div><div class="desc" id="desc-sys-power">Switches Windows to its fastest power plan while Roblox is open, then back to yours.</div></div>
+                  <div class="action"><button class="switch" id="sys-power" role="switch" aria-checked="false" aria-labelledby="lbl-sys-power"><span class="knob"></span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text"><div class="label" id="lbl-sys-gpu">Dedicated GPU</div><div class="desc" id="desc-sys-gpu">Runs Roblox on your strongest graphics card. Takes effect the next time Roblox starts.</div></div>
+                  <div class="action"><button class="switch" id="sys-gpu" role="switch" aria-checked="false" aria-labelledby="lbl-sys-gpu"><span class="knob"></span></button></div>
+                </div>
+              </div>
+              <div class="boost-sub">Server</div>
+              <div class="setting-row boost-server">
+                <div class="sr-text">
+                  <div class="label">Lower-ping server</div>
+                  <div class="desc" id="srv-status">Ping mostly comes from the distance to the server. Byte checks this game's public servers and finds the one with the lowest ping Roblox reports.</div>
+                </div>
+                <div class="boost-server-actions">
+                  <button class="btn sm" id="srv-find" type="button"><span class="btn-label">Find</span></button>
+                  <button class="btn primary sm" id="srv-join" type="button" hidden><span class="btn-label">Join</span></button>
+                </div>
+              </div>
+              <p class="boost-note">Every change is undone exactly when switched off. In-game choices are re-applied each time Byte attaches; Windows choices apply to every Roblox window Byte sees, and your power plan comes back when Roblox or Byte closes.</p>
+            </section>
+
+            <section class="card dash-net">
+              <div class="card-title dash-title-row">
+                <span>Network monitor</span>
+                <button class="btn sm" id="net-toggle" type="button"><span class="btn-label">Start</span></button>
+              </div>
+              <div class="net-stats">
+                <div><span class="st-label">Packets / s</span><b id="net-pps">0</b></div>
+                <div><span class="st-label">Upload</span><b id="net-kbps">0<small>KB/s</small></b></div>
+                <div><span class="st-label">Total sent</span><b id="net-total">0</b></div>
+              </div>
+              <div class="net-body">
+                <div class="net-top" id="net-top"><p class="dx-hint">Start to watch what your client sends.</p></div>
+                <div class="net-feed" id="net-feed" role="log" aria-live="off"></div>
+              </div>
+              <p class="boost-note">Read-only: watches packets your Roblox client sends, never changes or blocks them. Needs Settings, RakNet library on.</p>
+            </section>
+
+            <section class="card dash-console">
+              <div class="card-title dash-title-row">
+                <span>Roblox console</span>
+                <div class="seg sm" id="seg-dlog" role="radiogroup" aria-label="Console filter">
+                  <span class="seg-thumb" aria-hidden="true"></span>
+                  <button role="radio" aria-checked="true" data-value="all">All</button>
+                  <button role="radio" aria-checked="false" data-value="MessageWarning">Warn</button>
+                  <button role="radio" aria-checked="false" data-value="MessageError">Error</button>
+                </div>
+              </div>
+              <div class="dlog selectable" id="dlog" role="log" aria-live="off"></div>
+            </section>
+
+            <section class="card dash-explorer">
+              <div class="card-title">Explorer</div>
+              <div class="dx">
+                <div class="dx-tree" id="dx-tree" role="tree" aria-label="Game explorer"></div>
+                <div class="dx-props selectable" id="dx-props"><p class="dx-hint">Select an instance to see its properties.</p></div>
+              </div>
+            </section>
+
+            <section class="card dash-memory">
+              <div class="card-title">Memory by category</div>
+              <div class="mem-bars" id="mem-bars"></div>
+            </section>
+
+            <section class="card dash-players">
+              <div class="card-title">Players in server</div>
+              <div class="pl-list" id="pl-list"></div>
+            </section>
+
+            <section class="card dash-eval">
+              <div class="card-title">Ask the game</div>
+              <form class="ev-form" id="ev-form" autocomplete="off">
+                <input type="text" id="ev-input" spellcheck="false" placeholder="workspace.Gravity" aria-label="Luau expression to evaluate in game" />
+                <button class="btn primary sm" type="submit"><span class="btn-label">Run</span></button>
+              </form>
+              <pre class="ev-out selectable" id="ev-out" aria-live="polite"></pre>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="library" aria-labelledby="h-library">
+        <div class="sh-container">
+
+          <aside class="sh-sidebar">
+            <div class="sh-section">
+              <span class="sh-section-title">SOURCES</span>
+              <div class="sh-nav-list" id="sh-sources-list">
+                <button class="sh-nav-btn active" data-source="rixel" type="button">
+                  <svg class="ic"><use href="#i-src-rixel"/></svg>
+                  <span>Rixel</span>
+                </button>
+                <button class="sh-nav-btn" data-source="rscripts" type="button">
+                  <svg class="ic"><use href="#i-src-rscripts"/></svg>
+                  <span>Rscripts</span>
+                </button>
+                <button class="sh-nav-btn" data-source="scriptblox" type="button">
+                  <svg class="ic"><use href="#i-src-scriptblox"/></svg>
+                  <span>ScriptBlox</span>
+                </button>
+                <button class="sh-nav-btn" data-source="robloxscripts" type="button">
+                  <svg class="ic"><use href="#i-src-robloxscripts"/></svg>
+                  <span>RobloxScripts</span>
+                </button>
+                <button class="sh-nav-btn" data-source="haxhell" type="button">
+                  <svg class="ic text-red"><use href="#i-src-haxhell"/></svg>
+                  <span>HaxHell</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sh-section">
+              <span class="sh-section-title">FILTERS</span>
+              <div class="sh-filters-list">
+                <label class="sh-checkbox-label">
+                  <input type="checkbox" id="sh-filter-verified" class="sh-checkbox" />
+                  <span class="sh-checkbox-box"></span>
+                  <span class="sh-checkbox-text">Verified only</span>
+                </label>
+                <label class="sh-checkbox-label">
+                  <input type="checkbox" id="sh-filter-nokey" class="sh-checkbox" />
+                  <span class="sh-checkbox-box"></span>
+                  <span class="sh-checkbox-text">No key system</span>
+                </label>
+                <label class="sh-checkbox-label">
+                  <input type="checkbox" id="sh-filter-notpatched" class="sh-checkbox" checked />
+                  <span class="sh-checkbox-box"></span>
+                  <span class="sh-checkbox-text">Not patched</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sh-section">
+              <span class="sh-section-title">SORT BY</span>
+              <div class="sh-sort-list">
+                <label class="sh-radio-label">
+                  <input type="radio" name="sh-sort" value="latest" checked class="sh-radio" />
+                  <span class="sh-radio-circle"></span>
+                  <span class="sh-radio-text">Latest</span>
+                </label>
+                <label class="sh-radio-label">
+                  <input type="radio" name="sh-sort" value="views" class="sh-radio" />
+                  <span class="sh-radio-circle"></span>
+                  <span class="sh-radio-text">Views</span>
+                </label>
+                <label class="sh-radio-label">
+                  <input type="radio" name="sh-sort" value="likes" class="sh-radio" />
+                  <span class="sh-radio-circle"></span>
+                  <span class="sh-radio-text">Likes</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <div class="sh-main">
+
+            <div class="sh-top-bar">
+              <div class="sh-search-wrap">
+                <svg class="ic sh-search-ic"><use href="#i-search"/></svg>
+                <input type="search" id="sh-search-input" class="sh-search-input" placeholder="Search Rixel scripts..." spellcheck="false" autocomplete="off" />
+              </div>
+              <span class="sh-results-count" id="sh-results-count">16 results</span>
+            </div>
+
+            <div class="sh-scroll-body scrollbar-thin">
+
+              <div class="sh-featured-section" id="sh-featured-section">
+                <div class="sh-featured-header" id="sh-featured-toggle">
+                  <div class="sh-featured-icon-badge">
+                    <svg class="ic"><use href="#i-star"/></svg>
+                  </div>
+                  <div class="sh-featured-info">
+                    <div class="sh-featured-title-wrap">
+                      <h2 class="sh-featured-title">Featured scripts</h2>
+                      <span class="sh-count-pill" id="sh-featured-count">6</span>
+                    </div>
+                    <p class="sh-featured-sub">Popular scripts from trusted sources</p>
+                  </div>
+                  <button class="sh-featured-chevron" type="button" aria-label="Toggle featured section">
+                    <svg class="ic"><use href="#i-chevron"/></svg>
+                  </button>
+                </div>
+                <div class="sh-cards-grid sh-featured-grid" id="sh-featured-grid"></div>
+              </div>
+
+              <div class="sh-community-section">
+                <div class="sh-cards-grid" id="sh-community-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="console" aria-labelledby="h-console">
+        <div class="page-head">
+          <div class="heading">
+            <h1 id="h-console">Console</h1>
+            <span class="sub">Live output from the injected Byte session.</span>
+          </div>
+          <div class="head-actions">
+            <div class="search sm">
+              <svg class="ic"><use href="#i-search"/></svg>
+              <input type="search" id="console-search" placeholder="Filter output" spellcheck="false" autocomplete="off" aria-label="Filter output" />
+            </div>
+            <button class="icon-btn toggle" id="btn-console-ts" aria-pressed="true" aria-label="Show timestamps" data-tip="Timestamps"><svg class="ic"><use href="#i-clock"/></svg></button>
+            <button class="icon-btn toggle" id="btn-console-wrap" aria-pressed="true" aria-label="Wrap long lines" data-tip="Wrap lines"><svg class="ic"><use href="#i-wrap"/></svg></button>
+            <button class="icon-btn" id="btn-console-copy" aria-label="Copy visible output" data-tip="Copy visible output"><svg class="ic"><use href="#i-copy"/></svg></button>
+            <button class="icon-btn" id="btn-console-export" aria-label="Save output to file" data-tip="Save to file"><svg class="ic"><use href="#i-download"/></svg></button>
+            <button class="btn sm" id="btn-console-clear" data-tip="Clear console" data-kbd="Ctrl+L">
+              <svg class="ic"><use href="#i-trash"/></svg><span class="btn-label">Clear</span>
+            </button>
+          </div>
+        </div>
+        <div class="console-toolbar">
+          <div class="chips" id="console-filter" role="radiogroup" aria-label="Filter by level">
+            <button class="chip" role="radio" aria-checked="true" data-value="all">All<span class="n" data-count="all">0</span></button>
+            <button class="chip out" role="radio" aria-checked="false" data-value="out">Output<span class="n" data-count="out">0</span></button>
+            <button class="chip sys" role="radio" aria-checked="false" data-value="sys">System<span class="n" data-count="sys">0</span></button>
+            <button class="chip warn" role="radio" aria-checked="false" data-value="warn">Warnings<span class="n" data-count="warn">0</span></button>
+            <button class="chip err" role="radio" aria-checked="false" data-value="err">Errors<span class="n" data-count="err">0</span></button>
+          </div>
+        </div>
+        <div class="console-wrap grow">
+          <div class="console full" id="console-full" role="log" aria-label="Console output" tabindex="0"></div>
+        </div>
+      </section>
+
+      <section class="page" data-page="versions" aria-labelledby="h-versions">
+        <div class="ver-container">
+
+          <div class="ver-top-bar">
+            <div class="ver-search-wrap">
+              <div class="search ver-search">
+                <svg class="ic"><use href="#i-search"/></svg>
+                <input type="search" id="ver-search-input" placeholder="Search version hash…" spellcheck="false" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="ver-top-right">
+              <span class="ver-installed-badge" id="ver-installed-badge">4 installed</span>
+            </div>
+          </div>
+
+          <div class="ver-layout">
+
+            <aside class="ver-sidebar">
+              <div class="ver-filter-section">
+                <div class="vfs-title">FILTER BY LAUNCHER</div>
+                <div class="vfs-list" id="vfs-launcher-list">
+                  <button class="vfs-btn active" data-launcher="all">
+                    <span class="vfs-icon-wrap"><svg class="ic"><use href="#i-layers"/></svg></span>
+                    <span class="vfs-name">All launchers</span>
+                    <span class="vfs-count" id="vfs-count-all">4</span>
+                  </button>
+                  <button class="vfs-btn" data-launcher="roblox">
+                    <span class="vfs-icon-wrap"><img class="vfs-icon-img" src="/roblox.png" alt="Roblox"/></span>
+                    <span class="vfs-name">Roblox</span>
+                    <span class="vfs-count" id="vfs-count-roblox">2</span>
+                  </button>
+                  <button class="vfs-btn" data-launcher="bloxstrap">
+                    <span class="vfs-icon-wrap"><img class="vfs-icon-img" src="/bloxstrap.png" alt="Bloxstrap"/></span>
+                    <span class="vfs-name">Bloxstrap</span>
+                    <span class="vfs-count" id="vfs-count-bloxstrap">1</span>
+                  </button>
+                  <button class="vfs-btn" data-launcher="fishstrap">
+                    <span class="vfs-icon-wrap"><img class="vfs-icon-img" src="/fishstrap.png" alt="Fishstrap"/></span>
+                    <span class="vfs-name">Fishstrap</span>
+                    <span class="vfs-count" id="vfs-count-fishstrap">1</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ver-filter-section">
+                <div class="vfs-title">BYTE</div>
+                <div class="vfs-list" id="vfs-status-list">
+                  <button class="vfs-btn active" data-status="all">
+                    <span class="vfs-name">All versions</span>
+                    <span class="vfs-count" id="vfs-status-all">4</span>
+                  </button>
+                  <button class="vfs-btn" data-status="supported">
+                    <span class="vfs-name">Patched</span>
+                    <span class="vfs-count" id="vfs-status-supported">1</span>
+                  </button>
+                  <button class="vfs-btn" data-status="outdated">
+                    <span class="vfs-name">Not patched</span>
+                    <span class="vfs-count" id="vfs-status-outdated">3</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ver-filter-section">
+                <div class="vfs-title">SHOW ONLY</div>
+                <label class="vfs-checkbox">
+                  <input type="checkbox" id="chk-show-running" />
+                  <span>Running</span>
+                </label>
+                <label class="vfs-checkbox">
+                  <input type="checkbox" id="chk-show-latest" />
+                  <span>Latest</span>
+                </label>
+              </div>
+            </aside>
+
+            <div class="ver-main-content">
+
+              <section class="ver-install-box">
+                <div class="vib-head">
+                  <h2 class="vib-title">Install a Roblox version</h2>
+                </div>
+
+                <div class="vib-input-row">
+                  <input type="text" id="vib-hash-input" placeholder="version-…" spellcheck="false" />
+                  <button class="btn vib-dl-btn" id="vib-download-btn" type="button">
+                    <svg class="ic"><use href="#i-download"/></svg>
+                    <span>Download</span>
+                  </button>
+                </div>
+
+                <div class="vib-presets">
+                  <span>Presets:</span>
+                  <button type="button" class="vib-preset-link" id="preset-rec">Recommended</button>
+                  <span class="dot">·</span>
+                  <button type="button" class="vib-preset-link" id="preset-latest">Latest</button>
+                </div>
+              </section>
+
+              <div class="ver-section-title">
+                <svg class="ic"><use href="#i-layers"/></svg>
+                <span>INSTALLED VERSIONS</span>
+              </div>
+
+              <div class="ver-installed-list" id="ver-installed-list">
+                <div class="ver-loading-box">
+                  <svg class="ic spin"><use href="#i-refresh"/></svg>
+                  <span>Loading installed versions…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="accounts" aria-labelledby="h-accounts">
+        <div class="page-head">
+          <div class="heading">
+            <h1 id="h-accounts">Accounts</h1>
+            <span class="sub" id="acc-sub">Your Roblox accounts, ready to launch alone or together.</span>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn danger sm" id="btn-acc-kill-all"><svg class="ic"><use href="#i-power"/></svg><span class="btn-label">Close Roblox</span></button>
+            <button class="btn primary sm" id="btn-acc-add"><svg class="ic"><use href="#i-plus"/></svg><span class="btn-label">Add account</span></button>
+          </div>
+        </div>
+
+        <div class="page-scroll">
+          <div class="acc-layout">
+            <div class="acc-main">
+              <div class="acc-toolbar">
+                <label class="acc-check-all" title="Select all">
+                  <input type="checkbox" id="acc-all" aria-label="Select all accounts" />
+                </label>
+                <div class="search sm acc-search">
+                  <svg class="ic"><use href="#i-search"/></svg>
+                  <input type="search" id="acc-search" placeholder="Search name, username, ID or note" spellcheck="false" autocomplete="off" />
+                </div>
+                <div class="seg sm" id="seg-acc-sort" role="radiogroup" aria-label="Sort accounts">
+                  <span class="seg-thumb" aria-hidden="true"></span>
+                  <button role="radio" aria-checked="true" data-value="fav">Favourites</button>
+                  <button role="radio" aria-checked="false" data-value="recent">Recent</button>
+                  <button role="radio" aria-checked="false" data-value="name">Name</button>
+                </div>
+                <button class="btn primary sm" id="btn-acc-launch-selected" disabled><svg class="ic"><use href="#i-play"/></svg><span class="btn-label">Launch selected</span></button>
+              </div>
+
+              <div class="acc-grid" id="accounts-list"></div>
+
+              <div class="acc-empty" id="accounts-empty" hidden>
+                <div class="glyph"><svg class="ic"><use href="#i-user"/></svg></div>
+                <h3 id="acc-empty-title">No accounts yet</h3>
+                <p id="acc-empty-text">Add a Roblox account with its .ROBLOSECURITY cookie. It is encrypted on this PC and never leaves it.</p>
+                <button class="btn primary sm" id="btn-acc-add-empty"><span class="btn-label">Add account</span></button>
+              </div>
+            </div>
+
+            <aside class="card acc-side">
+              <div class="card-title">Launch options</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label" id="lbl-multi">Multi-instance</div>
+                    <div class="desc">Run several Roblox clients side by side.</div>
+                  </div>
+                  <div class="action"><button class="switch" id="switch-multi" role="switch" aria-checked="false" aria-labelledby="lbl-multi"><span class="knob"></span></button></div>
+                </div>
+              </div>
+              <div class="acc-field">
+                <span class="ff-label">Join a place</span>
+                <input type="text" id="acc-place" class="mono" placeholder="Game link or place ID, blank for none" spellcheck="false" autocomplete="off" />
+                <div class="acc-presets" id="acc-presets"></div>
+                <button class="btn sm ghost acc-save-preset" id="btn-acc-save-place" type="button"><svg class="ic"><use href="#i-plus"/></svg><span class="btn-label">Save this place</span></button>
+              </div>
+              <div class="acc-field">
+                <span class="ff-label">Delay between launches <b id="acc-delay-val">1.2 s</b></span>
+                <input type="range" class="slider" id="acc-delay" min="200" max="8000" step="100" value="1200" aria-label="Delay between launches" />
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="ai" aria-labelledby="h-ai">
+        <div class="page-head">
+          <div class="heading">
+            <h1 id="h-ai">AI Connect</h1>
+            <span class="sub">Give Claude, Cursor, Copilot and other AI apps live access to Roblox through Byte.</span>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn sm" id="btn-mcp-refresh"><svg class="ic"><use href="#i-refresh"/></svg><span class="btn-label">Refresh</span></button>
+          </div>
+        </div>
+
+        <div class="page-scroll">
+          <div class="settings-grid">
+            <section class="card">
+              <div class="card-title">Byte MCP server</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Server</div>
+                    <div class="desc" id="mcp-server-desc">Checking...</div>
+                  </div>
+                  <div class="action"><span class="badge" id="mcp-server-badge"><span class="dot"></span><span id="mcp-server-state">...</span></span><button class="btn primary sm" id="btn-mcp-install" hidden><svg class="ic"><use href="#i-download"/></svg><span class="btn-label">Install</span></button></div>
+                </div>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Roblox</div>
+                    <div class="desc" id="mcp-roblox-desc">The AI can only see inside a game while Byte is attached. Join a game and inject first.</div>
+                  </div>
+                  <div class="action"><span class="badge" id="mcp-roblox-badge"><span class="dot"></span><span id="mcp-roblox-state">...</span></span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">1. Connect your AI apps</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Connect everything</div>
+                    <div class="desc">Adds Byte to every AI app found on this PC. Restart the app afterwards so it loads the new tools.</div>
+                  </div>
+                  <div class="action"><button class="btn primary sm" id="btn-mcp-connect-all"><svg class="ic"><use href="#i-plug"/></svg><span class="btn-label">Connect all</span></button></div>
+                </div>
+                <div id="mcp-clients"></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">2. Paste this into the AI chat</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Starter prompt</div>
+                    <div class="desc">Tells the AI what the Byte tools do and how to use them safely. Agent apps (Claude Code, Codex, Gemini CLI) can even connect themselves with it.</div>
+                  </div>
+                  <div class="action"><button class="btn sm" id="btn-mcp-copy-prompt"><svg class="ic"><use href="#i-copy"/></svg><span class="btn-label">Copy prompt</span></button></div>
+                </div>
+                <pre class="mcp-pre" id="mcp-prompt" tabindex="0"></pre>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-title">Manual setup</div>
+              <div class="rows">
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Any app with an MCP config file</div>
+                    <div class="desc">Paste this into the app's mcpServers settings if it is not in the list above.</div>
+                  </div>
+                  <div class="action"><button class="btn sm" id="btn-mcp-copy-json"><svg class="ic"><use href="#i-copy"/></svg><span class="btn-label">Copy JSON</span></button></div>
+                </div>
+                <pre class="mcp-pre" id="mcp-json"></pre>
+                <div class="setting-row">
+                  <div class="sr-text">
+                    <div class="label">Apps that only take a URL</div>
+                    <div class="desc">Start the local HTTP server with <code class="mono">byte-mcp http</code>, then use this URL and header. It only listens on this PC.</div>
+                  </div>
+                  <div class="action"><button class="btn sm" id="btn-mcp-copy-http"><svg class="ic"><use href="#i-copy"/></svg><span class="btn-label">Copy URL + token</span></button></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="settings" aria-labelledby="h-settings">
+        <div class="page-head">
+          <div class="heading">
+            <h1 id="h-settings">Settings</h1>
+            <span class="sub">Behavior, editor, interface, and updates.</span>
+          </div>
+        </div>
+
+        <div class="page-scroll">
+          <div class="settings-layout">
+            <nav class="settings-nav" role="tablist" aria-label="Settings sections">
+              <span class="sn-indicator" aria-hidden="true"></span>
+              <button class="sn-item active" type="button" role="tab" data-sec="general" aria-selected="true" aria-controls="ss-general">General</button>
+              <button class="sn-item" type="button" role="tab" data-sec="appearance" aria-selected="false" aria-controls="ss-appearance">Appearance</button>
+              <button class="sn-item" type="button" role="tab" data-sec="sound" aria-selected="false" aria-controls="ss-sound">Sound</button>
+              <button class="sn-item" type="button" role="tab" data-sec="editor" aria-selected="false" aria-controls="ss-editor">Editor</button>
+              <button class="sn-item" type="button" role="tab" data-sec="roblox" aria-selected="false" aria-controls="ss-roblox">Roblox</button>
+              <button class="sn-item" type="button" role="tab" data-sec="updates" aria-selected="false" aria-controls="ss-updates">Updates</button>
+              <button class="sn-item" type="button" role="tab" data-sec="about" aria-selected="false" aria-controls="ss-about">About</button>
+            </nav>
+            <div class="settings-body">
+            <section class="settings-sec active" id="ss-general" data-sec="general" role="tabpanel" aria-label="General">
+              <h2 class="ss-title">General</h2>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-welcome">Welcome screen</div>
+                                      <div class="desc">The greeting when Byte opens. Click or press any key to skip it.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="switch-welcome" role="switch" aria-checked="true" aria-labelledby="lbl-welcome"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-welcome-keys">Welcome typing sound</div>
+                                      <div class="desc">The sound of the greeting typing itself.</div>
+                                    </div>
+                                    <div class="action"><div class="seg" id="seg-welcome-keys" role="radiogroup" aria-labelledby="lbl-welcome-keys"><span class="seg-thumb" aria-hidden="true"></span><button role="radio" aria-checked="false" data-value="typewriter">Typewriter</button><button role="radio" aria-checked="false" data-value="soft">Soft keys</button><button role="radio" aria-checked="false" data-value="glass">Glass</button><button role="radio" aria-checked="false" data-value="off">Off</button></div></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-scale">Interface size</div>
+                                      <div class="desc">Scale of the whole interface.</div>
+                                    </div>
+                                    <div class="action"><div class="seg" id="seg-scale" role="radiogroup" aria-labelledby="lbl-scale"><span class="seg-thumb" aria-hidden="true"></span><button role="radio" aria-checked="false" data-value="0.9">90%</button><button role="radio" aria-checked="false" data-value="1">100%</button><button role="radio" aria-checked="false" data-value="1.1">110%</button><button role="radio" aria-checked="false" data-value="1.25">125%</button></div></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-motion">Motion</div>
+                                      <div class="desc">System follows your Windows animation setting.</div>
+                                    </div>
+                                    <div class="action">
+                                      <div class="seg" id="seg-motion" role="radiogroup" aria-labelledby="lbl-motion">
+                                        <span class="seg-thumb" aria-hidden="true"></span>
+                                        <button role="radio" aria-checked="true" data-value="system">System</button>
+                                        <button role="radio" aria-checked="false" data-value="reduced">Reduced</button>
+                                        <button role="radio" aria-checked="false" data-value="full">Full</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-refresh">Dashboard refresh</div>
+                                      <div class="desc">Live updates fastest; Saver polls the game a third as often.</div>
+                                    </div>
+                                    <div class="action"><div class="seg" id="seg-refresh" role="radiogroup" aria-labelledby="lbl-refresh"><span class="seg-thumb" aria-hidden="true"></span><button role="radio" aria-checked="false" data-value="live">Live</button><button role="radio" aria-checked="false" data-value="normal">Normal</button><button role="radio" aria-checked="false" data-value="saver">Saver</button></div></div>
+                                  </div>
+              </div>
+            </section>
+            <section class="settings-sec" id="ss-appearance" data-sec="appearance" role="tabpanel" aria-label="Appearance" hidden>
+              <h2 class="ss-title">Appearance</h2>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-corners">Corners</div>
+                                      <div class="desc">Shape of panels, cards and buttons.</div>
+                                    </div>
+                                    <div class="action"><div class="seg" id="seg-corners" role="radiogroup" aria-labelledby="lbl-corners"><span class="seg-thumb" aria-hidden="true"></span><button role="radio" aria-checked="false" data-value="squircle">Squircle</button><button role="radio" aria-checked="false" data-value="round">Round</button><button role="radio" aria-checked="false" data-value="sharp">Sharp</button></div></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-glass">Transparency</div>
+                                      <div class="desc">How much of the background shows through panels. 0 is solid.</div>
+                                    </div>
+                                    <div class="action"><input type="range" class="slider" id="range-glass" min="0" max="100" step="1" value="70" aria-labelledby="lbl-glass" /><output class="slider-val" id="range-glass-val" for="range-glass">70</output></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-backdrop">Backdrop</div>
+                                      <div class="desc">Strength of the memory view behind the panels.</div>
+                                    </div>
+                                    <div class="action"><div class="seg" id="seg-backdrop" role="radiogroup" aria-labelledby="lbl-backdrop"><span class="seg-thumb" aria-hidden="true"></span><button role="radio" aria-checked="false" data-value="off">Off</button><button role="radio" aria-checked="false" data-value="subtle">Subtle</button><button role="radio" aria-checked="false" data-value="normal">Normal</button><button role="radio" aria-checked="false" data-value="strong">Strong</button></div></div>
+                                  </div>
+              </div>
+              <h3 class="ss-sub">Custom style</h3>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-cs">Custom style</div>
+                                      <div class="desc">Load a .css file to restyle any part of Byte. Styles only, no scripts. Ctrl+Alt+Backspace turns it off. <span id="cs-file-name">No style loaded</span></div>
+                                    </div>
+                                    <div class="action cs-actions">
+                                      <button class="btn sm" id="btn-cs-load"><span class="btn-label">Load file</span></button>
+                                      <button class="btn sm ghost" id="btn-cs-remove" disabled><span class="btn-label">Remove</span></button>
+                                      <button class="switch" id="switch-cs" role="switch" aria-checked="false" aria-labelledby="lbl-cs" disabled><span class="knob"></span></button>
+                                    </div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-cs-template">Starter file</div>
+                                      <div class="desc">A commented template listing the colour, glass, corner and font variables.</div>
+                                    </div>
+                                    <div class="action"><button class="btn sm" id="btn-cs-template"><span class="btn-label">Download</span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-cs-bg">Background image</div>
+                                      <div class="desc">PNG, JPG, WebP or GIF up to 3 MB, shown behind the panels. <span id="cs-bg-name">No image</span></div>
+                                    </div>
+                                    <div class="action cs-actions">
+                                      <button class="btn sm" id="btn-cs-bg"><span class="btn-label">Choose</span></button>
+                                      <button class="btn sm ghost" id="btn-cs-bg-remove" disabled><span class="btn-label">Remove</span></button>
+                                      <button class="switch" id="switch-cs-bg" role="switch" aria-checked="false" aria-labelledby="lbl-cs-bg" disabled><span class="knob"></span></button>
+                                    </div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-cs-dim">Image dimming</div>
+                                      <div class="desc">Darkens the image so text stays readable.</div>
+                                    </div>
+                                    <div class="action"><input type="range" class="slider" id="range-cs-dim" min="0" max="80" step="1" value="40" aria-labelledby="lbl-cs-dim" /><output class="slider-val" id="range-cs-dim-val" for="range-cs-dim">40%</output></div>
+                                  </div>
+              </div>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-theme-reset">Reset appearance</div>
+                                      <div class="desc">Return every appearance and sound option to its default.</div>
+                                    </div>
+                                    <div class="action"><button class="btn sm" id="btn-theme-reset"><span class="btn-label">Reset</span></button></div>
+                                  </div>
+              </div>
+            </section>
+            <section class="settings-sec" id="ss-sound" data-sec="sound" role="tabpanel" aria-label="Sound" hidden>
+              <h2 class="ss-title">Sound</h2>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-sound">Interface sounds</div>
+                                      <div class="desc">Soft clicks when you press, switch and navigate.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="switch-sound" role="switch" aria-checked="true" aria-labelledby="lbl-sound"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-volume">Volume</div>
+                                      <div class="desc">Loudness of interface sounds.</div>
+                                    </div>
+                                    <div class="action"><input type="range" class="slider" id="range-volume" min="0" max="100" step="1" value="50" aria-labelledby="lbl-volume" /><output class="slider-val" id="range-volume-val" for="range-volume">50</output></div>
+                                  </div>
+              </div>
+              <h3 class="ss-sub">Play sounds for</h3>
+              <div class="rows rows-compact">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-snd-clicks">Click sounds</div>
+                                      <div class="desc">Buttons and cards.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="snd-clicks" role="switch" aria-checked="true" aria-labelledby="lbl-snd-clicks"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-snd-navigation">Navigation sounds</div>
+                                      <div class="desc">Moving between sections.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="snd-navigation" role="switch" aria-checked="true" aria-labelledby="lbl-snd-navigation"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-snd-switches">Switch sounds</div>
+                                      <div class="desc">Turning options on and off.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="snd-switches" role="switch" aria-checked="true" aria-labelledby="lbl-snd-switches"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-snd-notifications">Notification sounds</div>
+                                      <div class="desc">Success and error notices.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="snd-notifications" role="switch" aria-checked="true" aria-labelledby="lbl-snd-notifications"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-snd-menus">Menu sounds</div>
+                                      <div class="desc">Opening and closing menus and dialogs.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="snd-menus" role="switch" aria-checked="true" aria-labelledby="lbl-snd-menus"><span class="knob"></span></button></div>
+                                  </div>
+              </div>
+            </section>
+            <section class="settings-sec" id="ss-editor" data-sec="editor" role="tabpanel" aria-label="Editor" hidden>
+              <h2 class="ss-title">Editor</h2>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-fontsize">Font size</div>
+                                      <div class="desc">Editor text size in pixels.</div>
+                                    </div>
+                                    <div class="action">
+                                      <input type="range" class="slider" id="range-fontsize" min="11" max="20" step="1" value="13" aria-labelledby="lbl-fontsize" />
+                                      <output class="slider-val" id="fontsize-val" for="range-fontsize">13</output>
+                                    </div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-wordwrap">Word wrap</div>
+                                      <div class="desc">Wrap long lines instead of scrolling horizontally.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="switch-wordwrap" role="switch" aria-checked="false" aria-labelledby="lbl-wordwrap"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-scroll">Scrollbar</div>
+                                      <div class="desc">Slim bar, a code overview (Minimap or Blocks), a wide Classic bar with arrows, or none.</div>
+                                    </div>
+                                    <div class="action"><div class="seg" id="seg-scroll" role="radiogroup" aria-labelledby="lbl-scroll"><span class="seg-thumb" aria-hidden="true"></span><button role="radio" aria-checked="false" data-value="slim">Slim</button><button role="radio" aria-checked="false" data-value="minimap">Minimap</button><button role="radio" aria-checked="false" data-value="blocks">Blocks</button><button role="radio" aria-checked="false" data-value="classic">Classic</button><button role="radio" aria-checked="false" data-value="hidden">None</button></div></div>
+                                  </div>
+              </div>
+            </section>
+            <section class="settings-sec" id="ss-roblox" data-sec="roblox" role="tabpanel" aria-label="Roblox" hidden>
+              <h2 class="ss-title">Roblox</h2>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-raknet">RakNet library</div>
+                                      <div class="desc" id="desc-raknet">Allows scripts to use the RakNet library. If you don't want to be detected in some games, turn it off.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="switch-raknet" role="switch" aria-checked="false" aria-labelledby="lbl-raknet" aria-describedby="desc-raknet"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-forceupdate">Force Roblox update</div>
+                                      <div class="desc">Download the supported Roblox build automatically when yours is older. Off asks first.</div>
+                                    </div>
+                                    <div class="action"><button class="switch" id="switch-forceupdate" role="switch" aria-checked="false" aria-labelledby="lbl-forceupdate"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label">Force-close Roblox</div>
+                                      <div class="desc">Terminate every running Roblox process. Useful when a session is stuck.</div>
+                                    </div>
+                                    <div class="action"><button class="btn danger sm" id="btn-kill-roblox"><svg class="ic"><use href="#i-power"/></svg><span class="btn-label">Close Roblox</span></button></div>
+                                  </div>
+              </div>
+            </section>
+            <section class="settings-sec" id="ss-updates" data-sec="updates" role="tabpanel" aria-label="Updates" hidden>
+              <h2 class="ss-title">Updates</h2>
+              <div class="rows">
+                  <div class="setting-row">
+                    <div class="sr-text">
+                      <div class="label">Version</div>
+                      <div class="desc mono">Byte <span id="settings-version">?</span> · latest <span id="settings-latest">?</span></div>
+                    </div>
+                    <div class="action"><button class="btn sm" id="btn-check-update"><svg class="ic"><use href="#i-refresh"/></svg><span class="btn-label">Check now</span></button></div>
+                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label" id="lbl-autoupdate">Auto-update</div>
+                                      <div class="desc">Check for new Byte builds on startup and every 30 minutes.</div>
+                                    </div>
+                                    <div class="action"><button class="switch on" id="switch-autoupdate" role="switch" aria-checked="true" aria-labelledby="lbl-autoupdate"><span class="knob"></span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                    <div class="sr-text">
+                      <div class="label">Fix files</div>
+                      <div class="desc">Re-download anything missing or corrupted. Last check: <span class="mono" id="fix-files-last">Never</span></div>
+                    </div>
+                    <div class="action"><span class="badge" id="fix-files-badge" hidden><span class="dot"></span><span id="fix-files-badge-text">OK</span></span><button class="btn sm" id="btn-fix-files"><svg class="ic"><use href="#i-refresh"/></svg><span class="btn-label">Fix files</span></button></div>
+                  </div>
+              </div>
+            </section>
+            <section class="settings-sec" id="ss-about" data-sec="about" role="tabpanel" aria-label="About" hidden>
+              <h2 class="ss-title">About</h2>
+              <div class="rows">
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label">Keyboard shortcuts</div>
+                                      <div class="desc">Every shortcut in one place. Press ? anywhere outside a text field.</div>
+                                    </div>
+                                    <div class="action"><button class="btn sm" id="btn-show-shortcuts"><svg class="ic"><use href="#i-keyboard"/></svg><span class="btn-label">View</span></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label">Discord support</div>
+                                      <div class="desc">Questions, bug reports, and announcements.</div>
+                                    </div>
+                                    <div class="action"><button class="btn sm" id="btn-settings-discord"><svg class="ic"><use href="#i-discord"/></svg><span class="btn-label">Open</span><svg class="ic trail"><use href="#i-external"/></svg></button></div>
+                                  </div>
+                  <div class="setting-row">
+                                    <div class="sr-text">
+                                      <div class="label">Reset interface</div>
+                                      <div class="desc">Restore layout and display defaults. Your open scripts are kept.</div>
+                                    </div>
+                                    <div class="action"><button class="btn sm" id="btn-reset-ui"><svg class="ic"><use href="#i-reset"/></svg><span class="btn-label">Reset</span></button></div>
+                                  </div>
+              </div>
+            </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="statusbar" id="statusbar">
+    <div class="sb-left">
+      <span class="sb-conn-badge" id="sb-conn-state"><span class="sb-led"></span><span id="sb-conn-text">1 connected</span></span>
+    </div>
+    <div class="sb-right">
+      <span class="sb-item">Luau</span>
+      <span class="sb-item">UTF-8</span>
+      <span class="sb-item">Spaces: 4</span>
+    </div>
+  </footer>
+</div>
+
+<div class="overlay palette-overlay" id="palette" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="pal-input">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input type="text" id="palette-input" placeholder="Type a page, action, or script" spellcheck="false" autocomplete="off"
+             role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" />
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <div class="pal-list" id="palette-list" role="listbox" aria-label="Results"></div>
+    <div class="pal-foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd>navigate</span>
+      <span><kbd class="kbd">↵</kbd>select</span>
+      <span class="sp"></span>
+      <span id="palette-count"></span>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="shortcuts" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="dlg-head">
+      <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+      <button class="icon-btn dlg-close" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="shortcut-grid" id="shortcut-grid"></div>
+  </div>
+</div>
+
+<!-- Generic form dialog (formDialog in js/dialog.js). Byte never uses the
+     browser's native prompt boxes. -->
+<div class="overlay" id="form-dlg" hidden>
+  <form class="dialog form-dialog" role="dialog" aria-modal="true" aria-labelledby="form-title" id="form-dlg-form" novalidate autocomplete="off">
+    <div class="dlg-head">
+      <span class="dlg-ic" id="form-ic"><svg class="ic"><use href="#i-user"/></svg></span>
+      <div>
+        <h2 id="form-title">Title</h2>
+        <p class="dlg-msg" id="form-msg"></p>
+      </div>
+    </div>
+    <div class="form-fields" id="form-fields"></div>
+    <div class="dlg-acts">
+      <button class="btn" type="button" id="form-cancel">Cancel</button>
+      <button class="btn primary" type="submit" id="form-ok">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="confirm" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+    <div class="dlg-head">
+      <span class="dlg-ic" id="confirm-ic"><svg class="ic"><use href="#i-warn"/></svg></span>
+      <h2 id="confirm-title">Are you sure?</h2>
+    </div>
+    <p class="dlg-msg" id="confirm-msg"></p>
+    <div class="dlg-acts">
+      <button class="btn" id="confirm-cancel">Cancel</button>
+      <button class="btn" id="confirm-alt" hidden></button>
+      <button class="btn primary" id="confirm-ok">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Auto-setup progress overlay. Shown while /setup-roblox runs (downloading
+     the patched RobloxPlayerBeta.dll from byfron.cloud + copying Module.dll
+     into the Roblox version folder). The UI polls /setup-status every 300ms
+     and updates the bar; Close is only revealed on done or error. -->
+<div class="overlay" id="setup-progress" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="setup-title" aria-describedby="setup-step">
+    <div class="dlg-head">
+      <span class="dlg-ic"><svg class="ic"><use href="#i-download"/></svg></span>
+      <h2 id="setup-title">Setting up Roblox for Byte…</h2>
+    </div>
+    <p class="dlg-msg" id="setup-step">Preparing…</p>
+    <div class="setup-bar"><span id="setup-fill" style="width:0%"></span></div>
+    <p class="dlg-sub" id="setup-detail">0 / 0 MB</p>
+    <div class="dlg-acts">
+      <button class="btn primary" id="setup-close" hidden>Close</button>
+    </div>
+  </div>
+</div>
+<style>
+.setup-bar{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin:12px 0 8px}
+.setup-bar>span{display:block;height:100%;background:#7c5cff;transition:width 220ms ease}
+#setup-progress.err .setup-bar>span{background:#f87171}
+#setup-progress.done .setup-bar>span{background:#4ade80}
+#setup-detail{color:rgba(255,255,255,.55);font-size:12px;margin:0;font-variant-numeric:tabular-nums}
+</style>
+
+<div class="ctx-menu" id="ctx-menu" role="menu" hidden></div>
+<div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+<div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+<input type="file" id="file-input" accept=".lua,.luau,.txt,text/plain" hidden />
+<script type="module" src="/app.js?v=20261018fix9"></script>
+</body>
+</html>

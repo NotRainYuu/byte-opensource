@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>ByteDumper</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="tb">
+        <div class="brand">
+            <span class="dot"></span>
+            <span class="brand-name">ByteDumper</span>
+            <span class="brand-sub">roblox offset / struct / enc harvester</span>
+        </div>
+        <div class="status" id="status">idle</div>
+    </div>
+
+    <main class="layout">
+        <aside class="side">
+            <section class="card">
+                <div class="card-h">Target</div>
+                <label class="lbl">Version hash</label>
+                <input id="hash" class="field mono" placeholder="version-hash, full folder path, or blank = latest" />
+                <div class="row">
+                    <button id="latest" class="btn-ghost">latest</button>
+                    <button id="refresh" class="btn-ghost">refresh</button>
+                </div>
+                <div class="versions" id="versions"></div>
+            </section>
+
+            <section class="card">
+                <div class="card-h">Fetch pre-release</div>
+                <label class="lbl">Version hash (optional)</label>
+                <input id="fetch-hash" class="field mono" placeholder="version-xxxxxxxxxxxxxxxx" />
+                <label class="lbl">Channel</label>
+                <select id="fetch-channel" class="field">
+                    <option value="">live (default)</option>
+                    <option value="zcanary">zcanary</option>
+                    <option value="zintegration">zintegration</option>
+                    <option value="zlive">zlive</option>
+                    <option value="zpublic">zpublic</option>
+                    <option value="znext">znext</option>
+                </select>
+                <button id="fetch" class="btn-ghost">pull from CDN</button>
+            </section>
+
+            <section class="card">
+                <div class="card-h">Mode</div>
+                <label class="radio"><input type="radio" name="mode" value="auto" checked />
+                    <span>attach, else launch</span></label>
+                <label class="radio"><input type="radio" name="mode" value="attach" />
+                    <span>attach only</span></label>
+                <label class="radio"><input type="radio" name="mode" value="launch" />
+                    <span>launch fresh</span></label>
+            </section>
+
+            <section class="card">
+                <div class="card-h">Profile</div>
+                <select id="profile" class="field">
+                    <option value="standard" selected>standard (default)</option>
+                    <option value="minimal">minimal (vm + sched)</option>
+                    <option value="full">full (every DB row)</option>
+                    <option value="everything">everything (DB + walkers + raw)</option>
+                    <option value="luau">luau VM focus</option>
+                    <option value="network">network / transport</option>
+                    <option value="renderer">renderer</option>
+                </select>
+                <label class="check"><input type="checkbox" id="rawSections" />
+                    <span>dump raw .text / .rdata / .data</span></label>
+                <label class="check"><input type="checkbox" id="dumpVtables" checked />
+                    <span>walk RTTI vtables</span></label>
+                <label class="check"><input type="checkbox" id="dumpTables" checked />
+                    <span>walk Luau library tables</span></label>
+            </section>
+
+            <section class="card">
+                <div class="card-h">Freeform anchors</div>
+                <textarea id="anchors" class="field mono" rows="3"
+                    placeholder="one string per line (e.g. &quot;task.defer&quot;)"></textarea>
+            </section>
+
+            <section class="card">
+                <button id="run" class="btn-primary">run dump</button>
+                <button id="stop" class="btn-ghost">stop</button>
+            </section>
+        </aside>
+
+        <section class="panel">
+            <nav class="tabs">
+                <button class="tab active" data-tab="log">log</button>
+                <button class="tab" data-tab="internal">internal</button>
+                <button class="tab" data-tab="external">external</button>
+                <button class="tab" data-tab="field">structs</button>
+                <button class="tab" data-tab="enc">enc</button>
+            </nav>
+
+            <div class="tab-pane active" data-pane="log">
+                <div id="log" class="log mono"></div>
+            </div>
+            <div class="tab-pane" data-pane="internal">
+                <div class="rows" id="rows-internal"></div>
+            </div>
+            <div class="tab-pane" data-pane="external">
+                <div class="rows" id="rows-external"></div>
+            </div>
+            <div class="tab-pane" data-pane="field">
+                <div class="rows" id="rows-field"></div>
+            </div>
+            <div class="tab-pane" data-pane="enc">
+                <div class="rows" id="rows-enc"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

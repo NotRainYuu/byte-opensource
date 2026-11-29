@@ -1,0 +1,42 @@
+---
+title: "get_comm_channel"
+description: "Returns a channel created with create_comm_channel."
+---
+
+```lua
+get_comm_channel(id: number): CommChannel?
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="id" type="number" required>
+  The channel id returned by create_comm_channel.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="channel" type="CommChannel?">
+  The channel table, or nil for an unknown id.
+</ResponseField>
+
+In the executor environment this returns the channel object created there, or nil for an unknown id. Inside run_on_actor code, it looks the channel up by name under CoreGui.HiddenUI.Channels and returns a new channel table, or nil when none exists. A channel is `{ Event = RBXScriptSignal, Fire = function(self, ...) }`, backed by a BindableEvent named after the id inside gethui().Channels.
+
+---
+
+## Example
+
+```lua
+local id = create_comm_channel()
+local channel = get_comm_channel(id)
+channel:Fire("ping")
+```

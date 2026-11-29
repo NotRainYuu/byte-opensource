@@ -1,0 +1,43 @@
+---
+title: "oth.get_root_callback"
+description: "Inside an oth hook, returns a function that calls the original, unhooked function."
+---
+
+```lua
+oth.get_root_callback(): function?
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="original" type="function?">
+  A function that calls the original, or nil outside a hook thread.
+</ResponseField>
+
+Returns nil outside a hook thread. The returned function runs the original on the calling thread and hands its results back to the hook.
+
+---
+
+## Example
+
+```lua
+oth.hook(print, function(...)
+    local original = oth.get_root_callback()
+    return original("[log]", ...)
+end)
+print("message")
+oth.unhook(print)
+```

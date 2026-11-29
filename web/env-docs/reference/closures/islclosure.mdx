@@ -1,0 +1,41 @@
+---
+title: "islclosure"
+description: "Checks whether a value is a Lua closure."
+---
+
+```lua
+islclosure(value: any? = nil): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="value" type="any" default={"nil"}>
+  The value used by this operation.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="result" type="boolean">
+  Whether the queried condition holds.
+</ResponseField>
+
+Returns false for non-functions, including nil or an omitted argument.
+
+---
+
+## Example
+
+```lua
+print(islclosure(function() end))
+print(islclosure(nil))
+```

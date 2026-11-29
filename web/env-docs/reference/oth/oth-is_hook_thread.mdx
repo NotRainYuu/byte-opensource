@@ -1,0 +1,38 @@
+---
+title: "oth.is_hook_thread"
+description: "Reports whether the current thread is running an oth hook."
+---
+
+```lua
+oth.is_hook_thread(): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="inside" type="boolean">
+  Whether the current thread is running an oth hook.
+</ResponseField>
+
+True only inside the hook function passed to oth.hook or oth.replace_hook.
+
+---
+
+## Example
+
+```lua
+print(oth.is_hook_thread()) -- false outside a hook
+```

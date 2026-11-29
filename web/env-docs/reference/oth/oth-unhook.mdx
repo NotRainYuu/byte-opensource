@@ -1,0 +1,42 @@
+---
+title: "oth.unhook"
+description: "Removes an oth hook and restores the original function."
+---
+
+```lua
+oth.unhook(target: function): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="target" type="function" required>
+  The function whose hook is installed, restored, or queried.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="removed" type="boolean">
+  True when a hook was removed; false when target was not hooked.
+</ResponseField>
+
+Returns false when target is not hooked.
+
+---
+
+## Example
+
+```lua
+oth.hook(print, function(...) return oth.get_root_callback()(...) end)
+print(oth.unhook(print)) -- true
+print(oth.unhook(print)) -- false
+```

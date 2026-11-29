@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B7A3D5E1-4F82-4C9A-8E6D-1A2B3C4D5E6F}</ProjectGuid>
+    <RootNamespace>Byte</RootNamespace>
+    <TargetName>ByteExternal</TargetName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;UNICODE;_UNICODE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src;$(ProjectDir)vendor;$(ProjectDir)vendor\imgui;$(ProjectDir)vendor\imgui\backends;$(ProjectDir)vendor\stb;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;dwmapi.lib;user32.lib;kernel32.lib;xinput9_1_0.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /y /d /s /i "$(ProjectDir)assets" "$(OutDir)assets"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;UNICODE;_UNICODE;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)src;$(ProjectDir)vendor;$(ProjectDir)vendor\imgui;$(ProjectDir)vendor\imgui\backends;$(ProjectDir)vendor\stb;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;dwmapi.lib;user32.lib;kernel32.lib;xinput9_1_0.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy /y /d /s /i "$(ProjectDir)assets" "$(OutDir)assets"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ByteResources.rc" />
+  </ItemGroup>
+  <!-- Source Files -->
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="core\luck\memory.cpp" />
+    <ClCompile Include="overlay\overlay.cpp" />
+    <ClCompile Include="overlay\menu.cpp" />
+    <ClCompile Include="overlay\Theme.cpp" />
+    <ClCompile Include="overlay\components\Button.cpp" />
+    <ClCompile Include="overlay\components\GlassPanel.cpp" />
+    <ClCompile Include="overlay\components\IconButton.cpp" />
+    <ClCompile Include="overlay\components\Layout.cpp" />
+    <ClCompile Include="overlay\components\LinkText.cpp" />
+    <ClCompile Include="overlay\components\SocialLinks.cpp" />
+    <ClCompile Include="overlay\components\TextInput.cpp" />
+    <ClCompile Include="overlay\components\WindowChrome.cpp" />
+    <ClCompile Include="src\Renderer\D3D11Renderer.cpp" />
+    <ClCompile Include="src\Renderer\Texture.cpp" />
+    <ClCompile Include="src\Loader\Product.cpp" />
+    <ClCompile Include="src\Loader\Session.cpp" />
+    <ClCompile Include="src\UI\Animation\Animation.cpp" />
+    <ClCompile Include="src\UI\Animation\RenderOpacity.cpp" />
+    <ClCompile Include="src\UI\Authentication\AuthLayout.cpp" />
+    <ClCompile Include="src\UI\Authentication\AuthScreen.cpp" />
+    <ClCompile Include="src\UI\Authentication\LoginView.cpp" />
+    <ClCompile Include="src\UI\Authentication\SignUpView.cpp" />
+    <ClCompile Include="src\UI\Components\Button.cpp" />
+    <ClCompile Include="src\UI\Components\GlassPanel.cpp" />
+    <ClCompile Include="src\UI\Components\IconButton.cpp" />
+    <ClCompile Include="src\UI\Components\Layout.cpp" />
+    <ClCompile Include="src\UI\Components\LinkText.cpp" />
+    <ClCompile Include="src\UI\Components\SocialLinks.cpp" />
+    <ClCompile Include="src\UI\Components\TextInput.cpp" />
+    <ClCompile Include="src\UI\Components\WindowChrome.cpp" />
+    <ClCompile Include="src\UI\Icons\IconFont.cpp" />
+    <ClCompile Include="src\UI\Loader\AccountView.cpp" />
+    <ClCompile Include="src\UI\Loader\AddTimeView.cpp" />
+    <ClCompile Include="src\UI\Loader\ProductCard.cpp" />
+    <ClCompile Include="src\UI\Loader\ProductsView.cpp" />
+    <ClCompile Include="src\UI\Loader\SidebarTab.cpp" />
+    <ClCompile Include="src\UI\Menu\MenuWidgets.cpp" />
+    <ClCompile Include="src\UI\Particles\SnowParticleSystem.cpp" />
+    <ClCompile Include="src\UI\Screens\LoaderScreen.cpp" />
+    <ClCompile Include="src\UI\Screens\MainMenuScreen.cpp" />
+    <ClCompile Include="src\UI\Theme\Theme.cpp" />
+    <ClCompile Include="src\Utilities\EmbeddedAssets.cpp" />
+    <ClCompile Include="src\Utilities\ImageDecoder.cpp" />
+    <ClCompile Include="src\Utilities\ShellUtils.cpp" />
+    <ClCompile Include="src\Window\BackgroundOverlay.cpp" />
+    <ClCompile Include="src\Window\Win32Window.cpp" />
+    <ClCompile Include="vendor\imgui\imgui.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_demo.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_draw.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_tables.cpp" />
+    <ClCompile Include="vendor\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_dx11.cpp" />
+  </ItemGroup>
+  <!-- Header Files -->
+  <ItemGroup>
+    <ClInclude Include="core\bindings.hpp" />
+    <ClInclude Include="core\config.hpp" />
+    <ClInclude Include="core\input.hpp" />
+    <ClInclude Include="core\log.hpp" />
+    <ClInclude Include="core\memory.hpp" />
+    <ClInclude Include="core\offsets.hpp" />
+    <ClInclude Include="core\settings.hpp" />
+    <ClInclude Include="core\luck\memory.h" />
+    <ClInclude Include="sdk\math.hpp" />
+    <ClInclude Include="sdk\roblox.hpp" />
+    <ClInclude Include="sdk\world.hpp" />
+    <ClInclude Include="features\aimbot.hpp" />
+    <ClInclude Include="features\esp.hpp" />
+    <ClInclude Include="features\hitbox.hpp" />
+    <ClInclude Include="features\mouse.hpp" />
+    <ClInclude Include="features\movement.hpp" />
+    <ClInclude Include="features\rage.hpp" />
+    <ClInclude Include="features\triggerbot.hpp" />
+    <ClInclude Include="overlay\color.hpp" />
+    <ClInclude Include="overlay\menu.hpp" />
+    <ClInclude Include="overlay\overlay.hpp" />
+    <ClInclude Include="overlay\panel.hpp" />
+    <ClInclude Include="overlay\imgui_theme.hpp" />
+    <ClInclude Include="overlay\imgui_widgets.hpp" />
+    <ClInclude Include="overlay\imgui_menu.hpp" />
+    <ClInclude Include="overlay\Theme.h" />
+    <ClInclude Include="overlay\components\Button.h" />
+    <ClInclude Include="overlay\components\GlassPanel.h" />
+    <ClInclude Include="overlay\components\IconButton.h" />
+    <ClInclude Include="overlay\components\Layout.h" />
+    <ClInclude Include="overlay\components\LinkText.h" />
+    <ClInclude Include="overlay\components\SocialLinks.h" />
+    <ClInclude Include="overlay\components\TextInput.h" />
+    <ClInclude Include="overlay\components\WindowChrome.h" />
+    <ClInclude Include="src\Application.h" />
+    <ClInclude Include="src\Resources.h" />
+    <ClInclude Include="src\Application\Application.h" />
+    <ClInclude Include="src\Loader\Product.h" />
+    <ClInclude Include="src\Loader\Session.h" />
+    <ClInclude Include="src\Renderer\D3D11Renderer.h" />
+    <ClInclude Include="src\Renderer\Texture.h" />
+    <ClInclude Include="src\UI\Animation\Animation.h" />
+    <ClInclude Include="src\UI\Animation\RenderOpacity.h" />
+    <ClInclude Include="src\UI\Authentication\AuthLayout.h" />
+    <ClInclude Include="src\UI\Authentication\AuthScreen.h" />
+    <ClInclude Include="src\UI\Authentication\LoginView.h" />
+    <ClInclude Include="src\UI\Authentication\SignUpView.h" />
+    <ClInclude Include="src\UI\Components\Button.h" />
+    <ClInclude Include="src\UI\Components\GlassPanel.h" />
+    <ClInclude Include="src\UI\Components\IconButton.h" />
+    <ClInclude Include="src\UI\Components\Layout.h" />
+    <ClInclude Include="src\UI\Components\LinkText.h" />
+    <ClInclude Include="src\UI\Components\SocialLinks.h" />
+    <ClInclude Include="src\UI\Components\TextInput.h" />
+    <ClInclude Include="src\UI\Components\WindowChrome.h" />
+    <ClInclude Include="src\UI\Icons\IconFont.h" />
+    <ClInclude Include="src\UI\Loader\AccountView.h" />
+    <ClInclude Include="src\UI\Loader\AddTimeView.h" />
+    <ClInclude Include="src\UI\Loader\ProductCard.h" />
+    <ClInclude Include="src\UI\Loader\ProductsView.h" />
+    <ClInclude Include="src\UI\Loader\SidebarTab.h" />
+    <ClInclude Include="src\UI\Menu\MenuWidgets.h" />
+    <ClInclude Include="src\UI\Particles\SnowParticleSystem.h" />
+    <ClInclude Include="src\UI\Screens\LoaderScreen.h" />
+    <ClInclude Include="src\UI\Screens\MainMenuScreen.h" />
+    <ClInclude Include="src\UI\Screens\Screen.h" />
+    <ClInclude Include="src\UI\Theme\Theme.h" />
+    <ClInclude Include="src\Utilities\EmbeddedAssets.h" />
+    <ClInclude Include="src\Utilities\ImageDecoder.h" />
+    <ClInclude Include="src\Utilities\ShellUtils.h" />
+    <ClInclude Include="src\Window\BackgroundOverlay.h" />
+    <ClInclude Include="src\Window\Win32Window.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="core\luck\luck.asm" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+  </ImportGroup>
+</Project>

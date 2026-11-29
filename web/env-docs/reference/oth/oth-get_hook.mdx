@@ -1,0 +1,42 @@
+---
+title: "oth.get_hook"
+description: "Returns the hook installed on a function."
+---
+
+```lua
+oth.get_hook(target: function): function?
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="target" type="function" required>
+  The function whose hook is installed, restored, or queried.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="hook" type="function?">
+  The installed hook wrapper, or nil when target is not hooked.
+</ResponseField>
+
+Returns nil when target is not hooked. The returned function is Byte's wrapper around the hook passed to oth.hook, not necessarily the same object.
+
+---
+
+## Example
+
+```lua
+oth.hook(print, function(...) return oth.get_root_callback()(...) end)
+print(oth.get_hook(print))
+oth.unhook(print)
+```

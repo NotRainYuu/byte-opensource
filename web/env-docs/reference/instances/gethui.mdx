@@ -1,0 +1,45 @@
+---
+title: "gethui"
+description: "Returns a Folder named HiddenUI parented to CoreGui, for use as a UI parent."
+---
+
+```lua
+gethui(): Folder
+```
+
+---
+
+## Aliases
+
+- `gethiddenui`
+- `gethiddenuserinterface`
+- `get_hidden_gui`
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="parent" type="Folder">
+  The HiddenUI Folder under CoreGui, created on first use.
+</ResponseField>
+
+The folder is created on first use and reused while it stays parented; if it is removed from CoreGui, the next call creates a new one.
+
+**Related types:** [Instances types & behavior](/reference/instances/types).
+
+---
+
+## Example
+
+```lua
+local gui = Instance.new("ScreenGui")
+gui.Name = "ByteDocsExample"
+gui.Parent = gethui()
+task.delay(5, function() gui:Destroy() end)
+```

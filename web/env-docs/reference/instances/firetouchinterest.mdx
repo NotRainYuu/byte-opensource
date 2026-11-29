@@ -1,0 +1,53 @@
+---
+title: "firetouchinterest"
+description: "Calls the native touch-interest handler with two part primitives."
+---
+
+```lua
+firetouchinterest(a: BasePart, b: BasePart, toggle: boolean | number): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="a" type="BasePart" required>
+  The first Instance.
+</ParamField>
+
+<ParamField body="b" type="BasePart" required>
+  The second Instance.
+</ParamField>
+
+<ParamField body="toggle" type="boolean | number" required>
+  Touch state: 0 or false to begin, 1 or true to end, by the usual convention.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+Convention is 0 for begin, 1 for end. A boolean is converted first (true is 1, false is 0); numbers are forwarded without range validation. Invalid part primitives raise.
+
+**Related types:** [Instances types & behavior](/reference/instances/types).
+
+---
+
+## Example
+
+```lua
+local a, b = Instance.new("Part"), Instance.new("Part")
+a.Parent, b.Parent = workspace, workspace
+firetouchinterest(a, b, 0)
+firetouchinterest(a, b, 1)
+a:Destroy()
+b:Destroy()
+```

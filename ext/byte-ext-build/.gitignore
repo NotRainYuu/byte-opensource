@@ -1,0 +1,9 @@
+# Build + release staging — not under version control.
+build/
+release/
+Dependencies/
+*.pdb
+*.obj
+*.ilk
+*.exp
+*.lib

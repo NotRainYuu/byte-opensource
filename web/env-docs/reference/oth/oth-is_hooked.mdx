@@ -1,0 +1,40 @@
+---
+title: "oth.is_hooked"
+description: "Reports whether a function is currently hooked through oth.hook."
+---
+
+```lua
+oth.is_hooked(target: function): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="target" type="function" required>
+  The function whose hook is installed, restored, or queried.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="hooked" type="boolean">
+  Whether target currently has an oth hook.
+</ResponseField>
+
+Only reports hooks installed with oth.hook, not hookfunction.
+
+---
+
+## Example
+
+```lua
+print(oth.is_hooked(print))
+```

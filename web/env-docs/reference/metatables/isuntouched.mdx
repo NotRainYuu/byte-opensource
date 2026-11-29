@@ -1,0 +1,40 @@
+---
+title: "isuntouched"
+description: "Reads a table's native safeenv flag."
+---
+
+```lua
+isuntouched(value: table): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="value" type="table" required>
+  The table whose native safeenv flag is queried.
+</ParamField>
+
+---
+
+## Returns
+
+<ResponseField name="result" type="boolean">
+  Whether the queried condition holds.
+</ResponseField>
+
+Accepts a table only, unlike setuntouched.
+
+---
+
+## Example
+
+```lua
+print(isuntouched({}))
+```

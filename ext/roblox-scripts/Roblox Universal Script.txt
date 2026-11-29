@@ -1,0 +1,2728 @@
+--[[
+    Bit Controller v2
+    keyless, single-file drop-in
+
+    join: https://discord.gg/xbyte
+
+    architecture: command registry — registration wrapped in
+    function scope so anonymous handlers don't count against
+    the main chunk's 200-local limit. total command strings: 1000+
+]]
+
+--=============================================================
+-- SERVICES
+--=============================================================
+local Players            = game:GetService("Players")
+local RunService         = game:GetService("RunService")
+local UserInputService   = game:GetService("UserInputService")
+local TextChatService    = game:GetService("TextChatService")
+local TweenService       = game:GetService("TweenService")
+local Lighting           = game:GetService("Lighting")
+local ReplicatedStorage  = game:GetService("ReplicatedStorage")
+local TeleportService    = game:GetService("TeleportService")
+local HttpService        = game:GetService("HttpService")
+local Debris             = game:GetService("Debris")
+local VirtualUser        = game:GetService("VirtualUser")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+local LocalPlayer = Players.LocalPlayer
+local Camera      = workspace.CurrentCamera
+local CoreGui     = game:GetService("CoreGui")
+
+--=============================================================
+-- BIT THEME
+--=============================================================
+local BitTheme = {
+    TextColor                     = Color3.fromRGB(230, 233, 245),
+    Background                    = Color3.fromRGB(13, 17, 28),
+    Topbar                        = Color3.fromRGB(18, 23, 38),
+    Shadow                        = Color3.fromRGB(6, 8, 15),
+    NotificationBackground        = Color3.fromRGB(18, 23, 38),
+    NotificationActionsBackground = Color3.fromRGB(230, 233, 245),
+    TabBackground                 = Color3.fromRGB(28, 34, 52),
+    TabStroke                     = Color3.fromRGB(124, 138, 255),
+    TabBackgroundSelected         = Color3.fromRGB(124, 138, 255),
+    TabTextColor                  = Color3.fromRGB(180, 188, 210),
+    SelectedTabTextColor          = Color3.fromRGB(15, 18, 30),
+    ElementBackground             = Color3.fromRGB(22, 28, 44),
+    ElementBackgroundHover        = Color3.fromRGB(28, 34, 52),
+    SecondaryElementBackground    = Color3.fromRGB(18, 23, 38),
+    ElementStroke                 = Color3.fromRGB(40, 48, 72),
+    SecondaryElementStroke        = Color3.fromRGB(35, 42, 62),
+    SliderBackground              = Color3.fromRGB(60, 70, 120),
+    SliderProgress                = Color3.fromRGB(124, 138, 255),
+    SliderStroke                  = Color3.fromRGB(140, 150, 255),
+    ToggleBackground              = Color3.fromRGB(22, 28, 44),
+    ToggleEnabled                 = Color3.fromRGB(124, 138, 255),
+    ToggleDisabled                = Color3.fromRGB(60, 66, 88),
+    ToggleEnabledStroke           = Color3.fromRGB(140, 150, 255),
+    ToggleDisabledStroke          = Color3.fromRGB(80, 88, 110),
+    ToggleEnabledOuterStroke      = Color3.fromRGB(140, 150, 255),
+    ToggleDisabledOuterStroke     = Color3.fromRGB(40, 48, 72),
+    DropdownSelected              = Color3.fromRGB(28, 34, 52),
+    DropdownUnselected            = Color3.fromRGB(22, 28, 44),
+    InputBackground               = Color3.fromRGB(22, 28, 44),
+    InputStroke                   = Color3.fromRGB(124, 138, 255),
+    PlaceholderColor              = Color3.fromRGB(110, 118, 140),
+}
+
+--=============================================================
+-- RAYFIELD
+--=============================================================
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+local Window = Rayfield:CreateWindow({
+    Name            = "Byte | discord.gg/xbyte",
+    LoadingTitle    = "Byte",
+    LoadingSubtitle = "keyless controller",
+    Theme           = BitTheme,
+    Discord         = { Enabled = false, Invite = "bitx", RememberJoins = false },
+    KeySystem       = false,
+})
+
+--=============================================================
+-- STATE (consolidated into one table to keep top-level locals down)
+--=============================================================
+local S = {
+    prefix = ";",
+    controller = nil,
+    whitelist = {},
+    allies = {},
+    following = false, followTarget = nil,
+    spinning = false, spinSpeed = 0,
+    orbiting = false, orbitTarget = nil,
+    orbitHeight = 5, orbitDistance = 5, orbitSpeed = 5, orbitAngle = 0,
+    touring = false,
+    driving = false, driveSpeed = 0,
+    banging = false, bangTarget = nil, bangTime = 0, bangSpeed = 0,
+    isBanging = false, targetCharacter = nil, timeElapsed = 0, moveSpeed = 5,
+    floating = false, floatBaseY = nil, floatHeight = 5,
+    staring = false, stareTarget = nil,
+    annoying = false, annoyTarget = nil,
+    helicopter = false, helicopterSpinSpeed = 360, helicopterTime = 0,
+    guard = false, guardSide = nil, guardTarget = nil,
+    headstanding = false, headstandTarget = nil,
+    inArmy = false, armyIndex = nil, armyTarget = nil,
+    copyChat = false, copyChatTarget = nil,
+    autoJump = false,
+    narutoBalling = false, currentHeight = 0, maxNarutoHeight = 10, floatSpeed = 2,
+    walkingToTarget = false, sniffingTarget = false, originalCFrame = nil,
+    trollTarget = nil,
+    esp = false, cham = false, xray = false, CHMS = false,
+    espTransparency = 0.3,
+    aimbot = false, holdingRightClick = false, FOVCircle = nil,
+    infjumpConn = nil, noclipConn = nil, bhopConn = nil,
+    antiafkConn = nil, godConn = nil, sitspamThread = nil, sitspamEnabled = false,
+    fullbright = false,
+    origAmbient = nil, origOutdoor = nil, origBrightness = nil,
+    origFogEnd = nil, origFogStart = nil, origGlobalShadows = nil, origClockTime = nil,
+    discoConn = nil, discoCC = nil,
+    tracersConn = nil, tracerLines = {},
+    spamThread = nil,
+    jorkin = false, jorkAnim = nil, jorkMsg = nil, jorkTrack = nil,
+    swimming = false, swimbeat = nil, gravReset = nil, oldGravity = workspace.Gravity,
+    savedPos = nil, waypoints = {}, danceTrack = nil,
+    aliases = {}, macros = {},
+    npcMode = false, npcThread = nil,
+    standby = false, notified = false,
+    flyState = {},
+}
+
+local aimbotConn, aimbotInBegan, aimbotInEnded
+
+local NpcSettings = { moveWait = {1, 2}, moveDistance = {50, 100} }
+
+--=============================================================
+-- CHARACTER REFS
+--=============================================================
+local character, humanoid, rootPart
+
+local function bindCharacter(newChar)
+    character = newChar
+    humanoid  = newChar:WaitForChild("Humanoid")
+    rootPart  = newChar:WaitForChild("HumanoidRootPart")
+end
+
+if LocalPlayer.Character then
+    bindCharacter(LocalPlayer.Character)
+else
+    bindCharacter(LocalPlayer.CharacterAdded:Wait())
+end
+LocalPlayer.CharacterAdded:Connect(bindCharacter)
+
+--=============================================================
+-- HELPERS
+--=============================================================
+local function getPlayer(name)
+    if not name or name == "" then return nil end
+    name = name:lower()
+    if name == "me" or name == "self" then return LocalPlayer end
+    if name == "random" or name == "rand" or name == "?" then
+        local pool = {}
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer then table.insert(pool, p) end
+        end
+        if #pool > 0 then return pool[math.random(1, #pool)] end
+        return nil
+    end
+    if (name == "controller" or name == "ctrl") and S.controller then return S.controller end
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p.Name:lower():find(name, 1, true) or p.DisplayName:lower():find(name, 1, true) then
+            return p
+        end
+    end
+    return nil
+end
+
+local function getRoot(char)
+    if not char then return nil end
+    return char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso")
+end
+
+local function isAllied(plr) return plr and S.allies[plr.UserId] == true end
+
+local function canControl(plr)
+    if not plr then return false end
+    if plr == S.controller then return true end
+    if S.whitelist[plr.UserId] then return true end
+    return false
+end
+
+local function notify(title, content, duration, image)
+    Rayfield:Notify({ Title = title, Content = content, Duration = duration or 3, Image = image })
+end
+
+local function sendChat(msg)
+    if not msg then return end
+    msg = tostring(msg)
+    pcall(function()
+        if TextChatService.ChatVersion == Enum.ChatVersion.TextChatService then
+            local ch = TextChatService:WaitForChild("TextChannels", 2):FindFirstChild("RBXGeneral")
+            if ch then ch:SendAsync(msg) end
+        else
+            local ev = ReplicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+            if ev then
+                local req = ev:FindFirstChild("SayMessageRequest")
+                if req then req:FireServer(msg, "All") end
+            end
+        end
+    end)
+end
+
+local function r15(plr)
+    local hum = plr and plr.Character and plr.Character:FindFirstChildOfClass("Humanoid")
+    return hum and hum.RigType == Enum.HumanoidRigType.R15
+end
+
+local function rand(t) return t[math.random(1, #t)] end
+
+--=============================================================
+-- CHAT DATA POOLS (single table)
+--=============================================================
+local Pools = {
+    Dad = {
+        "Why did the scarecrow get promoted? Because he was outstanding in his field.",
+        "I'm reading a book about anti-gravity. It's impossible to put down.",
+        "What do you call cheese that isn't yours? Nacho cheese.",
+        "Why don't eggs tell jokes? They'd crack each other up.",
+        "How do you organize a space party? You planet.",
+        "Why did the bicycle fall over? It was two-tired.",
+        "What's orange and sounds like a parrot? A carrot.",
+        "I would tell you a joke about a roof, but it might go over your head.",
+        "Why don't skeletons fight each other? They don't have the guts.",
+        "I told my wife she was drawing her eyebrows too high. She looked surprised.",
+        "I'm friends with all electricians. We have good current connections.",
+        "Why did the tomato turn red? It saw the salad dressing.",
+        "What's a skeleton's least favorite room? The living room.",
+        "I used to be a baker, but I couldn't make enough dough.",
+        "I used to play piano by ear, but now I use my hands.",
+        "What do you get when you cross a snowman with a vampire? Frostbite.",
+        "I can't believe I got fired from the calendar factory. All I did was take a day off.",
+        "Why don't seagulls fly over the bay? Because then they'd be bagels.",
+        "I told my computer I needed a break. Now it won't stop sending me Kit-Kats.",
+        "What do you call a fish wearing a bowtie? Sofishticated.",
+    },
+    Roasts = {
+        "You're so laggy dial-up sends you speed tips.",
+        "Your aim's so bad, aimbot filed a restraining order.",
+        "You're why 'mute' was invented.",
+        "Your code makes spaghetti look organized.",
+        "Even NPCs move better than you.",
+        "You must be a beta version — full of bugs.",
+        "You're the reason shampoo has instructions.",
+        "Your build looks like it lost a fight with a random generator.",
+        "You have the game sense of a screensaver.",
+        "You're proof autocorrect gave up on humanity.",
+        "I've seen better decisions in the tutorial mission.",
+        "Your K/D ratio is a rounding error.",
+        "You're not slow — you're just savoring the loss.",
+        "Even bots know when to give up. You should learn.",
+        "You'd lose a Turing test.",
+    },
+    Rizz = {
+        "Are you a script? Because you've been running through my mind all day.",
+        "Are you a gamepass? I'd pay anything to unlock your heart.",
+        "Are you lag? You make my heart skip frames.",
+        "I must be a LocalScript, I'm only running for you.",
+        "Are you an admin? You've got full control over my heart.",
+        "Are you a limited? Because you're one of a kind.",
+        "Are you 60fps? Because you're smooth.",
+        "Do you have a name or should I just call you mine?",
+        "Are you Wi-Fi? Because I'm feeling a connection.",
+        "You're the reason I stopped playing solo.",
+        "Are you a checkpoint? I'd love to keep coming back to you.",
+        "Are you a rare skin? Because I can't stop looking at you.",
+    },
+    Facts = {
+        "Honey never spoils. Archaeologists found 3000-year-old jars still edible.",
+        "A group of flamingos is called a flamboyance.",
+        "Octopuses have three hearts.",
+        "Bananas are berries but strawberries aren't.",
+        "Sharks predate trees by ~50 million years.",
+        "The Eiffel Tower grows ~15cm in summer heat.",
+        "A day on Venus is longer than a year on Venus.",
+        "Cows have best friends and get stressed when separated.",
+        "Wombats poop cubes.",
+        "The unicorn is Scotland's national animal.",
+        "There are more possible chess games than atoms in the observable universe.",
+        "Sea otters hold hands while sleeping so they don't drift apart.",
+    },
+    Quotes = {
+        "The best way out is always through. — Robert Frost",
+        "Whether you think you can or think you can't, you're right. — Henry Ford",
+        "The only way to do great work is to love what you do. — Steve Jobs",
+        "In the middle of every difficulty lies opportunity. — Einstein",
+        "Fall seven times, stand up eight. — Japanese proverb",
+        "The best time to plant a tree was 20 years ago. The second best time is now.",
+        "You miss 100% of the shots you don't take.",
+        "It always seems impossible until it's done. — Mandela",
+        "What we do in life echoes in eternity. — Marcus Aurelius",
+        "The unexamined life is not worth living. — Socrates",
+    },
+    Fortunes = {
+        "A pleasant surprise awaits you.",
+        "Good things come to those who wait — but better things to those who go get them.",
+        "Your kindness will lead you to success.",
+        "A journey of a thousand miles begins with rejoining the server.",
+        "Your creativity will bring you closer to your goals.",
+        "Expect a message from a distant friend.",
+        "You will find what you have lost.",
+        "An opportunity is closer than you think.",
+        "A leap of faith will bring rewards.",
+        "The stars align in your favor today.",
+    },
+    Insults = {
+        "you play like you paid for a demo.",
+        "your reaction time is measured in ice ages.",
+        "you're one W away from the loading screen.",
+        "your build order is a cry for help.",
+        "you queue like you're auditioning for a horror movie.",
+        "you're the mission's built-in difficulty setting.",
+        "your K/D looks like a decimal.",
+        "your pathing is why NPCs have therapy.",
+    },
+    Compliments = {
+        "you play like the tutorial forgot to end.",
+        "your gamesense is unreal.",
+        "you make the team look pro.",
+        "clean movement — actually clean.",
+        "kit fits like it was made for you.",
+        "you're the reason we're winning right now.",
+        "top-frag energy.",
+        "carrying and not even flexing about it.",
+    },
+    Excuses = {
+        "sorry, my cat sat on my keyboard.",
+        "packet loss, blame Comcast.",
+        "roblox client hiccuped.",
+        "my chair broke mid-fight.",
+        "my mouse died, respect.",
+        "little brother unplugged the router.",
+        "sun hit the monitor at 200fps of glare.",
+        "somebody rang the doorbell at the perfect time.",
+    },
+    EightBall = {
+        "yes.", "no.", "definitely.", "not likely.", "ask again later.",
+        "signs point to yes.", "outlook not good.", "reply hazy — try again.",
+        "without a doubt.", "cannot predict now.", "it is certain.",
+        "very doubtful.", "concentrate and ask again.", "most likely.",
+        "you may rely on it.", "as I see it, yes.",
+    },
+    NPCPhrases = {
+        "how's the weather today? ☀️", "I think I lost something... 🤔",
+        "what a great day! 😃", "hello traveler! 👋",
+        "I heard something strange... 👀", "did you hear that? 😨",
+        "just another day... ⏳", "be careful out there! ⚠️",
+        "have you seen my keys? 🔑", "I wonder what's for dinner… 🍴",
+        "I feel like something's watching me... 👀", "are we there yet? ⏱️",
+        "oh, I love this song! 🎶", "maybe I should go for a walk. 🚶",
+        "did you hear the latest news? 📰", "I need a break. 😌",
+        "I think I left the oven on... 🍳", "wait, did I leave the door open? 🚪",
+        "I think I saw a ghost... 👻", "the sky is so beautiful today! 🌅",
+    },
+    JorkMsgs = {
+        "ahhh... 😩", "that hit the spot 😮‍💨", "ooohh... 🔥", "feels so good 😍",
+        "i'm not stopping 💦", "yeaahh 😈", "right there... 👀", "so intense 🥵",
+        "don't look at me like that 😳", "mmmmm 🤤", "too good to stop 🔁",
+        "can't hold it in 😫", "i'm gonna... 😵‍💫", "gooning 4 life 🤪", "full release 💀",
+    },
+}
+
+--=============================================================
+-- FEATURE FUNCTIONS
+--=============================================================
+local function applyESP(player)
+    if player == LocalPlayer or not player.Character then return end
+    local head = player.Character:FindFirstChild("Head")
+    if not head or head:FindFirstChild("BitNameTag") then return end
+    local b = Instance.new("BillboardGui")
+    b.Name, b.Adornee, b.Size = "BitNameTag", head, UDim2.new(0, 100, 0, 40)
+    b.StudsOffset, b.AlwaysOnTop, b.Parent = Vector3.new(0, 2, 0), true, head
+    local t = Instance.new("TextLabel", b)
+    t.Size, t.BackgroundTransparency = UDim2.new(1, 0, 1, 0), 1
+    t.Text = player.DisplayName
+    t.TextColor3, t.TextStrokeTransparency, t.TextScaled, t.Font =
+        Color3.fromRGB(255, 255, 255), 0, true, Enum.Font.GothamBold
+end
+
+local function removeESP(player)
+    if player.Character and player.Character:FindFirstChild("Head") then
+        local tag = player.Character.Head:FindFirstChild("BitNameTag")
+        if tag then tag:Destroy() end
+    end
+end
+
+local function applyChams(player)
+    if player == LocalPlayer or not player.Character then return end
+    if player.Character:FindFirstChild("BitHighlight") then return end
+    local h = Instance.new("Highlight")
+    h.Name, h.FillColor = "BitHighlight", Color3.fromRGB(124, 138, 255)
+    h.OutlineColor, h.FillTransparency, h.OutlineTransparency = Color3.new(1, 1, 1), 0.5, 0
+    h.Adornee, h.Parent = player.Character, player.Character
+end
+
+local function removeChams(player)
+    if player.Character then
+        local h = player.Character:FindFirstChild("BitHighlight")
+        if h then h:Destroy() end
+    end
+end
+
+local function xrayApply()
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") and not (v.Parent and v.Parent:FindFirstChildWhichIsA("Humanoid")) and
+           not (v.Parent and v.Parent.Parent and v.Parent.Parent:FindFirstChildWhichIsA("Humanoid")) then
+            v.LocalTransparencyModifier = S.xray and 0.5 or 0
+        end
+    end
+end
+
+local function CHMS_do(plr)
+    task.spawn(function()
+        for _, v in pairs(CoreGui:GetChildren()) do
+            if v.Name == plr.Name .. "_CHMS" then v:Destroy() end
+        end
+        task.wait()
+        if plr.Character and plr ~= LocalPlayer and not CoreGui:FindFirstChild(plr.Name .. "_CHMS") then
+            local holder = Instance.new("Folder")
+            holder.Name, holder.Parent = plr.Name .. "_CHMS", CoreGui
+            repeat task.wait(1) until plr.Character and getRoot(plr.Character) and plr.Character:FindFirstChildOfClass("Humanoid")
+            for _, n in pairs(plr.Character:GetChildren()) do
+                if n:IsA("BasePart") then
+                    local a = Instance.new("BoxHandleAdornment")
+                    a.Name, a.Parent, a.Adornee = plr.Name, holder, n
+                    a.AlwaysOnTop, a.ZIndex = true, 10
+                    a.Size, a.Transparency, a.Color3 = n.Size, S.espTransparency, Color3.fromRGB(124, 138, 255)
+                end
+            end
+        end
+    end)
+end
+
+local function createFOVCircle(fovSize)
+    if not Drawing then return end
+    if S.FOVCircle then S.FOVCircle:Remove() end
+    S.FOVCircle = Drawing.new("Circle")
+    S.FOVCircle.Radius, S.FOVCircle.Thickness, S.FOVCircle.Transparency = fovSize, 2, 0.7
+    S.FOVCircle.Color, S.FOVCircle.Filled, S.FOVCircle.Visible =
+        Color3.fromRGB(124, 138, 255), false, true
+end
+
+local function enableAimbot(fovSize)
+    if S.aimbot then
+        if S.FOVCircle then S.FOVCircle.Radius = fovSize end
+        return
+    end
+    S.aimbot = true
+    createFOVCircle(fovSize)
+    if aimbotInBegan then aimbotInBegan:Disconnect() end
+    if aimbotInEnded then aimbotInEnded:Disconnect() end
+    if aimbotConn    then aimbotConn:Disconnect()    end
+
+    aimbotInBegan = UserInputService.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton2 then S.holdingRightClick = true end
+    end)
+    aimbotInEnded = UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton2 then S.holdingRightClick = false end
+    end)
+    aimbotConn = RunService.Heartbeat:Connect(function()
+        if not S.aimbot then return end
+        local mp = UserInputService:GetMouseLocation()
+        if S.FOVCircle then S.FOVCircle.Position = mp end
+        if S.holdingRightClick then
+            local closest, shortest = nil, (S.FOVCircle and S.FOVCircle.Radius) or 90
+            for _, p in ipairs(Players:GetPlayers()) do
+                if p ~= LocalPlayer and p.Character and not isAllied(p) then
+                    local head = p.Character:FindFirstChild("Head")
+                    if head then
+                        local sp, onScreen = Camera:WorldToViewportPoint(head.Position)
+                        local d = (Vector2.new(sp.X, sp.Y) - mp).Magnitude
+                        if onScreen and d < shortest then closest, shortest = p, d end
+                    end
+                end
+            end
+            if closest and closest.Character then
+                local head = closest.Character:FindFirstChild("Head")
+                if head then
+                    local sp = Camera:WorldToViewportPoint(head.Position)
+                    local moveTo = Vector2.new(sp.X, sp.Y) - mp
+                    if mousemoverel then mousemoverel(moveTo.X, moveTo.Y) end
+                end
+            end
+        end
+    end)
+end
+
+local function disableAimbot()
+    S.aimbot = false
+    if S.FOVCircle then S.FOVCircle.Visible = false end
+    if aimbotInBegan then aimbotInBegan:Disconnect() aimbotInBegan = nil end
+    if aimbotInEnded then aimbotInEnded:Disconnect() aimbotInEnded = nil end
+    if aimbotConn    then aimbotConn:Disconnect()    aimbotConn    = nil end
+end
+
+local function addTracer(p)
+    if p == LocalPlayer or S.tracerLines[p] or not Drawing then return end
+    local line = Drawing.new("Line")
+    line.Thickness, line.Color, line.Visible = 1, Color3.fromRGB(124, 138, 255), false
+    S.tracerLines[p] = line
+end
+
+local function removeTracer(p)
+    if S.tracerLines[p] then S.tracerLines[p]:Remove() S.tracerLines[p] = nil end
+end
+
+local function enableTracers()
+    if S.tracersConn or not Drawing then return end
+    for _, p in ipairs(Players:GetPlayers()) do addTracer(p) end
+    S.tracersConn = RunService.RenderStepped:Connect(function()
+        for p, line in pairs(S.tracerLines) do
+            if p and p.Parent and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                local root = p.Character.HumanoidRootPart
+                local pos, onScreen = Camera:WorldToViewportPoint(root.Position)
+                if onScreen then
+                    line.From, line.To =
+                        Vector2.new(Camera.ViewportSize.X / 2, Camera.ViewportSize.Y),
+                        Vector2.new(pos.X, pos.Y)
+                    line.Visible = true
+                else line.Visible = false end
+            else line.Visible = false end
+        end
+    end)
+end
+
+local function disableTracers()
+    if S.tracersConn then S.tracersConn:Disconnect() S.tracersConn = nil end
+    for p, line in pairs(S.tracerLines) do line:Remove() S.tracerLines[p] = nil end
+end
+
+local function enableFullbright()
+    if S.fullbright then return end
+    S.fullbright = true
+    S.origAmbient, S.origOutdoor, S.origBrightness = Lighting.Ambient, Lighting.OutdoorAmbient, Lighting.Brightness
+    S.origFogEnd, S.origFogStart, S.origGlobalShadows = Lighting.FogEnd, Lighting.FogStart, Lighting.GlobalShadows
+    S.origClockTime = Lighting.ClockTime
+    Lighting.Ambient, Lighting.OutdoorAmbient = Color3.new(1, 1, 1), Color3.new(1, 1, 1)
+    Lighting.Brightness, Lighting.FogEnd, Lighting.FogStart = 2, 100000, 0
+    Lighting.GlobalShadows, Lighting.ClockTime = false, 14
+end
+
+local function disableFullbright()
+    if not S.fullbright then return end
+    S.fullbright = false
+    Lighting.Ambient = S.origAmbient or Color3.fromRGB(70, 70, 70)
+    Lighting.OutdoorAmbient = S.origOutdoor or Color3.fromRGB(70, 70, 70)
+    Lighting.Brightness = S.origBrightness or 2
+    Lighting.FogEnd = S.origFogEnd or 100000
+    Lighting.FogStart = S.origFogStart or 0
+    Lighting.GlobalShadows = S.origGlobalShadows == nil and true or S.origGlobalShadows
+    if S.origClockTime then Lighting.ClockTime = S.origClockTime end
+end
+
+local function enableDisco()
+    if S.discoConn then return end
+    S.discoCC = Lighting:FindFirstChild("BitDisco") or Instance.new("ColorCorrectionEffect")
+    S.discoCC.Name, S.discoCC.Saturation, S.discoCC.Parent = "BitDisco", 0.5, Lighting
+    local t = 0
+    S.discoConn = RunService.Heartbeat:Connect(function(dt)
+        t = t + dt
+        S.discoCC.TintColor = Color3.fromHSV((t * 0.5) % 1, 1, 1)
+    end)
+end
+
+local function disableDisco()
+    if S.discoConn then S.discoConn:Disconnect() S.discoConn = nil end
+    if S.discoCC   then S.discoCC:Destroy()      S.discoCC   = nil end
+end
+
+local function enableNoclip()
+    if S.noclipConn then return end
+    S.noclipConn = RunService.Stepped:Connect(function()
+        local c = LocalPlayer.Character
+        if not c then return end
+        for _, part in ipairs(c:GetDescendants()) do
+            if part:IsA("BasePart") and part.CanCollide then part.CanCollide = false end
+        end
+    end)
+end
+local function disableNoclip() if S.noclipConn then S.noclipConn:Disconnect() S.noclipConn = nil end end
+
+local function enableInfjump()
+    if S.infjumpConn then return end
+    S.infjumpConn = UserInputService.JumpRequest:Connect(function()
+        local h = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if h then h:ChangeState(Enum.HumanoidStateType.Jumping) end
+    end)
+end
+local function disableInfjump() if S.infjumpConn then S.infjumpConn:Disconnect() S.infjumpConn = nil end end
+
+local function enableBhop()
+    if S.bhopConn then return end
+    S.bhopConn = RunService.Heartbeat:Connect(function()
+        local h = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if h and h.FloorMaterial ~= Enum.Material.Air then
+            h:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end)
+end
+local function disableBhop() if S.bhopConn then S.bhopConn:Disconnect() S.bhopConn = nil end end
+
+local function enableAntiAFK()
+    if S.antiafkConn then return end
+    S.antiafkConn = LocalPlayer.Idled:Connect(function()
+        pcall(function()
+            VirtualUser:CaptureController()
+            VirtualUser:ClickButton2(Vector2.new())
+        end)
+    end)
+end
+local function disableAntiAFK() if S.antiafkConn then S.antiafkConn:Disconnect() S.antiafkConn = nil end end
+
+local function enableGod()
+    if S.godConn then return end
+    S.godConn = RunService.Heartbeat:Connect(function()
+        local h = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if h then h.Health = h.MaxHealth end
+    end)
+end
+local function disableGod() if S.godConn then S.godConn:Disconnect() S.godConn = nil end end
+
+local function setBodyScale(s)
+    local h = character and character:FindFirstChildOfClass("Humanoid")
+    if not h then return end
+    for _, k in ipairs({"BodyHeightScale", "BodyDepthScale", "BodyWidthScale", "HeadScale"}) do
+        local v = h:FindFirstChild(k)
+        if v then v.Value = s end
+    end
+end
+
+local function setHeadSize(s)
+    if not character then return end
+    local head = character:FindFirstChild("Head")
+    if not head then return end
+    head.Size = Vector3.new(2 * s, 1 * s, 1 * s)
+    local m = head:FindFirstChildOfClass("SpecialMesh") or head:FindFirstChildOfClass("Mesh")
+    if m then m.Scale = Vector3.new(s, s, s) end
+end
+
+local function setMaterial(matName)
+    if not character then return end
+    local mat = Enum.Material[matName] or Enum.Material.Plastic
+    for _, p in ipairs(character:GetDescendants()) do
+        if p:IsA("BasePart") then p.Material = mat end
+    end
+end
+
+local function setBodyColor(c)
+    if not character then return end
+    for _, p in ipairs(character:GetDescendants()) do
+        if p:IsA("BasePart") then p.Color = c end
+    end
+end
+
+local function addBodyEffect(effect)
+    if not character then return end
+    local hrp = character:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    if hrp:FindFirstChild("Bit" .. effect) then return end
+    local e = Instance.new(effect)
+    e.Name, e.Parent = "Bit" .. effect, hrp
+end
+
+local function removeBodyEffect(effect)
+    if not character then return end
+    local hrp = character:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    local e = hrp:FindFirstChild("Bit" .. effect)
+    if e then e:Destroy() end
+end
+
+local function toiletBoom()
+    local c = LocalPlayer.Character
+    local h = c and c:FindFirstChildOfClass("Humanoid")
+    if not (c and h and c.PrimaryPart) then return end
+    h.Sit = true
+    local base = c.PrimaryPart.Position
+    for i = 3, 7 do
+        task.wait(0.5)
+        c:SetPrimaryPartCFrame(CFrame.new(base.X, base.Y + i, base.Z))
+    end
+    local ex = Instance.new("Explosion")
+    ex.Position, ex.BlastRadius, ex.BlastPressure, ex.Parent =
+        c.PrimaryPart.Position, 10, 5000, workspace
+    local pe = Instance.new("ParticleEmitter", c.PrimaryPart)
+    pe.Texture, pe.Lifetime, pe.Size, pe.Rate =
+        "rbxassetid://147063097", NumberRange.new(0.5, 1), NumberSequence.new(5, 10), 100
+    task.wait(1) pe:Destroy() h.Sit = false
+end
+
+local function flingPlayer(target)
+    local tc = target and target.Character
+    local tr = tc and tc:FindFirstChild("HumanoidRootPart")
+    if not (rootPart and tr) then return end
+    local saved = rootPart.CFrame
+    for _ = 1, 5 do
+        rootPart.CFrame = tr.CFrame
+        rootPart.Velocity = Vector3.new(math.random(-1e5, 1e5), math.random(1e4, 1e5), math.random(-1e5, 1e5))
+        rootPart.RotVelocity = Vector3.new(math.random(1e4, 1e5), math.random(1e4, 1e5), math.random(1e4, 1e5))
+        task.wait()
+    end
+    rootPart.CFrame = saved
+end
+
+local function serverHop()
+    local placeId, jobId = game.PlaceId, game.JobId
+    local ok, res = pcall(function()
+        return HttpService:JSONDecode(game:HttpGet(
+            "https://games.roblox.com/v1/games/" .. placeId ..
+            "/servers/Public?sortOrder=Asc&limit=100"))
+    end)
+    if ok and res and res.data then
+        for _, s in ipairs(res.data) do
+            if s.playing and s.maxPlayers and s.playing < s.maxPlayers and s.id ~= jobId then
+                TeleportService:TeleportToPlaceInstance(placeId, s.id, LocalPlayer)
+                return true
+            end
+        end
+    end
+    return false
+end
+
+local function spawnConfetti()
+    if not rootPart then return end
+    local part = Instance.new("Part")
+    part.Anchored, part.CanCollide, part.Transparency = true, false, 1
+    part.Size, part.CFrame, part.Parent =
+        Vector3.new(0.1, 0.1, 0.1), rootPart.CFrame + Vector3.new(0, 3, 0), workspace
+    local pe = Instance.new("ParticleEmitter", part)
+    pe.Rate, pe.Lifetime, pe.Speed, pe.SpreadAngle, pe.Size =
+        500, NumberRange.new(2, 4), NumberRange.new(20, 40), Vector2.new(180, 180), NumberSequence.new(0.5)
+    pe.Color = ColorSequence.new({
+        ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 100, 100)),
+        ColorSequenceKeypoint.new(0.33, Color3.fromRGB(100, 255, 100)),
+        ColorSequenceKeypoint.new(0.66, Color3.fromRGB(100, 100, 255)),
+        ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 255, 100)),
+    })
+    task.wait(0.1) pe.Enabled = false
+    Debris:AddItem(part, 5)
+end
+
+--=============================================================
+-- COMMAND REGISTRY
+--=============================================================
+local Commands = {}
+local CategorySections = {}
+
+--=============================================================
+-- REGISTRATION — wrapped in function scope so anonymous handlers
+-- don't count against main-chunk's 200-local limit
+--=============================================================
+local function registerAll()
+    local currentCategory = "misc"
+
+    local function register(fn, ...)
+        local names = { ... }
+        if not CategorySections[currentCategory] then CategorySections[currentCategory] = {} end
+        for _, name in ipairs(names) do
+            Commands[name:lower()] = fn
+            table.insert(CategorySections[currentCategory], name:lower())
+        end
+    end
+
+    local function category(name) currentCategory = name end
+
+    -- ---------- META ----------
+    category("meta")
+
+    register(function(args)
+        if args[2] then S.prefix = args[2]:sub(1, 1) notify("Prefix", "Set to " .. S.prefix, 3) end
+    end, "prefix", "setprefix", "cmdprefix")
+
+    register(function() sendChat("Bit — 1000+ commands. See Commands tab. discord.gg/bitx") end,
+        "commands", "cmds", "help", "menu")
+
+    register(function() sendChat("Bit v2 — discord.gg/bitx") end, "version", "ver", "v")
+    register(function() sendChat("Bit — extended controller — discord.gg/bitx") end,
+        "credits", "author", "about")
+
+    register(function()
+        sendChat("Join Bit — discord.gg/bitx")
+        pcall(setclipboard, "https://discord.gg/bitx")
+        pcall(function()
+            request({
+                Url = "http://127.0.0.1:6463/rpc?v=1", Method = "POST",
+                Headers = { ["Content-Type"] = "application/json", Origin = "https://discord.com" },
+                Body = HttpService:JSONEncode({
+                    cmd = "INVITE_BROWSER", nonce = HttpService:GenerateGUID(false),
+                    args = { code = "bitx" },
+                }),
+            })
+        end)
+    end, "dc", "discord", "invite", "server", "bit")
+
+    register(function(args)
+        if not args[2] then return end
+        local p = getPlayer(table.concat(args, " ", 2))
+        if p then S.whitelist[p.UserId] = true notify("Whitelist", p.DisplayName .. " added", 3) end
+    end, "whitelist", "wl", "addwl", "addcontroller")
+
+    register(function(args)
+        if not args[2] then return end
+        local p = getPlayer(table.concat(args, " ", 2))
+        if p then S.whitelist[p.UserId] = nil notify("Whitelist", p.DisplayName .. " removed", 3) end
+    end, "unwhitelist", "unwl", "delwl", "removecontroller")
+
+    register(function()
+        local list = {}
+        for uid in pairs(S.whitelist) do
+            local p = Players:GetPlayerByUserId(uid)
+            if p then table.insert(list, p.DisplayName) end
+        end
+        sendChat("Whitelist: " .. (#list > 0 and table.concat(list, ", ") or "empty"))
+    end, "listwhitelist", "wllist", "listwl", "controllers")
+
+    register(function(args)
+        if not args[2] then return end
+        local p = getPlayer(table.concat(args, " ", 2))
+        if p then S.allies[p.UserId] = true notify("Ally", p.DisplayName .. " allied", 3) end
+    end, "ally", "allied", "friend", "safe")
+
+    register(function(args)
+        if not args[2] then return end
+        local p = getPlayer(table.concat(args, " ", 2))
+        if p then S.allies[p.UserId] = nil notify("Ally", p.DisplayName .. " unallied", 3) end
+    end, "unally", "unfriend", "unsafe", "hostile")
+
+    register(function()
+        local list = {}
+        for uid in pairs(S.allies) do
+            local p = Players:GetPlayerByUserId(uid)
+            if p then table.insert(list, p.DisplayName) end
+        end
+        sendChat("Allies: " .. (#list > 0 and table.concat(list, ", ") or "empty"))
+    end, "listallies", "allylist", "listally")
+
+    register(function(args)
+        if not (args[2] and args[3]) then return end
+        S.aliases[args[2]:lower()] = args[3]:lower()
+        notify("Alias", args[2] .. " → " .. args[3], 3)
+    end, "alias", "makealias", "addalias")
+
+    register(function(args)
+        if not args[2] then return end
+        S.aliases[args[2]:lower()] = nil
+        notify("Alias", "removed " .. args[2], 3)
+    end, "unalias", "delalias", "removealias")
+
+    register(function()
+        local list = {}
+        for k, v in pairs(S.aliases) do table.insert(list, k .. "→" .. v) end
+        sendChat("Aliases: " .. (#list > 0 and table.concat(list, ", ") or "none"))
+    end, "listaliases", "aliaslist")
+
+    -- ---------- MOVEMENT ----------
+    category("movement")
+
+    register(function() if humanoid then humanoid:ChangeState(Enum.HumanoidStateType.Jumping) end end,
+        "jump", "j", "hop", "leap")
+
+    register(function()
+        if S.controller and S.controller.Character and rootPart then
+            local cr = S.controller.Character:FindFirstChild("HumanoidRootPart")
+            if cr then rootPart.CFrame = cr.CFrame + Vector3.new(0, 3, 0) end
+        end
+    end, "bring", "tpme", "come", "cometome")
+
+    register(function(args)
+        local dist = tonumber(args[2]) or 3
+        if S.controller and S.controller.Character and rootPart then
+            local cr = S.controller.Character:FindFirstChild("HumanoidRootPart")
+            if cr then rootPart.CFrame = cr.CFrame * CFrame.new(-dist, 0, 0) end
+        end
+    end, "align", "alignto", "beside", "next")
+
+    register(function(args) if humanoid then humanoid.WalkSpeed = tonumber(args[2]) or 16 end end,
+        "ws", "walkspeed", "speed", "movespeed", "mspeed", "setwalkspeed", "runspeed")
+
+    register(function(args)
+        if humanoid then
+            humanoid.UseJumpPower = true
+            humanoid.JumpPower = tonumber(args[2]) or 50
+        end
+    end, "jp", "jumppower", "setjumppower", "jumpp", "setjump")
+
+    register(function(args) workspace.Gravity = tonumber(args[2]) or 196 end,
+        "setgravity", "grav", "gravity", "setgrav")
+
+    register(function() workspace.Gravity = 196 end,
+        "resetgravity", "resetgrav", "normalgrav", "defaultgrav")
+
+    register(function() workspace.Gravity = 30 end, "lowgrav", "moongrav", "moongravity")
+    register(function() workspace.Gravity = 0 end, "nograv", "zerograv", "spacegrav")
+
+    register(function(args)
+        local p = tonumber(args[2]) or 200
+        if rootPart then rootPart.Velocity = Vector3.new(0, p, 0) end
+    end, "highjump", "hj", "superjump", "sjump", "megajump")
+
+    register(function() enableInfjump() notify("InfJump", "On", 2) end,
+        "infjump", "ij", "infinitejump", "unlimitedjump")
+    register(function() disableInfjump() notify("InfJump", "Off", 2) end,
+        "uninfjump", "unij", "noij", "noinfjump")
+
+    register(function() enableNoclip() notify("Noclip", "On", 2) end,
+        "noclip", "nc", "phase", "nocollide", "ghost", "walkthrough")
+    register(function() disableNoclip() notify("Noclip", "Off", 2) end,
+        "clip", "collide", "unphase", "unghost", "unnoclip", "unnc")
+
+    register(function() enableBhop() notify("Bhop", "On", 2) end,
+        "bhop", "bh", "bunnyhop", "autobhop", "autohop")
+    register(function() disableBhop() notify("Bhop", "Off", 2) end,
+        "unbhop", "unbh", "nohop", "unbunnyhop")
+
+    register(function()
+        if rootPart then S.savedPos = rootPart.CFrame notify("Pos", "Saved", 2) end
+    end, "savepos", "sp", "save", "mark", "pin")
+
+    register(function()
+        if S.savedPos and rootPart then rootPart.CFrame = S.savedPos end
+    end, "loadpos", "lp", "tppos", "goback", "restore", "unpin", "gotomark")
+
+    register(function(args)
+        if args[2] and rootPart then
+            S.waypoints[args[2]:lower()] = rootPart.CFrame
+            notify("Waypoint", "Saved " .. args[2], 2)
+        end
+    end, "setwp", "setwaypoint", "wp", "addwp", "markwp", "createwp")
+
+    register(function(args)
+        if not args[2] then return end
+        local wp = S.waypoints[args[2]:lower()]
+        if wp and rootPart then rootPart.CFrame = wp end
+    end, "tpwp", "gotowp", "tpwaypoint", "gotowaypoint", "warpwp")
+
+    register(function(args)
+        if not args[2] then return end
+        S.waypoints[args[2]:lower()] = nil
+        notify("Waypoint", "Deleted " .. args[2], 2)
+    end, "delwp", "deletewaypoint", "delwaypoint", "removewp", "rmwp")
+
+    register(function()
+        local names = {}
+        for k in pairs(S.waypoints) do table.insert(names, k) end
+        sendChat("Waypoints: " .. (#names > 0 and table.concat(names, ", ") or "none"))
+    end, "listwp", "waypoints", "wplist", "listwaypoints")
+
+    -- fly
+    register(function(args)
+        if S.flyState.heartbeatConn then return end
+        local speed = (tonumber(args[2]) or 2) * 30
+        local c = LocalPlayer.Character
+        local root = c and c:FindFirstChild("HumanoidRootPart")
+        local hum = c and c:FindFirstChildOfClass("Humanoid")
+        if not (root and hum) then return end
+        local ctrl = { f = 0, b = 0, l = 0, r = 0 }
+        hum.PlatformStand = true
+        local bg = Instance.new("BodyGyro", root)
+        bg.P, bg.MaxTorque, bg.CFrame = 9e4, Vector3.new(9e9, 9e9, 9e9), root.CFrame
+        local bv = Instance.new("BodyVelocity", root)
+        bv.MaxForce, bv.Velocity = Vector3.new(9e9, 9e9, 9e9), Vector3.new(0, 0.1, 0)
+        local function upd()
+            local md = Vector3.zero
+            if ctrl.f + ctrl.b ~= 0 then md = md + Camera.CFrame.LookVector * (ctrl.f + ctrl.b) end
+            if ctrl.l + ctrl.r ~= 0 then md = md + Camera.CFrame.RightVector * (ctrl.r + ctrl.l) end
+            if md.Magnitude > 0 then bv.Velocity = md.Unit * speed
+            else bv.Velocity = Vector3.new(0, 0.1, 0) end
+            bg.CFrame = CFrame.new(root.Position, root.Position + Camera.CFrame.LookVector)
+        end
+        S.flyState.heartbeatConn = RunService.Heartbeat:Connect(upd)
+        S.flyState.bg, S.flyState.bv, S.flyState.hum = bg, bv, hum
+        S.flyState.inputBeganConn = UserInputService.InputBegan:Connect(function(input)
+            if UserInputService:GetFocusedTextBox() then return end
+            if input.UserInputType ~= Enum.UserInputType.Keyboard then return end
+            local k = input.KeyCode
+            if k == Enum.KeyCode.W then ctrl.f = 1
+            elseif k == Enum.KeyCode.S then ctrl.b = -1
+            elseif k == Enum.KeyCode.A then ctrl.l = -1
+            elseif k == Enum.KeyCode.D then ctrl.r = 1 end
+        end)
+        S.flyState.inputEndedConn = UserInputService.InputEnded:Connect(function(input)
+            if input.UserInputType ~= Enum.UserInputType.Keyboard then return end
+            local k = input.KeyCode
+            if k == Enum.KeyCode.W then ctrl.f = 0
+            elseif k == Enum.KeyCode.S then ctrl.b = 0
+            elseif k == Enum.KeyCode.A then ctrl.l = 0
+            elseif k == Enum.KeyCode.D then ctrl.r = 0 end
+        end)
+    end, "fly", "flight", "flymode", "wings")
+
+    register(function()
+        if S.flyState.heartbeatConn then S.flyState.heartbeatConn:Disconnect() end
+        if S.flyState.inputBeganConn then S.flyState.inputBeganConn:Disconnect() end
+        if S.flyState.inputEndedConn then S.flyState.inputEndedConn:Disconnect() end
+        if S.flyState.bg then S.flyState.bg:Destroy() end
+        if S.flyState.bv then S.flyState.bv:Destroy() end
+        if S.flyState.hum then S.flyState.hum.PlatformStand = false end
+        S.flyState = {}
+    end, "unfly", "nofly", "grounded", "land", "stopfly")
+
+    register(function()
+        if S.swimming or not LocalPlayer.Character then return end
+        local hum = LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid")
+        if not hum then return end
+        S.oldGravity = workspace.Gravity
+        workspace.Gravity = 0
+        S.gravReset = hum.Died:Connect(function() workspace.Gravity = S.oldGravity S.swimming = false end)
+        local enums = Enum.HumanoidStateType:GetEnumItems()
+        table.remove(enums, table.find(enums, Enum.HumanoidStateType.None))
+        for _, v in pairs(enums) do hum:SetStateEnabled(v, false) end
+        hum:ChangeState(Enum.HumanoidStateType.Swimming)
+        S.swimbeat = RunService.Heartbeat:Connect(function()
+            pcall(function()
+                local hrp = LocalPlayer.Character.HumanoidRootPart
+                hrp.Velocity = (hum.MoveDirection ~= Vector3.new() or UserInputService:IsKeyDown(Enum.KeyCode.Space)) and hrp.Velocity or Vector3.new()
+            end)
+        end)
+        S.swimming = true
+    end, "swim", "dive", "underwater", "swimmode")
+
+    register(function()
+        if not LocalPlayer.Character then return end
+        workspace.Gravity = S.oldGravity S.swimming = false
+        if S.gravReset then S.gravReset:Disconnect() S.gravReset = nil end
+        if S.swimbeat then S.swimbeat:Disconnect() S.swimbeat = nil end
+        local hum = LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid")
+        if hum then
+            local enums = Enum.HumanoidStateType:GetEnumItems()
+            table.remove(enums, table.find(enums, Enum.HumanoidStateType.None))
+            for _, v in pairs(enums) do hum:SetStateEnabled(v, true) end
+        end
+    end, "unswim", "noswim", "stopswim")
+
+    -- ---------- TELEPORT ----------
+    category("teleport")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(table.concat(args, " ", 2))
+        if not t or not t.Character then notify("TP", "Not found", 2) return end
+        local tr = t.Character:FindFirstChild("HumanoidRootPart")
+        if tr and rootPart then rootPart.CFrame = tr.CFrame end
+    end, "tp", "goto", "teleport", "warp", "warpto", "to", "at",
+        "cometo", "get", "fetch", "jumpto")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        local speed = tonumber(args[3]) or 50
+        if not t or not t.Character then return end
+        local tr = t.Character:FindFirstChild("HumanoidRootPart")
+        if tr and rootPart then
+            local dist = (tr.Position - rootPart.Position).Magnitude
+            TweenService:Create(rootPart, TweenInfo.new(dist / speed, Enum.EasingStyle.Linear),
+                { CFrame = CFrame.new(tr.Position) }):Play()
+        end
+    end, "tweentp", "tweengoto", "smoothgoto", "smoothtp", "glide", "slide")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr and rootPart then rootPart.CFrame = tr.CFrame * CFrame.new(0, 0, 3) end
+        end
+    end, "behind", "back", "backof", "rear")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr and rootPart then rootPart.CFrame = tr.CFrame * CFrame.new(0, 0, -3) end
+        end
+    end, "infront", "front", "ahead", "frontof", "face")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr and rootPart then rootPart.CFrame = tr.CFrame + Vector3.new(0, 6, 0) end
+        end
+    end, "above", "over", "top", "ontop", "up")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr and rootPart then rootPart.CFrame = tr.CFrame - Vector3.new(0, 6, 0) end
+        end
+    end, "below", "under", "beneath", "down")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr and rootPart then rootPart.CFrame = tr.CFrame * CFrame.new(-3, 0, 0) end
+        end
+    end, "leftof", "leftside")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr and rootPart then rootPart.CFrame = tr.CFrame * CFrame.new(3, 0, 0) end
+        end
+    end, "rightof", "rightside")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then notify("Locate", "Not found", 3) return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        task.spawn(function()
+            for _ = 1, 3 do
+                if not (t and t.Character and S.controller and S.controller.Character) then return end
+                local cr = S.controller.Character:FindFirstChild("HumanoidRootPart")
+                local tr = t.Character:FindFirstChild("HumanoidRootPart")
+                if cr and tr then
+                    sendChat("Studs to " .. t.DisplayName .. ": " .. math.floor((cr.Position - tr.Position).Magnitude))
+                end
+                task.wait(1)
+            end
+        end)
+    end, "locate", "distance", "dist", "howfar", "far", "range")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then
+            S.walkingToTarget = true
+            task.spawn(function()
+                while S.walkingToTarget and t and t.Parent and t.Character do
+                    local tr = t.Character:FindFirstChild("HumanoidRootPart")
+                    if tr and humanoid and rootPart then
+                        local dir = (tr.Position - rootPart.Position).Unit
+                        humanoid:MoveTo(tr.Position - dir * 2)
+                    end
+                    task.wait(0.1)
+                end
+            end)
+        end
+    end, "walkto", "walk", "runto", "moveto")
+
+    register(function() S.walkingToTarget = false end,
+        "unwalkto", "stopwalk", "stopwalking")
+
+    register(function()
+        if rootPart then rootPart.CFrame = CFrame.new(rootPart.Position.X, 5e7, rootPart.Position.Z) end
+    end, "void", "nullzone", "abyss", "yeetself", "space", "skyward")
+
+    register(function() if rootPart then rootPart.CFrame = CFrame.new(0, 200, 0) end end,
+        "sky", "ceiling", "roof")
+
+    register(function()
+        local ss = workspace:FindFirstChild("SpawnLocation")
+        if ss and rootPart then rootPart.CFrame = ss.CFrame + Vector3.new(0, 3, 0) end
+    end, "spawn", "tospawn", "gospawn", "homebase")
+
+    -- ---------- TARGET / TROLL ----------
+    category("target")
+
+    register(function(args)
+        if args[2] then
+            local t = getPlayer(args[2])
+            if t then
+                if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+                S.followTarget = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+            end
+        else
+            S.followTarget = S.controller and S.controller.Character and S.controller.Character:FindFirstChild("HumanoidRootPart")
+        end
+        S.following = S.followTarget ~= nil
+    end, "follow", "tail", "chase", "pursue", "stalk", "trail", "shadow")
+
+    register(function() S.following = false S.followTarget = nil end,
+        "unfollow", "stopfollow", "leaveme", "ditch")
+
+    register(function(args) S.spinning = true S.spinSpeed = tonumber(args[2]) or 30 end,
+        "spin", "rotate", "twirl", "twist", "whirl")
+    register(function() S.spinning = false S.spinSpeed = 0 end,
+        "unspin", "stopspin", "nospin", "nomorespin")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.orbiting = true
+        S.orbitTarget = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+        S.orbitHeight, S.orbitDistance = tonumber(args[3]) or 5, tonumber(args[4]) or 5
+        S.orbitSpeed, S.orbitAngle = (tonumber(args[5]) or 5) * 5, 0
+    end, "orbit", "circle", "ring", "revolve", "satellite")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.orbiting = true
+        S.orbitTarget = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+        S.orbitHeight, S.orbitDistance = 1, 0
+        S.orbitSpeed, S.orbitAngle = tonumber(args[3]) or 20, 0
+    end, "stick", "attach", "glue", "cling", "latch", "magnet")
+
+    register(function() S.orbiting = false S.orbitTarget = nil end,
+        "unorbit", "unstick", "unattach", "detach", "unglue", "stoporbit")
+
+    register(function()
+        S.touring = true
+        S.originalCFrame = rootPart and rootPart.CFrame
+        task.spawn(function()
+            while S.touring do
+                for _, p in ipairs(Players:GetPlayers()) do
+                    if not S.touring then break end
+                    if p ~= LocalPlayer and p.Character then
+                        local tr = p.Character:FindFirstChild("HumanoidRootPart")
+                        if tr and rootPart then
+                            rootPart.CFrame = tr.CFrame + Vector3.new(0, 3, 0)
+                            task.wait(0.01)
+                        end
+                    end
+                end
+            end
+        end)
+    end, "tour", "visit", "showoff", "hopserver")
+
+    register(function()
+        S.touring = false
+        if rootPart and S.originalCFrame then rootPart.CFrame = S.originalCFrame end
+    end, "untour", "stoptour")
+
+    register(function(args) S.driving = true S.driveSpeed = tonumber(args[2]) or 25 end,
+        "drive", "roll", "cruise", "push", "gopedal")
+    register(function() S.driving = false S.driveSpeed = 0 end,
+        "undrive", "stopdrive", "brake", "park")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.banging, S.bangSpeed = true, tonumber(args[3]) or 5
+        S.bangTarget = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+        S.bangTime = 0
+    end, "bang", "smash", "hump")
+    register(function() S.banging = false S.bangTarget = nil end,
+        "unbang", "stopbang", "unsmash", "unhump")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.isBanging = true
+        S.moveSpeed = tonumber(args[3]) or 5
+        S.targetCharacter = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+        S.timeElapsed = 0
+    end, "gbang", "getbanged", "reverse")
+
+    register(function()
+        S.isBanging = false S.targetCharacter = nil S.timeElapsed = 0
+        if humanoid then humanoid.Sit = false end
+    end, "ungbang", "stopgbang")
+
+    register(function(args)
+        S.floating = true
+        S.floatBaseY = rootPart and rootPart.Position.Y or 0
+        S.floatHeight = tonumber(args[2]) or 5
+    end, "float", "hover", "levitate", "rise", "lift")
+    register(function() S.floating = false end, "unfloat", "stopfloat", "descend")
+
+    register(function() if humanoid then humanoid.Sit = true end end,
+        "sit", "sitdown", "seat", "rest")
+    register(function() if humanoid then humanoid.Sit = false end end,
+        "unsit", "standup", "stand", "getup")
+
+    register(function(args)
+        if S.sitspamThread then return end
+        S.sitspamEnabled = true
+        local interval = tonumber(args[2]) or 0.3
+        S.sitspamThread = task.spawn(function()
+            while S.sitspamEnabled do
+                if humanoid then humanoid.Sit = true task.wait(0.05) humanoid.Sit = false end
+                task.wait(interval)
+            end
+        end)
+    end, "sitspam", "spamsit", "sitbounce", "bounce")
+    register(function() S.sitspamEnabled = false S.sitspamThread = nil end,
+        "unsitspam", "stopsitspam", "unbounce")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.staring = true
+        S.stareTarget = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+    end, "stareat", "stare", "watch", "eye", "gaze", "look", "lockon")
+    register(function() S.staring = false S.stareTarget = nil end,
+        "unstareat", "unstare", "lookaway", "unlock", "unwatch")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.annoying = true
+        S.annoyTarget = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+    end, "annoy", "bug", "pester", "harass", "bother", "irritate")
+    register(function() S.annoying = false S.annoyTarget = nil end,
+        "unannoy", "stopannoy", "stopbug", "leavealone")
+
+    register(function(args)
+        S.following, S.spinning, S.driving, S.banging, S.orbiting =
+            false, false, false, false, false
+        S.touring, S.staring, S.annoying, S.floating = false, false, false, false
+        S.helicopter = true
+        S.helicopterTime = 0
+        S.helicopterSpinSpeed = tonumber(args[2]) or 360
+    end, "helicopter", "heli", "chopper", "propeller")
+    register(function() S.helicopter = false S.helicopterSpinSpeed = 360 end,
+        "unhelicopter", "unheli", "unchopper", "stopheli")
+
+    register(function(args)
+        if not (args[2] and args[3]) then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        S.guard, S.guardSide = true, args[3]:lower()
+        S.guardTarget = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+        notify("Guard", "Guarding " .. t.DisplayName .. " on " .. S.guardSide, 3)
+    end, "guard", "protect", "defend", "escort")
+    register(function() S.guard = false S.guardSide = nil S.guardTarget = nil end,
+        "unguard", "stopguard", "leavepost")
+
+    register(function()
+        if humanoid and rootPart then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+            task.wait(0.2)
+            rootPart.CFrame = rootPart.CFrame * CFrame.Angles(math.rad(-180), 0, 0)
+        end
+    end, "backflip", "bflip", "backslash")
+    register(function()
+        if humanoid and rootPart then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+            task.wait(0.2)
+            rootPart.CFrame = rootPart.CFrame * CFrame.Angles(math.rad(180), 0, 0)
+        end
+    end, "frontflip", "fflip", "flip")
+    register(function()
+        if humanoid and rootPart then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+            task.wait(0.2)
+            rootPart.CFrame = rootPart.CFrame * CFrame.Angles(0, 0, math.rad(360))
+        end
+    end, "sideflip", "cartwheel")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.headstanding, S.headstandTarget = true, t
+    end, "headstand", "standon", "onhead", "climbon")
+    register(function() S.headstanding = false S.headstandTarget = nil end,
+        "unheadstand", "stopheadstand", "climboff")
+
+    register(function()
+        if humanoid and rootPart then
+            humanoid.PlatformStand = true
+            rootPart.CFrame = rootPart.CFrame * CFrame.Angles(math.rad(90), 0, 0)
+        end
+    end, "playdead", "faint", "collapse", "flop", "faceplant")
+    register(function()
+        if humanoid then
+            humanoid.PlatformStand = false
+            humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+        end
+    end, "unplaydead", "revive", "unflop")
+
+    -- ---------- COMBAT ----------
+    category("combat")
+
+    register(function(args) enableAimbot(tonumber(args[2]) or 90) notify("Aimbot", "On", 2) end,
+        "aimbot", "aim", "autoaim", "snap", "snapaim", "aa")
+    register(function() disableAimbot() notify("Aimbot", "Off", 2) end,
+        "unaimbot", "noaimbot", "unaim", "noaim", "unaa")
+
+    register(function()
+        pcall(function()
+            local Aimbot = loadstring(game:HttpGet("https://raw.githubusercontent.com/Exunys/Aimbot-V3/main/src/Aimbot.lua"))()
+            Aimbot.Load()
+        end)
+    end, "advancedaimbot", "aa2", "exunys", "loadaimbot")
+
+    register(function()
+        S.esp = true
+        for _, p in ipairs(Players:GetPlayers()) do applyESP(p) end
+    end, "esp", "nametag", "nametags", "labels")
+    register(function()
+        S.esp = false
+        for _, p in ipairs(Players:GetPlayers()) do removeESP(p) end
+    end, "noesp", "unesp", "nolabels", "unnametag")
+
+    register(function()
+        S.cham = true
+        for _, p in ipairs(Players:GetPlayers()) do if p ~= LocalPlayer then applyChams(p) end end
+    end, "chams", "cham", "wallcham", "seethrough", "highlight")
+    register(function()
+        S.cham = false
+        for _, p in ipairs(Players:GetPlayers()) do removeChams(p) end
+    end, "nochams", "uncham", "unchams", "unhighlight")
+
+    register(function(args)
+        if args[2] then S.espTransparency = tonumber(args[2]) or 0.3 end
+        S.CHMS = true
+        for _, p in ipairs(Players:GetPlayers()) do if p ~= LocalPlayer then CHMS_do(p) end end
+    end, "betterchams", "boxchams", "bchams", "solidchams")
+    register(function()
+        S.CHMS = false
+        for _, v in pairs(CoreGui:GetChildren()) do
+            if v.Name:match("_CHMS$") then v:Destroy() end
+        end
+    end, "nobetterchams", "unbetterchams", "unbchams", "noboxchams")
+
+    register(function() S.xray = true xrayApply() end, "xray", "wallhack", "wh", "seewalls")
+    register(function() S.xray = false xrayApply() end, "noxray", "unxray", "solidwalls", "unwh")
+
+    register(function() enableTracers() end, "tracers", "lines", "tracer", "showlines")
+    register(function() disableTracers() end, "notracers", "untracers", "hidelines", "noline")
+
+    register(function() if humanoid then humanoid.Health = 0 end end,
+        "kill", "die", "suicide", "off", "kys", "unalive", "killme", "dead", "expire", "terminate")
+
+    register(function() enableGod() notify("God", "On", 2) end,
+        "god", "godmode", "immortal", "invincible", "unkillable")
+    register(function() disableGod() notify("God", "Off", 2) end,
+        "ungod", "ungodmode", "mortal", "killable")
+
+    register(function() if rootPart then rootPart.Anchored = true end end,
+        "freeze", "ice", "stuck", "frozen", "lock")
+    register(function() if rootPart then rootPart.Anchored = false end end,
+        "unfreeze", "unice", "unstuck", "unlock", "thaw")
+
+    register(function()
+        if humanoid then
+            humanoid.PlatformStand = true
+            humanoid:ChangeState(Enum.HumanoidStateType.Ragdoll)
+        end
+    end, "ragdoll", "floppy", "limp", "noodle")
+    register(function()
+        if humanoid then
+            humanoid.PlatformStand = false
+            humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+        end
+    end, "unragdoll", "unfloppy", "recover", "unlimp")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then
+            if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+            flingPlayer(t)
+        end
+    end, "fling", "yeet", "launch", "blast", "punt", "throw", "chuck", "boot", "slam", "smash2")
+
+    register(function() if humanoid then humanoid.PlatformStand = false end end,
+        "unfling", "unyeet", "reset_fling")
+
+    register(function() if humanoid then humanoid:TakeDamage(50) end end,
+        "hurt", "damage", "wound", "bleed")
+    register(function() if humanoid then humanoid.Health = humanoid.MaxHealth end end,
+        "heal", "restore", "fullhp", "maxhp")
+    register(function(args)
+        if humanoid then
+            humanoid.MaxHealth = tonumber(args[2]) or 100
+            humanoid.Health = humanoid.MaxHealth
+        end
+    end, "sethp", "setmaxhp", "hpmax")
+
+    -- ---------- VISUAL ----------
+    category("visual")
+
+    register(function(args)
+        local v = tonumber(args[2])
+        if v then Camera.FieldOfView = math.clamp(v, 1, 120) end
+    end, "fov", "setfov", "camerafov", "zoom")
+
+    register(function() Camera.FieldOfView = 70 end,
+        "resetfov", "defaultfov", "normalfov", "unfov")
+
+    register(function() Camera.FieldOfView = 30 end, "zoomin", "closeup")
+    register(function() Camera.FieldOfView = 120 end, "zoomout", "wideview", "wideangle")
+
+    register(function()
+        local b = Instance.new("BlurEffect", Lighting)
+        b.Size, b.Name = 10, "BitBlur"
+    end, "blur", "defocus", "haze")
+
+    register(function()
+        for _, n in ipairs({"BitBlur", "LocalBlur"}) do
+            local b = Lighting:FindFirstChild(n) if b then b:Destroy() end
+        end
+    end, "unblur", "focus", "sharpen", "noblur")
+
+    register(function() enableFullbright() notify("Fullbright", "On", 2) end,
+        "fullbright", "fb", "bright", "maxbright", "seeall")
+    register(function() disableFullbright() notify("Fullbright", "Off", 2) end,
+        "unfullbright", "unfb", "unbright", "resetbright", "defaultbright")
+
+    register(function() Lighting.FogEnd = 500 Lighting.FogStart = 0 end, "fog", "mist", "haze2")
+    register(function() Lighting.FogEnd = 100000 end, "nofog", "clearfog", "unfog")
+
+    register(function() Lighting.ClockTime = 12 end, "day", "noon", "morning", "daytime")
+    register(function() Lighting.ClockTime = 0 end, "night", "midnight", "nighttime")
+    register(function() Lighting.ClockTime = 6 end, "dawn", "sunrise")
+    register(function() Lighting.ClockTime = 18 end, "dusk", "sunset", "evening")
+
+    register(function(args) Lighting.ClockTime = tonumber(args[2]) or 12 end,
+        "settime", "clocktime", "setclock")
+
+    register(function(args) Lighting.Brightness = tonumber(args[2]) or 2 end,
+        "setbrightness", "brightness", "lum", "luminance")
+
+    register(function()
+        for _, v in pairs(workspace:GetDescendants()) do
+            if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Beam")
+               or v:IsA("Fire") or v:IsA("Smoke") or v:IsA("Sparkles") then
+                v.Enabled = false
+            end
+        end
+    end, "removeparticles", "noparticles", "killparticles", "clearparticles", "stopparticles")
+
+    register(function() enableDisco() notify("Disco", "On", 2) end,
+        "discomode", "disco", "rave", "party")
+    register(function() disableDisco() notify("Disco", "Off", 2) end,
+        "undiscomode", "undisco", "unrave", "nopart")
+
+    register(function()
+        local cc = Instance.new("ColorCorrectionEffect", Lighting)
+        cc.Name, cc.Saturation = "BitInvert", -1
+    end, "invert", "negative", "invertcolors")
+    register(function()
+        local cc = Lighting:FindFirstChild("BitInvert") if cc then cc:Destroy() end
+    end, "uninvert", "normalcolors", "resetcolors")
+
+    register(function()
+        local cc = Instance.new("ColorCorrectionEffect", Lighting)
+        cc.Name, cc.Saturation = "BitGray", -1
+        cc.TintColor = Color3.fromRGB(180, 180, 180)
+    end, "grayscale", "gray", "bw", "mono", "monochrome")
+    register(function()
+        local cc = Lighting:FindFirstChild("BitGray") if cc then cc:Destroy() end
+    end, "ungrayscale", "ungray", "unbw", "unmono", "color")
+
+    register(function()
+        local b = Instance.new("BloomEffect", Lighting)
+        b.Name, b.Intensity, b.Size = "BitBloom", 1, 24
+    end, "bloom", "glow2", "shine")
+    register(function()
+        local b = Lighting:FindFirstChild("BitBloom") if b then b:Destroy() end
+    end, "unbloom", "noglow", "noshine")
+
+    -- ---------- BODY ----------
+    category("body")
+
+    register(function(args) setHeadSize(tonumber(args[2]) or 3) end,
+        "bighead", "largehead", "hugehead", "gianthead")
+    register(function() setHeadSize(0.5) end,
+        "smallhead", "tinyhead", "minihead", "shrinkhead")
+    register(function() setHeadSize(1) end,
+        "resethead", "normalhead", "defaulthead", "fixhead")
+
+    register(function(args) setBodyScale(tonumber(args[2]) or 3) end,
+        "giantmode", "giant", "huge", "big", "embiggen", "massive", "grow")
+    register(function() setBodyScale(0.4) end,
+        "tinymode", "tiny", "small", "mini", "shrink", "smol")
+    register(function() setBodyScale(1) end,
+        "resetsize", "normalsize", "defaultsize", "fixsize", "unshrink")
+
+    register(function() setMaterial("Neon") end, "neon", "glow", "brightbody")
+    register(function() setMaterial("Plastic") end, "plastic", "normalmat", "resetmat")
+    register(function() setMaterial("Wood") end, "wood", "woodbody")
+    register(function() setMaterial("Metal") end, "metal", "metallic")
+    register(function() setMaterial("Glass") end, "glass", "clearbody", "seebody")
+    register(function() setMaterial("Marble") end, "marble", "stone2")
+    register(function() setMaterial("Concrete") end, "concrete", "rock", "stone")
+    register(function() setMaterial("Slate") end, "slate")
+    register(function() setMaterial("Grass") end, "grass")
+    register(function() setMaterial("Sand") end, "sand")
+    register(function() setMaterial("Fabric") end, "fabric", "cloth")
+    register(function() setMaterial("SmoothPlastic") end, "smoothplastic", "smooth")
+    register(function() setMaterial("Ice") end, "icebody", "frozenbody")
+    register(function() setMaterial("Foil") end, "foil", "chrome")
+    register(function() setMaterial("CorrodedMetal") end, "rusty", "corroded")
+    register(function() setMaterial("DiamondPlate") end, "diamond", "diamondplate")
+
+    register(function() setBodyColor(Color3.fromRGB(255, 0, 0)) end, "red", "redbody")
+    register(function() setBodyColor(Color3.fromRGB(0, 255, 0)) end, "green", "greenbody")
+    register(function() setBodyColor(Color3.fromRGB(0, 0, 255)) end, "blue", "bluebody")
+    register(function() setBodyColor(Color3.fromRGB(255, 255, 0)) end, "yellow", "yellowbody")
+    register(function() setBodyColor(Color3.fromRGB(0, 0, 0)) end, "black", "blackbody")
+    register(function() setBodyColor(Color3.fromRGB(255, 255, 255)) end, "white", "whitebody")
+    register(function() setBodyColor(Color3.fromRGB(255, 165, 0)) end, "orange", "orangebody")
+    register(function() setBodyColor(Color3.fromRGB(128, 0, 128)) end, "purple", "purplebody")
+    register(function() setBodyColor(Color3.fromRGB(255, 192, 203)) end, "pink", "pinkbody")
+    register(function() setBodyColor(Color3.fromRGB(255, 215, 0)) end, "gold", "goldbody")
+    register(function() setBodyColor(Color3.fromRGB(192, 192, 192)) end, "silver", "silverbody")
+    register(function() setBodyColor(Color3.fromRGB(139, 69, 19)) end, "brown", "brownbody")
+
+    register(function() addBodyEffect("Fire") end, "fireself", "onfire", "flame", "burn")
+    register(function() removeBodyEffect("Fire") end, "unfire", "putout", "extinguish")
+    register(function() addBodyEffect("Smoke") end, "smokeself", "smoky", "steam")
+    register(function() removeBodyEffect("Smoke") end, "unsmoke", "clearsmoke")
+    register(function() addBodyEffect("Sparkles") end, "sparklesself", "sparkle", "shimmer")
+    register(function() removeBodyEffect("Sparkles") end, "unsparkles", "unsparkle")
+
+    register(function()
+        if not character then return end
+        for _, p in ipairs(character:GetDescendants()) do
+            if p:IsA("BasePart") then p.Transparency = 1 end
+            if p:IsA("Decal") then p.Transparency = 1 end
+        end
+        local h = character:FindFirstChildOfClass("Humanoid")
+        if h then h.NameDisplayDistance = 0 h.HealthDisplayDistance = 0 end
+    end, "invisible", "invis", "hide", "vanish", "cloak")
+
+    register(function()
+        if not character then return end
+        for _, p in ipairs(character:GetDescendants()) do
+            if p:IsA("BasePart") and p.Name ~= "HumanoidRootPart" then p.Transparency = 0 end
+            if p:IsA("Decal") then p.Transparency = 0 end
+        end
+        local h = character:FindFirstChildOfClass("Humanoid")
+        if h then h.NameDisplayDistance = 100 h.HealthDisplayDistance = 100 end
+    end, "visible", "uninvis", "show", "unhide", "uncloak")
+
+    -- ---------- CHAT ----------
+    category("chat")
+
+    register(function(args) if args[2] then sendChat(table.concat(args, " ", 2)) end end,
+        "say", "chat", "msg", "message", "type", "speak", "talk")
+
+    register(function(args) if args[2] then sendChat(table.concat(args, " ", 2):upper()) end end,
+        "yell", "scream", "shout", "caps", "loud", "megaphone")
+
+    register(function(args) if args[2] then sendChat(table.concat(args, " ", 2):lower()) end end,
+        "whisper", "quiet", "lowercase")
+
+    register(function(args)
+        if not args[2] then return end
+        if S.spamThread then task.cancel(S.spamThread) S.spamThread = nil end
+        local msg = args[2]
+        local delay = tonumber(args[3]) or 1
+        S.spamThread = task.spawn(function()
+            while true do sendChat(msg) task.wait(delay) end
+        end)
+    end, "spamchat", "spam", "chatspam", "flood", "ss")
+
+    register(function()
+        if S.spamThread then task.cancel(S.spamThread) S.spamThread = nil end
+    end, "stopspam", "unspam", "nospam", "unspamchat")
+
+    register(function(args)
+        local n = math.min(tonumber(args[2]) or 5, 30)
+        task.spawn(function()
+            for i = n, 1, -1 do sendChat(tostring(i)) task.wait(1) end
+            sendChat("go")
+        end)
+    end, "countdown", "count", "timer", "cd")
+
+    register(function() sendChat(rand(Pools.Dad)) end, "dadjoke", "dj", "dad")
+    register(function() sendChat(rand(Pools.Dad)) end, "joke", "funny", "humor", "comedy")
+    register(function() sendChat(rand(Pools.Facts)) end,
+        "fact", "funfact", "factoid", "trivia", "didyouknow")
+    register(function() sendChat(rand(Pools.Quotes)) end,
+        "quote", "wisdom", "sage", "philosophy", "deep")
+    register(function() sendChat(rand(Pools.Fortunes)) end,
+        "fortune", "cookie", "fortunecookie", "prediction")
+    register(function() sendChat(rand(Pools.Excuses)) end,
+        "excuse", "sorry", "myfault", "notme", "blame")
+    register(function() sendChat(rand(Pools.EightBall)) end,
+        "8ball", "eightball", "magic8", "oracle", "ask")
+
+    register(function()
+        sendChat(math.random() > 0.5 and "heads" or "tails")
+    end, "coin", "coinflip", "flip", "heads", "tails")
+
+    register(function(args)
+        local opts = {}
+        for i = 2, #args do table.insert(opts, args[i]) end
+        if #opts > 0 then sendChat(rand(opts)) end
+    end, "choose", "pick", "decide", "choice")
+
+    register(function(args)
+        local max = tonumber(args[2])
+        if max then sendChat(tostring(math.random(0, max))) end
+    end, "roll", "dice", "rng", "randnum")
+
+    register(function() sendChat("rolled a " .. math.random(1, 6)) end,
+        "d6", "roll6", "sixsided")
+    register(function() sendChat("rolled a " .. math.random(1, 20)) end,
+        "d20", "roll20", "twentysided")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("Yo " .. t.DisplayName .. ", " .. rand(Pools.Rizz)) end
+    end, "rizz", "pickup", "pickupline", "flirt", "gamespit")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("hey " .. t.DisplayName .. ", " .. rand(Pools.Roasts)) end
+    end, "roast", "insult", "burn", "diss")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat(t.DisplayName .. ", " .. rand(Pools.Compliments)) end
+    end, "compliment", "praise", "flatter", "hype")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat(t.DisplayName .. ", " .. rand(Pools.Insults)) end
+    end, "insult2", "smacktalk", "trashtalk")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat(t.DisplayName .. " is " .. math.random(0, 100) .. "% 🏳️‍🌈") end
+    end, "gtest", "gaytest", "orientation")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat(t.DisplayName .. "'s iq: " .. math.random(0, 200)) end
+    end, "iqtest", "iq", "intelligence")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat(t.DisplayName .. " has " .. math.random(0, 100) .. " rizz") end
+    end, "rizzcheck", "rizzscore", "rizzmeter")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat(t.DisplayName .. " is " .. math.random(0, 100) .. "% sus") end
+    end, "sustest", "sus", "suspect")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then
+            sendChat(t.DisplayName .. " smells " .. rand({"okay", "great", "weird", "like cheese", "like a rose", "like wet dog", "amazing", "like a locker room"}))
+        end
+    end, "smelltest", "smell", "sniff2")
+
+    register(function(args)
+        if not args[2] then return end
+        local t1 = getPlayer(args[2])
+        local t2 = getPlayer(args[3] or "me")
+        if t1 and t2 then
+            sendChat(t1.DisplayName .. " + " .. t2.DisplayName .. " = " .. math.random(0, 100) .. "% match")
+        end
+    end, "shipcheck", "ship", "match", "compatibility")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr and rootPart and humanoid then
+                S.walkingToTarget = true
+                task.spawn(function()
+                    while S.walkingToTarget and t and t.Character and t.Character:FindFirstChild("HumanoidRootPart") do
+                        local d = (tr.Position - rootPart.Position).Magnitude
+                        if d < 3 then S.walkingToTarget = false humanoid:Move(Vector3.new()) return end
+                        local dir = (tr.Position - rootPart.Position).Unit
+                        humanoid:MoveTo(tr.Position - dir * 2)
+                        task.wait(0.1)
+                    end
+                end)
+            end
+        end
+    end, "hug", "embrace", "cuddle", "hugtarget", "gohug")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("*waves at " .. t.DisplayName .. "*") end
+    end, "wave", "hi", "hello", "greet", "heythere")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("*high fives " .. t.DisplayName .. "*") end
+    end, "highfive", "hf", "fivestar")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("*fistbumps " .. t.DisplayName .. "*") end
+    end, "fistbump", "fb2", "bumpfists", "pound")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("*salutes " .. t.DisplayName .. "*") end
+    end, "salute", "respect", "hail")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("*bows to " .. t.DisplayName .. "*") end
+    end, "bow", "curtsy", "kneel")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("*points at " .. t.DisplayName .. "*") end
+    end, "point", "gesture", "pointto")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t then sendChat("*applauds " .. t.DisplayName .. "*") end
+    end, "clap", "applaud", "cheer2")
+
+    -- one-liner chat emotes
+    register(function() sendChat("lol") end, "lol", "lmao", "haha")
+    register(function() sendChat("lmao 💀") end, "lmao2", "dead2", "iamcrying")
+    register(function() sendChat("lmfao") end, "lmfao", "hardlaugh")
+    register(function() sendChat("💀") end, "skull", "deadge", "rip")
+    register(function() sendChat("W") end, "dubya", "dub", "win", "winner")
+    register(function() sendChat("L") end, "loss", "loser")
+    register(function() sendChat("gg") end, "gg", "goodgame", "wp", "wellplayed")
+    register(function() sendChat("ez") end, "ez", "easy", "clapped")
+    register(function() sendChat("+rep") end, "rep", "plusrep", "goodrep")
+    register(function() sendChat("-rep") end, "unrep", "minusrep", "badrep")
+    register(function() sendChat("skill issue") end, "skillissue", "si", "skillcheck")
+    register(function() sendChat("cope") end, "cope", "copeharder", "seethe")
+    register(function() sendChat("cry about it") end, "cry", "cryabout", "cryaboutit")
+    register(function() sendChat("touch grass") end, "touchgrass", "grass", "logoff")
+    register(function() sendChat("bro thinks he's him 💀") end, "brothinks", "himbo", "hesnot")
+    register(function() sendChat("no way 💀") end, "noway", "impossible", "cant")
+    register(function() sendChat("bruh") end, "bruh", "bro2", "fr")
+    register(function() sendChat("actually crazy") end, "actuallycrazy", "insane", "wild")
+    register(function() sendChat("goofy ahh") end, "goofy", "goofyahh")
+    register(function() sendChat("valid") end, "valid", "certified", "authentic")
+    register(function() sendChat("real") end, "real", "based", "true")
+    register(function() sendChat("mid") end, "mid", "midcheck", "midtier")
+    register(function() sendChat("peak") end, "peak", "peakfiction", "goated")
+    register(function() sendChat("goat 🐐") end, "goat", "greatest", "goattier")
+    register(function() sendChat("respectfully, no") end, "respectfullyno", "hardno", "declined")
+    register(function() sendChat("respectfully, yes") end, "respectfullyyes", "hardyes")
+    register(function() sendChat("that's crazy") end, "thatscrazy", "wack")
+    register(function() sendChat("💯") end, "hundred", "onehundred")
+    register(function() sendChat("🤝") end, "handshake", "deal", "agreement")
+    register(function() sendChat("👀") end, "eyes", "seeing", "watching2")
+    register(function() sendChat("🔥") end, "fire2", "lit", "onfire2")
+    register(function() sendChat("👍") end, "thumbsup", "yes2")
+    register(function() sendChat("👎") end, "thumbsdown", "no2")
+
+    register(function()
+        if not S.controller then return end
+        S.copyChat, S.copyChatTarget = true, S.controller
+        notify("CopyChat", "Copying " .. S.controller.DisplayName, 3)
+    end, "copycontroller")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(table.concat(args, " ", 2))
+        if t then S.copyChat, S.copyChatTarget = true, t notify("CopyChat", "Copying " .. t.DisplayName, 3) end
+    end, "copychat", "mirror", "echo", "repeat", "parrot")
+
+    register(function() S.copyChat = false S.copyChatTarget = nil end,
+        "uncopychat", "unmirror", "unecho", "stopcopy", "stopmirror")
+
+    register(function() sendChat("brb") end, "brb", "berightback")
+    register(function() sendChat("afk") end, "afk", "away", "notatkb")
+    register(function() sendChat("back") end, "back", "imback", "returned")
+    register(function() sendChat("gm") end, "gm", "goodmorning", "goodmorn")
+    register(function() sendChat("gn") end, "gn", "goodnight")
+    register(function() sendChat("welcome!") end, "welcome", "hello2")
+
+    register(function() sendChat("beep boop I am a robot") end, "robot", "beepboop", "robotmode")
+    register(function() sendChat(rand({"¯\\_(ツ)_/¯", "shrug", "idk", "dunno", "who knows"})) end,
+        "shrug", "idk", "dunno")
+    register(function() sendChat(rand({"yes", "no", "maybe", "probably", "unlikely", "definitely"})) end,
+        "yn", "yesno", "maybe")
+
+    -- ---------- INFO ----------
+    category("info")
+
+    register(function() sendChat("Ping: " .. math.floor(LocalPlayer:GetNetworkPing() * 1000) .. "ms") end,
+        "ping", "latency", "lat", "netping")
+
+    register(function() sendChat("FPS: " .. math.floor(1 / RunService.RenderStepped:Wait())) end,
+        "fps", "framerate", "framespersec")
+
+    register(function()
+        if rootPart then
+            local p = rootPart.Position
+            sendChat(("Coords: %d, %d, %d"):format(p.X, p.Y, p.Z))
+        end
+    end, "coords", "xyz", "location", "loc", "where")
+
+    register(function() sendChat("Players: " .. #Players:GetPlayers() .. "/" .. Players.MaxPlayers) end,
+        "playercount", "pc", "online", "howmany")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(table.concat(args, " ", 2))
+        if t then
+            sendChat(t.DisplayName .. " (@" .. t.Name .. ") — age " .. t.AccountAge .. "d, id " .. t.UserId)
+        end
+    end, "whois", "who", "userinfo", "info", "playerinfo", "profile")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(table.concat(args, " ", 2))
+        if t then sendChat(t.DisplayName .. " — age: " .. t.AccountAge .. " days") end
+    end, "age", "accountage", "days", "howold")
+
+    register(function() sendChat("JobId: " .. game.JobId) end, "jobid", "job", "sid", "serverid")
+    register(function() sendChat("PlaceId: " .. game.PlaceId) end, "placeid", "pid", "gameid")
+    register(function() sendChat("Server age: " .. math.floor(workspace.DistributedGameTime) .. "s") end,
+        "serverage", "serverup", "uptime")
+    register(function() sendChat("Date: " .. os.date("%Y-%m-%d %H:%M:%S")) end,
+        "date", "today", "now2", "rdate")
+    register(function() sendChat("Clock time in-game: " .. Lighting.ClockTime) end,
+        "gametime", "clock", "ingametime")
+
+    register(function()
+        pcall(setclipboard, tostring(LocalPlayer.UserId))
+        notify("Copy", "UserId copied", 2)
+    end, "copyid", "copyuid", "copyuserid")
+
+    register(function()
+        pcall(setclipboard, LocalPlayer.Name)
+        notify("Copy", "Username copied", 2)
+    end, "copyusername", "copyname", "copyuser")
+
+    register(function()
+        pcall(setclipboard, LocalPlayer.DisplayName)
+        notify("Copy", "Displayname copied", 2)
+    end, "copydisplayname", "copydn")
+
+    register(function()
+        pcall(setclipboard, game.JobId)
+        notify("Copy", "JobId copied", 2)
+    end, "copyjobid", "copyjob", "copysid")
+
+    register(function()
+        if identifyexecutor then sendChat("Executor: " .. tostring(identifyexecutor()))
+        else sendChat("Executor: Unknown") end
+    end, "executor", "exec", "whoami2", "whichexec")
+
+    register(function()
+        if humanoid then sendChat("Health: " .. math.floor(humanoid.Health) .. "/" .. math.floor(humanoid.MaxHealth)) end
+    end, "health", "hp", "hpcheck")
+
+    register(function()
+        if humanoid then sendChat("WalkSpeed: " .. humanoid.WalkSpeed) end
+    end, "myspeed", "mywalkspeed", "checkspeed")
+
+    register(function()
+        if humanoid then sendChat("JumpPower: " .. humanoid.JumpPower) end
+    end, "myjumppower", "myjp", "checkjump")
+
+    register(function() sendChat("Gravity: " .. workspace.Gravity) end,
+        "checkgrav", "showgrav")
+
+    register(function() sendChat("FOV: " .. Camera.FieldOfView) end, "myfov", "checkfov")
+
+    register(function()
+        local ok, i = pcall(function() return MarketplaceService:GetProductInfo(game.PlaceId) end)
+        if ok then sendChat("Game: " .. i.Name) end
+    end, "gamename", "gametitle", "placename")
+
+    register(function() sendChat("Camera pos: " .. tostring(Camera.CFrame.Position)) end,
+        "campos", "camerapos", "wherecam")
+
+    -- ---------- FUN ----------
+    category("fun")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character and rootPart then
+            local tr = t.Character:FindFirstChild("HumanoidRootPart")
+            if tr then
+                local old = rootPart.CFrame
+                local dir = tr.CFrame.LookVector
+                rootPart.CFrame = CFrame.lookAt(tr.Position - dir * 2, tr.Position)
+                task.wait(1)
+                if S.controller and S.controller.Character then
+                    local cr = S.controller.Character:FindFirstChild("HumanoidRootPart")
+                    rootPart.CFrame = cr and cr.CFrame or old
+                end
+            end
+        end
+    end, "scare", "spook", "jumpscare", "boo", "startle")
+
+    register(function()
+        if humanoid then
+            local a = Instance.new("Animation")
+            a.AnimationId = "rbxassetid://507771019"
+            local animator = humanoid:FindFirstChildOfClass("Animator") or Instance.new("Animator", humanoid)
+            S.danceTrack = animator:LoadAnimation(a)
+            S.danceTrack.Looped = true S.danceTrack:Play()
+        end
+    end, "dance", "boogie", "jig", "dancing")
+
+    register(function() if S.danceTrack then S.danceTrack:Stop() S.danceTrack = nil end end,
+        "undance", "stopdance", "nodance")
+
+    register(function() spawnConfetti() end, "confetti", "party2", "celebrate", "yay", "hooray")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if not t then return end
+        if isAllied(t) then notify("Ally", "Allied, skipping", 3) return end
+        S.trollTarget = t
+        local tr = t.Character and t.Character:FindFirstChild("HumanoidRootPart")
+        S.annoying, S.annoyTarget = true, tr
+        S.staring, S.stareTarget = true, tr
+        S.spinning, S.spinSpeed = true, 60
+    end, "troll", "prank", "mess", "grief", "torment")
+
+    register(function()
+        S.annoying, S.annoyTarget = false, nil
+        S.staring, S.stareTarget = false, nil
+        S.spinning, S.spinSpeed = false, 0
+        S.trollTarget = nil
+    end, "untroll", "stoptroll", "stopprank", "mercy")
+
+    register(function()
+        if S.npcMode then return end
+        S.npcMode = true
+        S.npcThread = task.spawn(function()
+            sendChat(rand(Pools.NPCPhrases))
+            while S.npcMode do
+                if rootPart and humanoid then
+                    local off = Vector3.new(
+                        math.random(-NpcSettings.moveDistance[1], NpcSettings.moveDistance[2]), 0,
+                        math.random(-NpcSettings.moveDistance[1], NpcSettings.moveDistance[2]))
+                    humanoid:MoveTo(rootPart.Position + off)
+                    if math.random() < 0.3 then
+                        rootPart.CFrame = rootPart.CFrame * CFrame.Angles(0, math.rad(math.random(-180, 180)), 0)
+                    end
+                end
+                task.wait(math.random(NpcSettings.moveWait[1], NpcSettings.moveWait[2]))
+                if math.random() < 0.2 then sendChat(rand(Pools.NPCPhrases)) end
+            end
+        end)
+    end, "npc", "botmode", "bot", "npcmode")
+
+    register(function() S.npcMode = false if humanoid then humanoid:Move(Vector3.zero, true) end end,
+        "unnpc", "unbot", "stopbot", "stopnpc")
+
+    register(function(args)
+        S.inArmy = true
+        S.armyIndex = (LocalPlayer.UserId % 10) + 1
+        S.armyTarget = args[2] and getPlayer(table.concat(args, " ", 2)) or S.controller
+        notify("Army", "Joined behind " .. (S.armyTarget and S.armyTarget.DisplayName or "controller"), 3)
+    end, "army", "line", "formation", "queue2")
+
+    register(function() S.inArmy = false S.armyIndex = nil S.armyTarget = nil end,
+        "unarmy", "unline", "leaveformation", "leaveline")
+
+    register(function(args)
+        if not S.controller or not S.controller.Character then return end
+        local t = getPlayer(args[2] or S.controller.Name)
+        if not t or not t.Character then return end
+        local side = args[3] and args[3]:lower() or "center"
+        local off = side == "left" and -1.5 or (side == "right" and 1.5 or 0)
+        local tr = t.Character:FindFirstChild("HumanoidRootPart")
+        local cr = S.controller.Character:FindFirstChild("HumanoidRootPart")
+        if tr and cr then
+            local look, right = tr.CFrame.LookVector, tr.CFrame.RightVector
+            local pos = tr.Position - look * 3 + right * off + Vector3.new(0, 5, 0)
+            cr.CFrame = CFrame.new(pos, pos + look)
+        end
+    end, "summon", "s", "callto", "summonto", "getover")
+
+    register(function()
+        if not S.narutoBalling and rootPart then
+            S.narutoBalling = true S.currentHeight = 0
+            S.floatBaseY = rootPart.Position.Y S.spinSpeed = 1e6
+        end
+    end, "narutoball", "rasengan", "spinball", "chakra")
+
+    register(function() S.narutoBalling = false S.currentHeight = 0 end,
+        "unnarutoball", "unrasengan", "unspinball", "unnb")
+
+    register(function()
+        local c = LocalPlayer.Character
+        if c and c:FindFirstChild("HumanoidRootPart") then
+            local hrp = c.HumanoidRootPart
+            TweenService:Create(hrp, TweenInfo.new(3, Enum.EasingStyle.Sine),
+                { CFrame = hrp.CFrame + Vector3.new(0, math.random(15, 20), 0) }):Play()
+            task.wait(3)
+            TweenService:Create(hrp, TweenInfo.new(1.5, Enum.EasingStyle.Sine),
+                { CFrame = hrp.CFrame * CFrame.Angles(-math.rad(60), 0, 0) }):Play()
+            task.wait(1.5)
+            sendChat("KABOOM")
+            TweenService:Create(hrp, TweenInfo.new(3, Enum.EasingStyle.Exponential),
+                { CFrame = hrp.CFrame + hrp.CFrame.LookVector * 1000 + Vector3.new(0, 500, 0) }):Play()
+        end
+    end, "ancientfighter", "af", "kaboom", "ascend", "beyond")
+
+    register(function() toiletBoom() end, "toiletboom", "tb", "boom", "explode2")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            S.sniffingTarget = true
+            if humanoid then humanoid.PlatformStand = true end
+            task.spawn(function()
+                while S.sniffingTarget and t and t.Character do
+                    local tr = t.Character:FindFirstChild("HumanoidRootPart")
+                    if tr and rootPart then
+                        rootPart.CFrame = tr.CFrame * CFrame.new(0, -2.5, -1) * CFrame.Angles(math.rad(90), 0, 0)
+                    end
+                    task.wait(0.1)
+                end
+            end)
+        end
+    end, "sniff", "smell2", "inhale", "creep")
+
+    register(function()
+        S.sniffingTarget = false
+        if humanoid then humanoid.PlatformStand = false end
+    end, "unsniff", "stopsniff", "backoff")
+
+    register(function()
+        if S.jorkin or not humanoid then return end
+        S.jorkin = true
+        S.jorkAnim = task.spawn(function()
+            humanoid.Died:Connect(function() S.jorkin = false end)
+            while S.jorkin and humanoid.Parent do
+                local isR15 = r15(LocalPlayer)
+                if not S.jorkTrack then
+                    local a = Instance.new("Animation")
+                    a.AnimationId = not isR15 and "rbxassetid://72042024" or "rbxassetid://698251653"
+                    S.jorkTrack = humanoid:LoadAnimation(a)
+                end
+                S.jorkTrack:Play() S.jorkTrack:AdjustSpeed(1.5) S.jorkTrack.TimePosition = 0.6
+                task.wait(0.1)
+                if S.jorkTrack then S.jorkTrack:Stop() S.jorkTrack = nil end
+                task.wait(0.05)
+            end
+        end)
+        S.jorkMsg = task.spawn(function()
+            while S.jorkin do sendChat(rand(Pools.JorkMsgs)) task.wait(6) end
+        end)
+    end, "jerk", "jork", "goon", "stroke", "beat")
+
+    register(function()
+        if S.jorkin then
+            S.jorkin = false
+            if S.jorkTrack then S.jorkTrack:Stop() S.jorkTrack = nil end
+        end
+    end, "unjerk", "unjork", "ungoon", "stopjerk", "stopjork")
+
+    register(function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            local root = LocalPlayer.Character.HumanoidRootPart
+            local old = root:FindFirstChild("LeanAlign")
+            if old then old:Destroy() end
+            local align = Instance.new("AlignOrientation")
+            align.Name, align.Mode = "LeanAlign", Enum.OrientationAlignmentMode.OneAttachment
+            align.Attachment0 = Instance.new("Attachment", root)
+            align.RigidityEnabled = true
+            align.CFrame = CFrame.Angles(math.rad(45), 0, 0)
+            align.Parent = root
+        end
+    end, "blean", "backlean", "leanback")
+
+    register(function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            local root = LocalPlayer.Character.HumanoidRootPart
+            local old = root:FindFirstChild("LeanAlign")
+            if old then old:Destroy() end
+            local align = Instance.new("AlignOrientation")
+            align.Name, align.Mode = "LeanAlign", Enum.OrientationAlignmentMode.OneAttachment
+            align.Attachment0 = Instance.new("Attachment", root)
+            align.RigidityEnabled = true
+            align.CFrame = CFrame.Angles(math.rad(-45), 0, 0)
+            align.Parent = root
+        end
+    end, "flean", "forwardlean", "leanforward")
+
+    register(function()
+        if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+            local l = LocalPlayer.Character.HumanoidRootPart:FindFirstChild("LeanAlign")
+            if l then l:Destroy() end
+        end
+    end, "unblean", "unflean", "stoplean", "unlean")
+
+    -- ---------- UTILITY ----------
+    category("utility")
+
+    register(function(args)
+        if not args[2] then return end
+        local t = getPlayer(args[2])
+        if t and t.Character then
+            local hrp = t.Character:FindFirstChild("HumanoidRootPart")
+            if hrp then
+                Camera.CameraSubject = hrp
+                Camera.CameraType = Enum.CameraType.Attach
+            end
+        end
+    end, "view", "spectate", "watch2", "spy", "eyeon", "seeuser")
+
+    register(function()
+        if LocalPlayer.Character then
+            local h = LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+            Camera.CameraSubject = h
+        end
+        Camera.CameraType = Enum.CameraType.Custom
+    end, "unview", "unspectate", "stopwatch", "backtome", "meagain")
+
+    register(function() enableAntiAFK() notify("Anti-AFK", "On", 2) end,
+        "antiafk", "afkoff", "noafk", "keepalive", "dontkick")
+    register(function() disableAntiAFK() notify("Anti-AFK", "Off", 2) end,
+        "unantiafk", "afkon", "allowafk")
+
+    register(function()
+        if not serverHop() then notify("Server Hop", "No server found", 3) end
+    end, "serverhop", "sh2", "swap", "switchserver", "newserver", "migrate")
+
+    register(function() TeleportService:Teleport(game.PlaceId, LocalPlayer) end,
+        "rejoin", "rj", "reload", "reset2", "restart", "rerun")
+
+    register(function() LocalPlayer:Kick("Bit — leaving") end,
+        "kickme", "leave", "quit", "exit", "bye2", "logout")
+
+    register(function()
+        S.following, S.spinning, S.driving, S.banging, S.orbiting = false, false, false, false, false
+        S.autoJump, S.touring, S.floating, S.staring, S.annoying = false, false, false, false, false
+        S.helicopter, S.guard = false, false
+        S.guardSide, S.guardTarget = nil, nil
+        S.spinSpeed, S.driveSpeed, S.orbitAngle = 0, 0, 0
+        S.orbitTarget, S.originalCFrame = nil, nil
+        S.bangTarget, S.stareTarget, S.annoyTarget = nil, nil, nil
+        S.headstanding, S.headstandTarget = false, nil
+        S.inArmy, S.armyIndex, S.armyTarget = false, nil, nil
+        S.copyChat, S.copyChatTarget = false, nil
+        S.npcMode = false
+        if character then character:BreakJoints() end
+    end, "reset", "respawn", "die2", "refresh", "reroll")
+
+    register(function() S.autoJump = true end, "ajump", "autojump", "spamjump", "autojumping")
+    register(function() S.autoJump = false end, "unajump", "unautojump", "stopjumping", "nojump")
+
+    register(function()
+        notify("Crash", "Crashing in 3", 3)
+        sendChat("3") task.wait(1) sendChat("2") task.wait(1) sendChat("1, bye")
+        task.wait(1)
+        while true do end
+    end, "crash", "shutdown", "crashme", "die3", "explode")
+
+    register(function()
+        for _, p in ipairs(Players:GetPlayers()) do
+            if p ~= LocalPlayer then sendChat("hi " .. p.DisplayName) end
+        end
+    end, "greetall", "hellall", "hiall")
+
+    register(function()
+        local n = 0 for _ in pairs(S.whitelist) do n = n + 1 end
+        sendChat("Whitelist size: " .. n)
+    end, "wlcount", "whitelistcount", "numwl")
+
+    register(function()
+        local n = 0 for _ in pairs(S.allies) do n = n + 1 end
+        sendChat("Allies count: " .. n)
+    end, "allycount", "numallies")
+
+    register(function(args)
+        if not args[2] then return end
+        local m = args[2]:lower()
+        S.macros[m] = {}
+        for i = 3, #args do table.insert(S.macros[m], args[i]) end
+        notify("Macro", "Saved " .. m .. " (" .. #S.macros[m] .. " steps)", 3)
+    end, "macro", "savemacro", "recordmacro")
+
+    register(function(args)
+        if not args[2] then return end
+        S.macros[args[2]:lower()] = nil
+        notify("Macro", "Deleted " .. args[2], 2)
+    end, "unmacro", "delmacro", "removemacro")
+
+    register(function()
+        local names = {}
+        for k in pairs(S.macros) do table.insert(names, k) end
+        sendChat("Macros: " .. (#names > 0 and table.concat(names, ", ") or "none"))
+    end, "listmacros", "macros", "macrolist")
+
+    register(function()
+        sendChat("hp: " .. (humanoid and math.floor(humanoid.Health) or "?") .. ", speed: " .. (humanoid and humanoid.WalkSpeed or "?"))
+    end, "status", "stats", "check", "readout")
+
+    register(function() sendChat("all clear") end, "clear", "allclear")
+    register(function() sendChat("watch out") end, "warn2", "careful", "watchout")
+    register(function() sendChat("hold on") end, "wait2", "hold", "onemoment")
+    register(function() sendChat("nvm") end, "nvm", "nevermind", "cancel2")
+    register(function() sendChat("gtg") end, "gtg", "gottago")
+    register(function() sendChat("finally") end, "finally", "aboutdamn")
+    register(function() sendChat("noted") end, "noted", "gotit", "understood")
+    register(function() sendChat("no cap") end, "nocap", "frfr", "ongod")
+    register(function() sendChat("cap") end, "cap", "nope2", "lies")
+    register(function() sendChat("say less") end, "sayless", "understand")
+    register(function() sendChat("run it back") end, "runitback", "again2", "onemore")
+    register(function() sendChat("clutch") end, "clutch", "clutchup", "clutched")
+    register(function() sendChat("choked") end, "choked", "choker", "yikes2")
+    register(function() sendChat("nt") end, "nt", "nicetry", "notbad")
+    register(function() sendChat("wp") end, "wp2", "wellplayed2")
+
+    register(function() sendChat("prediction: " .. math.random(1, 100) .. "% chance") end,
+        "predict", "prediction", "odds")
+
+    register(function()
+        sendChat("weather report: " .. rand({"sunny", "cloudy", "raining", "windy", "snowing", "misty", "clear"}))
+    end, "weather", "forecast", "climate")
+
+    register(function()
+        sendChat("time to " .. rand({"log off", "log on", "queue up", "try harder", "chill", "be him", "cook"}))
+    end, "advice", "tip", "wisdom2")
+
+    register(function()
+        sendChat("today's mood: " .. rand({"cracked", "mid", "peak", "sleepy", "hyped", "chill", "locked in", "cooked"}))
+    end, "mood", "vibe", "vibecheck")
+end
+
+registerAll()
+
+--=============================================================
+-- COMMANDS TAB CONTENT
+--=============================================================
+local CategoryTitles = {
+    meta     = "── CONTROLLER / META ──",
+    movement = "── MOVEMENT ──",
+    teleport = "── TELEPORT / TARGETING ──",
+    target   = "── TARGET / TROLL ──",
+    combat   = "── COMBAT / FEATURES ──",
+    visual   = "── VISUAL / LIGHTING ──",
+    body     = "── BODY / SIZE / MATERIAL ──",
+    chat     = "── CHAT / SOCIAL ──",
+    info     = "── INFO ──",
+    fun      = "── FUN / SCARE / DANCE ──",
+    utility  = "── UTILITY ──",
+    misc     = "── MISC ──",
+}
+local CategoryOrder = { "meta", "movement", "teleport", "target", "combat", "visual",
+                        "body", "chat", "info", "fun", "utility", "misc" }
+
+local function buildCategoryString(cat)
+    local seen, out = {}, {}
+    for _, name in ipairs(CategorySections[cat] or {}) do
+        if not seen[name] then seen[name] = true table.insert(out, name) end
+    end
+    return table.concat(out, ", ")
+end
+
+local totalCommands = 0
+for _ in pairs(Commands) do totalCommands = totalCommands + 1 end
+
+--=============================================================
+-- UI
+--=============================================================
+local maintab     = Window:CreateTab("Main", 4483362458)
+local togglestab  = Window:CreateTab("Toggles", 4483362458)
+local commandstab = Window:CreateTab("Commands", 4483362458)
+local creditstab  = Window:CreateTab("Credits", 4483362458)
+
+maintab:CreateSection("Controller")
+
+maintab:CreateInput({
+    Name = "Controller: ", CurrentValue = "",
+    PlaceholderText = "Username or display name",
+    RemoveTextAfterFocusLost = false, Flag = "BitController",
+    Callback = function(text)
+        if S.standby then notify("Error", "Cannot set while stand is on", 3) return end
+        local t = getPlayer(text)
+        if t then S.controller = t notify("Controller set", "→ " .. t.DisplayName, 3)
+        else notify("Not found", "No match for \"" .. text .. "\"", 3) end
+    end,
+})
+
+maintab:CreateInput({
+    Name = "Command Prefix", CurrentValue = S.prefix,
+    PlaceholderText = "; or . or /", RemoveTextAfterFocusLost = true,
+    Callback = function(text)
+        if text and #text >= 1 then
+            S.prefix = text:sub(1, 1)
+            notify("Prefix", "Command prefix set to " .. S.prefix, 3)
+        end
+    end,
+})
+
+maintab:CreateButton({
+    Name = "Copy Discord Invite",
+    Callback = function()
+        pcall(setclipboard, "https://discord.gg/bitx")
+        notify("Discord", "Invite copied", 3)
+    end,
+})
+
+maintab:CreateButton({
+    Name = "Join Discord (in-app)",
+    Callback = function()
+        pcall(setclipboard, "https://discord.gg/bitx")
+        pcall(function()
+            request({
+                Url = "http://127.0.0.1:6463/rpc?v=1", Method = "POST",
+                Headers = { ["Content-Type"] = "application/json", Origin = "https://discord.com" },
+                Body = HttpService:JSONEncode({
+                    cmd = "INVITE_BROWSER", nonce = HttpService:GenerateGUID(false),
+                    args = { code = "bitx" },
+                }),
+            })
+        end)
+        notify("Discord", "Launched", 3)
+    end,
+})
+
+maintab:CreateParagraph({
+    Title   = "How to use",
+    Content = "Enter a controller's username above. They type " .. S.prefix ..
+              "commands in chat and your character reacts. " .. totalCommands ..
+              "+ command strings, split by category in the Commands tab. Change the prefix above if the game already uses ;.",
+})
+
+maintab:CreateSection("Whitelist")
+
+maintab:CreateInput({
+    Name = "Add controller", CurrentValue = "",
+    PlaceholderText = "Username", RemoveTextAfterFocusLost = true,
+    Callback = function(text)
+        local p = getPlayer(text)
+        if p then S.whitelist[p.UserId] = true notify("Whitelist", p.DisplayName .. " added", 3)
+        else notify("Whitelist", "Not found: " .. text, 3) end
+    end,
+})
+
+maintab:CreateInput({
+    Name = "Remove controller", CurrentValue = "",
+    PlaceholderText = "Username", RemoveTextAfterFocusLost = true,
+    Callback = function(text)
+        local p = getPlayer(text)
+        if p then S.whitelist[p.UserId] = nil notify("Whitelist", p.DisplayName .. " removed", 3) end
+    end,
+})
+
+-- Toggles tab
+togglestab:CreateSection("Movement")
+
+togglestab:CreateSlider({
+    Name = "WalkSpeed", Range = {16, 300}, Increment = 1, Suffix = "sps",
+    CurrentValue = 16, Flag = "BitWalkSpeed",
+    Callback = function(v) if humanoid then humanoid.WalkSpeed = v end end,
+})
+togglestab:CreateSlider({
+    Name = "JumpPower", Range = {30, 500}, Increment = 5, Suffix = "",
+    CurrentValue = 50, Flag = "BitJumpPower",
+    Callback = function(v) if humanoid then humanoid.UseJumpPower = true humanoid.JumpPower = v end end,
+})
+togglestab:CreateSlider({
+    Name = "Gravity", Range = {0, 500}, Increment = 5, Suffix = "",
+    CurrentValue = 196, Flag = "BitGravity",
+    Callback = function(v) workspace.Gravity = v end,
+})
+togglestab:CreateToggle({ Name = "Infinite Jump", Flag = "BitInfJump", CurrentValue = false,
+    Callback = function(v) if v then enableInfjump() else disableInfjump() end end })
+togglestab:CreateToggle({ Name = "Noclip", Flag = "BitNoclip", CurrentValue = false,
+    Callback = function(v) if v then enableNoclip() else disableNoclip() end end })
+togglestab:CreateToggle({ Name = "Bunny Hop", Flag = "BitBhop", CurrentValue = false,
+    Callback = function(v) if v then enableBhop() else disableBhop() end end })
+togglestab:CreateToggle({ Name = "Anti-AFK", Flag = "BitAntiAFK", CurrentValue = false,
+    Callback = function(v) if v then enableAntiAFK() else disableAntiAFK() end end })
+
+togglestab:CreateSection("Visual")
+
+togglestab:CreateToggle({ Name = "Fullbright", Flag = "BitFB", CurrentValue = false,
+    Callback = function(v) if v then enableFullbright() else disableFullbright() end end })
+togglestab:CreateToggle({ Name = "Disco Mode", Flag = "BitDisco", CurrentValue = false,
+    Callback = function(v) if v then enableDisco() else disableDisco() end end })
+togglestab:CreateToggle({ Name = "ESP", Flag = "BitESP", CurrentValue = false,
+    Callback = function(v)
+        S.esp = v
+        for _, p in ipairs(Players:GetPlayers()) do if v then applyESP(p) else removeESP(p) end end
+    end })
+togglestab:CreateToggle({ Name = "Chams", Flag = "BitChams", CurrentValue = false,
+    Callback = function(v)
+        S.cham = v
+        for _, p in ipairs(Players:GetPlayers()) do if v then applyChams(p) else removeChams(p) end end
+    end })
+togglestab:CreateToggle({ Name = "Tracers", Flag = "BitTracers", CurrentValue = false,
+    Callback = function(v) if v then enableTracers() else disableTracers() end end })
+togglestab:CreateSlider({ Name = "Camera FOV", Range = {30, 120}, Increment = 1, Suffix = "°",
+    CurrentValue = 70, Flag = "BitFOV",
+    Callback = function(v) Camera.FieldOfView = v end })
+
+togglestab:CreateSection("Combat")
+
+togglestab:CreateToggle({ Name = "Aimbot", Flag = "BitAimbot", CurrentValue = false,
+    Callback = function(v) if v then enableAimbot(90) else disableAimbot() end end })
+togglestab:CreateSlider({ Name = "Aimbot FOV", Range = {20, 500}, Increment = 5, Suffix = "px",
+    CurrentValue = 90, Flag = "BitAimbotFOV",
+    Callback = function(v) if S.FOVCircle then S.FOVCircle.Radius = v end end })
+togglestab:CreateToggle({ Name = "God (regen)", Flag = "BitGod", CurrentValue = false,
+    Callback = function(v) if v then enableGod() else disableGod() end end })
+
+togglestab:CreateSection("Utility")
+
+togglestab:CreateButton({ Name = "Server Hop",
+    Callback = function() if not serverHop() then notify("Server Hop", "No server found", 3) end end })
+togglestab:CreateButton({ Name = "Rejoin",
+    Callback = function() TeleportService:Teleport(game.PlaceId, LocalPlayer) end })
+togglestab:CreateButton({ Name = "Reset Character",
+    Callback = function() if LocalPlayer.Character then LocalPlayer.Character:BreakJoints() end end })
+
+-- Commands tab: header + one paragraph per category
+commandstab:CreateParagraph({
+    Title   = "Bit — " .. totalCommands .. "+ command strings",
+    Content = "All commands use your current prefix (" .. S.prefix .. "). " ..
+              "Aliases stack — many phrasings do the same thing. Split by category below.",
+})
+
+for _, cat in ipairs(CategoryOrder) do
+    local title   = CategoryTitles[cat] or cat
+    local content = buildCategoryString(cat)
+    if content ~= "" then
+        commandstab:CreateParagraph({ Title = title, Content = content })
+    end
+end
+
+creditstab:CreateParagraph({
+    Title   = "Bit — keyless controller",
+    Content = "Home: discord.gg/bitx\nVersion: v2\nTotal command strings: " .. totalCommands,
+})
+creditstab:CreateButton({
+    Name = "Copy Discord Invite",
+    Callback = function()
+        pcall(setclipboard, "https://discord.gg/bitx")
+        notify("Discord", "Invite copied", 3)
+    end,
+})
+
+--=============================================================
+-- LOAD NOTIFY
+--=============================================================
+task.spawn(function()
+    task.wait(1)
+    pcall(setclipboard, "https://discord.gg/bitx")
+    notify("Bit loaded — " .. totalCommands .. " commands",
+           "Join us: discord.gg/bitx (copied to clipboard)", 8, 4483362458)
+end)
+
+--=============================================================
+-- DISPATCH
+--=============================================================
+local function dispatch(cmd, args, playerChat)
+    if S.aliases[cmd] then cmd = S.aliases[cmd] end
+    local handler = Commands[cmd]
+    if handler then handler(args, playerChat) return true end
+    return false
+end
+
+local function onChatMessage(playerChat, message)
+    if S.copyChat and playerChat == S.copyChatTarget then sendChat(message) end
+    if not canControl(playerChat) then return end
+    if not message or #message < 1 + #S.prefix then return end
+    if message:sub(1, #S.prefix) ~= S.prefix then return end
+    local body = message:sub(#S.prefix + 1)
+    if body == "" then return end
+
+    local firstArg = body:split(" ")[1]
+    if firstArg then
+        local m = S.macros[firstArg:lower()]
+        if m then
+            for _, cmd in ipairs(m) do onChatMessage(playerChat, S.prefix .. cmd) end
+            return
+        end
+    end
+
+    local args = body:split(" ")
+    local cmd = (args[1] or ""):lower()
+    dispatch(cmd, args, playerChat)
+end
+
+--=============================================================
+-- CHAT LISTENERS
+--=============================================================
+local function hookPlayerChat(p)
+    p.Chatted:Connect(function(msg)
+        if not S.standby then
+            local ok, err = pcall(onChatMessage, p, msg)
+            if not ok then warn("[Bit] cmd error:", err) end
+        else
+            if not S.notified then
+                notify("Error", "Controller cannot run while stand is on", 2)
+                S.notified = true
+            end
+        end
+    end)
+end
+
+for _, p in ipairs(Players:GetPlayers()) do hookPlayerChat(p) end
+
+Players.PlayerAdded:Connect(function(p)
+    hookPlayerChat(p)
+    if S.CHMS then
+        task.spawn(function()
+            repeat task.wait(1) until p.Character and getRoot(p.Character)
+            CHMS_do(p)
+        end)
+    end
+    if S.esp then p.CharacterAdded:Connect(function() task.wait(1) applyESP(p) end) end
+    if S.cham then p.CharacterAdded:Connect(function() task.wait(1) applyChams(p) end) end
+    if S.tracersConn then addTracer(p) end
+end)
+
+Players.PlayerRemoving:Connect(function(p)
+    if S.CHMS then
+        for _, v in pairs(CoreGui:GetChildren()) do
+            if v.Name == p.Name .. "_CHMS" then v:Destroy() end
+        end
+    end
+    removeTracer(p)
+end)
+
+--=============================================================
+-- HEARTBEAT
+--=============================================================
+RunService.Heartbeat:Connect(function(dt)
+    if S.following and S.followTarget then
+        rootPart.CFrame = rootPart.CFrame:Lerp(CFrame.new(S.followTarget.Position) * CFrame.new(0, 0, 3), 0.1)
+    end
+    if S.spinning and rootPart then
+        rootPart.CFrame = rootPart.CFrame * CFrame.Angles(0, math.rad(S.spinSpeed * 100 * dt), 0)
+    end
+    if S.orbiting and S.orbitTarget and rootPart then
+        S.orbitAngle = S.orbitAngle + math.rad(S.orbitSpeed * dt)
+        local off = Vector3.new(math.cos(S.orbitAngle) * S.orbitDistance, S.orbitHeight, math.sin(S.orbitAngle) * S.orbitDistance)
+        local np = S.orbitTarget.Position + off
+        rootPart.CFrame = CFrame.lookAt(np, S.orbitTarget.Position)
+    end
+    if S.autoJump and humanoid then humanoid:ChangeState(Enum.HumanoidStateType.Jumping) end
+    if S.driving and rootPart then
+        rootPart.CFrame = rootPart.CFrame * CFrame.new(0, 0, -S.driveSpeed * dt)
+    end
+    if S.banging and S.bangTarget and rootPart then
+        S.bangTime = S.bangTime + dt
+        local osc = math.sin(S.bangTime * S.bangSpeed) * 2
+        local desired = S.bangTarget.Position - S.bangTarget.CFrame.LookVector * (4 + osc)
+        rootPart.CFrame = CFrame.new(desired, S.bangTarget.Position)
+    end
+    if S.isBanging and S.targetCharacter and rootPart then
+        S.timeElapsed = S.timeElapsed + dt
+        local osc = math.sin(S.timeElapsed * S.moveSpeed) * 2
+        local off = Vector3.new(0, -2.5, -1 + osc)
+        local base = S.targetCharacter.Position + S.targetCharacter.CFrame:VectorToWorldSpace(off)
+        local right = S.targetCharacter.CFrame.RightVector
+        rootPart.CFrame = CFrame.new(base, base + right)
+        if humanoid then humanoid.Sit = true end
+    end
+    if S.floating and rootPart and S.floatBaseY then
+        local p = rootPart.Position
+        rootPart.CFrame = CFrame.new(p.X, S.floatBaseY + S.floatHeight, p.Z)
+    end
+    if S.staring and S.stareTarget and rootPart then
+        local d = (S.stareTarget.Position - rootPart.Position)
+        d = Vector3.new(d.X, 0, d.Z).Unit
+        rootPart.CFrame = CFrame.lookAt(rootPart.Position, rootPart.Position + d)
+    end
+    if S.annoying and S.annoyTarget and rootPart then
+        rootPart.CFrame = CFrame.new(S.annoyTarget.Position + Vector3.new(math.random(-4, 4), 0, math.random(-4, 4)))
+    end
+    if S.helicopter and rootPart then
+        S.helicopterTime = S.helicopterTime + dt
+        local vy = math.sin(S.helicopterTime * 5) * 1.5
+        rootPart.CFrame = rootPart.CFrame * CFrame.Angles(0, math.rad(S.helicopterSpinSpeed * dt), 0)
+        rootPart.CFrame = rootPart.CFrame + Vector3.new(0, vy, 0)
+    end
+    if S.guard and S.guardTarget and rootPart then
+        local off = S.guardSide == "right" and Vector3.new(-2, 3, 0) or Vector3.new(2, 3, 0)
+        rootPart.CFrame = rootPart.CFrame:Lerp(S.guardTarget.CFrame * CFrame.new(off), 0.2)
+    end
+    if S.headstanding and S.headstandTarget and S.headstandTarget.Character and rootPart then
+        local tr = S.headstandTarget.Character:FindFirstChild("HumanoidRootPart")
+        if tr then rootPart.CFrame = CFrame.new(tr.Position + Vector3.new(0, 3, 0)) end
+    end
+    if S.inArmy and S.armyIndex and S.armyTarget and S.armyTarget.Character and rootPart then
+        local cr = S.armyTarget.Character:FindFirstChild("HumanoidRootPart")
+        if cr then rootPart.CFrame = cr.CFrame * CFrame.new(4 * (S.armyIndex - 5.5), 0, 8) end
+    end
+end)
+
+RunService.RenderStepped:Connect(function(dt)
+    if S.narutoBalling and rootPart then
+        rootPart.CFrame = rootPart.CFrame * CFrame.Angles(0, math.rad(S.spinSpeed * dt), 0)
+        if S.currentHeight < S.maxNarutoHeight then
+            S.currentHeight = math.min(S.currentHeight + S.floatSpeed * dt, S.maxNarutoHeight)
+            rootPart.CFrame = CFrame.new(rootPart.Position.X, S.floatBaseY + S.currentHeight, rootPart.Position.Z)
+        end
+    end
+end)
+
+print("[Bit] loaded — " .. totalCommands .. " command strings — discord.gg/bitx")

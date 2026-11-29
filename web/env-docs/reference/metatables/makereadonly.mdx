@@ -1,0 +1,38 @@
+---
+title: "makereadonly"
+description: "Sets a table's readonly flag."
+---
+
+```lua
+makereadonly(value: table): ()
+```
+
+---
+
+## Aliases
+
+- `make_readonly`
+
+---
+
+## Arguments
+
+<ParamField body="value" type="table" required>
+  The value used by this operation.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+---
+
+## Example
+
+```lua
+local t = {}
+makereadonly(t)
+print(isreadonly(t))
+```

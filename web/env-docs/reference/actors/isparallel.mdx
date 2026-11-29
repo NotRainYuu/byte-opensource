@@ -1,0 +1,38 @@
+---
+title: "isparallel"
+description: "Reports whether the current code is running in parallel."
+---
+
+```lua
+isparallel(): boolean
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="parallel" type="boolean">
+  Always false in the executor environment.
+</ResponseField>
+
+Always false in the executor environment. Code started with run_on_actor gets its own isparallel (also task.isparallel) that turns true after task.desynchronize and false again after task.synchronize.
+
+---
+
+## Example
+
+```lua
+print(isparallel()) -- false in the executor environment
+```

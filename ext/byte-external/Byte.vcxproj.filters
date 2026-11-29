@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+
+  <ItemGroup>
+    <Filter Include="core">
+      <UniqueIdentifier>{1A2B3C4D-0001-0001-0001-000000000001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\luck">
+      <UniqueIdentifier>{1A2B3C4D-0001-0001-0001-000000000006}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sdk">
+      <UniqueIdentifier>{1A2B3C4D-0001-0001-0001-000000000002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="features">
+      <UniqueIdentifier>{1A2B3C4D-0001-0001-0001-000000000003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="overlay">
+      <UniqueIdentifier>{1A2B3C4D-0001-0001-0001-000000000004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="vendor">
+      <UniqueIdentifier>{1A2B3C4D-0001-0001-0001-000000000005}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="core\luck\memory.cpp">
+      <Filter>core\luck</Filter>
+    </ClCompile>
+    <ClCompile Include="overlay\overlay.cpp">
+      <Filter>overlay</Filter>
+    </ClCompile>
+    <ClCompile Include="overlay\menu.cpp">
+      <Filter>overlay</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui.cpp">
+      <Filter>vendor</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui_draw.cpp">
+      <Filter>vendor</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui_tables.cpp">
+      <Filter>vendor</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\imgui_widgets.cpp">
+      <Filter>vendor</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_win32.cpp">
+      <Filter>vendor</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor\imgui\backends\imgui_impl_dx11.cpp">
+      <Filter>vendor</Filter>
+    </ClCompile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClInclude Include="core\bindings.hpp">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\config.hpp">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\input.hpp">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\log.hpp">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\memory.hpp">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\offsets.hpp">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\settings.hpp">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\luck\memory.h">
+      <Filter>core\luck</Filter>
+    </ClInclude>
+    <ClInclude Include="sdk\math.hpp">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="sdk\roblox.hpp">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="sdk\world.hpp">
+      <Filter>sdk</Filter>
+    </ClInclude>
+    <ClInclude Include="features\aimbot.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="features\esp.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="features\hitbox.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="features\mouse.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="features\movement.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="features\rage.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="features\triggerbot.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="overlay\color.hpp">
+      <Filter>overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="overlay\menu.hpp">
+      <Filter>overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="overlay\overlay.hpp">
+      <Filter>overlay</Filter>
+    </ClInclude>
+    <ClInclude Include="overlay\panel.hpp">
+      <Filter>overlay</Filter>
+    </ClInclude>
+  </ItemGroup>
+
+  <ItemGroup>
+    <MASM Include="core\luck\luck.asm">
+      <Filter>core\luck</Filter>
+    </MASM>
+  </ItemGroup>
+</Project>

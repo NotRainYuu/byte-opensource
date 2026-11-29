@@ -1,0 +1,38 @@
+---
+title: "clearteleportqueue"
+description: "Clears pending teleport scripts."
+---
+
+```lua
+clearteleportqueue(): ()
+```
+
+---
+
+## Aliases
+
+- `clear_teleport_queue`
+- `clearqueueonteleport`
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+This function returns no values.
+
+Affects the shared teleport queue.
+
+---
+
+## Example
+
+```lua
+queueonteleport([[print("queued")]])
+clearteleportqueue()
+```

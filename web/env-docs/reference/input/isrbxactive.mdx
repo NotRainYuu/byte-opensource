@@ -1,0 +1,39 @@
+---
+title: "isrbxactive"
+description: "Checks whether the Roblox window is foreground."
+---
+
+```lua
+isrbxactive(): boolean
+```
+
+---
+
+## Aliases
+
+- `isgameactive`
+- `iswindowactive`
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="result" type="boolean">
+  Whether the queried condition holds.
+</ResponseField>
+
+Keyboard/mouse APIs silently do nothing when this check is false.
+
+---
+
+## Example
+
+```lua
+print("Roblox active:", isrbxactive())
+```

@@ -1,0 +1,59 @@
+---
+title: "Environment"
+description: "Global environments, runtime information, and settings."
+icon: "earth"
+---
+
+## Available functions
+
+<div className="byte-function-directory">
+<CardGroup cols={2}>
+  <Card title="clearteleportqueue" href="/reference/runtime/clearteleportqueue">
+    Clears pending teleport scripts.
+  </Card>
+  <Card title="getexecutorname" href="/reference/runtime/getexecutorname">
+    Returns the executor name only.
+  </Card>
+  <Card title="getfflag" href="/reference/runtime/getfflag">
+    Reads an existing engine flag as a string.
+  </Card>
+  <Card title="getfpscap" href="/reference/runtime/getfpscap">
+    Reads TaskSchedulerTargetFps and converts it to a number when possible.
+  </Card>
+  <Card title="getgenv" href="/reference/runtime/getgenv">
+    Returns the shared Byte executor environment. Values placed here are visible to subsequent scripts in this VM.
+  </Card>
+  <Card title="gethwid" href="/reference/runtime/gethwid">
+    Returns the SHA-256 identifier derived from the Windows hardware-profile GUID.
+  </Card>
+  <Card title="getmenv" href="/reference/runtime/getmenv">
+    Calls require on the module, then requests the returned value's environment.
+  </Card>
+  <Card title="GetObjects" href="/reference/runtime/getobjects">
+    Loads a local asset through InsertService.LoadLocalAsset and wraps it in an array.
+  </Card>
+  <Card title="getreg" href="/reference/runtime/getreg">
+    Returns the live VM registry.
+  </Card>
+  <Card title="getrendersteppedlist" href="/reference/runtime/getrendersteppedlist">
+    Lists render-step bindings recorded by Byte's watcher.
+  </Card>
+  <Card title="getrenv" href="/reference/runtime/getrenv">
+    Returns a cached shallow clone of the main Roblox global environment.
+  </Card>
+  <Card title="identifyexecutor" href="/reference/runtime/identifyexecutor">
+    Returns the executor name and version.
+  </Card>
+  <Card title="queueonteleport" href="/reference/runtime/queueonteleport">
+    Queues Luau source for the next environment initialization after teleport.
+  </Card>
+  <Card title="setfflag" href="/reference/runtime/setfflag">
+    Updates an existing engine flag through the native fast-variable interface.
+  </Card>
+  <Card title="setfpscap" href="/reference/runtime/setfpscap">
+    Updates TaskSchedulerTargetFps.
+  </Card>
+</CardGroup>
+</div>
+
+[Compatibility aliases](/reference/runtime/compatibility)

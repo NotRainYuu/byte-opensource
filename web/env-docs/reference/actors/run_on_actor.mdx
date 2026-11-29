@@ -1,0 +1,52 @@
+---
+title: "run_on_actor"
+description: "Compiles Luau source and starts it in the Lua VM of an Actor."
+---
+
+```lua
+run_on_actor(actor: Actor, source: string, ...: any): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="actor" type="Actor" required>
+  The Actor whose Lua VM runs the code.
+</ParamField>
+
+<ParamField body="source" type="string" required>
+  Luau source to compile and run in the Actor's VM.
+</ParamField>
+
+<ParamField body="..." type="any">
+  Values passed to the code as ...; see the notes for which types are copied.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+The source runs on a new sandboxed thread in the Actor's VM through task.spawn, with ... set to the extra arguments. Booleans, numbers, vectors, strings, Instances, and tables (nested up to 12 levels) are copied across; other values arrive as nil, and table entries holding them are dropped. Byte adds isparallel, a task wrapper that tracks desynchronize/synchronize, and get_comm_channel to that code. If the Actor's VM is not found yet, the call yields and retries every 0.25 seconds for up to 5 seconds, then raises `run_on_actor: could not locate the Lua VM of this Actor`. Compile or start failures raise `run_on_actor: <message>`. Errors inside the running code do not reach the caller.
+
+---
+
+## Example
+
+```lua
+local actor = getactors()[1]
+if actor then
+    run_on_actor(actor, [[
+        local message = ...
+        print("inside the actor:", message, isparallel())
+    ]], "hello")
+end
+```

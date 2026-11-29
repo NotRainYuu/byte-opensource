@@ -1,0 +1,40 @@
+---
+title: "getsignalwhitelist"
+description: "Returns the static event/class whitelist stored in this build."
+---
+
+```lua
+getsignalwhitelist(): {SignalWhitelistEntry}
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+This function takes no arguments.
+
+---
+
+## Returns
+
+<ResponseField name="entries" type="{SignalWhitelistEntry}">
+  An array of Event/Parent class-name records from the static whitelist.
+</ResponseField>
+
+Fields: Event and Parent (class name). This list is not used as the full implementation of cansignalreplicate.
+
+**Related types:** [Signals types & behavior](/reference/signals/types).
+
+---
+
+## Example
+
+```lua
+for _, entry in ipairs(getsignalwhitelist()) do print(entry.Event, entry.Parent) end
+```

@@ -1,0 +1,13 @@
+{
+  "name": "byte-installer",
+  "version": "1.0.0",
+  "description": "Installer for Byte Roblox Launcher & Executor",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "cli": "node installer-cli.js"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11"
+  }
+}

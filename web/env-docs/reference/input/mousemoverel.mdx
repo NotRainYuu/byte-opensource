@@ -1,0 +1,42 @@
+---
+title: "mousemoverel"
+description: "Moves the cursor by a relative delta."
+---
+
+```lua
+mousemoverel(dx: number, dy: number): ()
+```
+
+---
+
+## Aliases
+
+None.
+
+---
+
+## Arguments
+
+<ParamField body="dx" type="number" required>
+  The horizontal cursor delta.
+</ParamField>
+
+<ParamField body="dy" type="number" required>
+  The vertical cursor delta.
+</ParamField>
+
+---
+
+## Returns
+
+This function returns no values.
+
+Foreground-gated; Windows pointer settings may affect movement.
+
+---
+
+## Example
+
+```lua
+if isrbxactive() then mousemoverel(10, 0) end
+```

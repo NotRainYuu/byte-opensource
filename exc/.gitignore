@@ -1,0 +1,71 @@
+# Build output. Anchored to the repo root so nested "build/" directories in
+# vendored packages (e.g. Dependencies/WebView2/build/) are not stripped.
+/build/
+/build-int/
+Installer/build/
+emulator/**/build/
+emulator/**/.intermediate/
+/out/
+/x64/
+/Debug/
+/Release/
+*.obj
+*.ilk
+*.pdb
+*.exp
+*.lib
+
+# Compiled binaries
+*.exe
+*.dll
+*.bin
+*.bak
+*.rar
+
+# Logs
+*.log
+
+# Vendored dependencies live in the repo so a fresh clone can build. The
+# generic binary ignores above would otherwise strip the prebuilt libs/DLLs
+# every third-party ship with, so re-include them here. cryptopp.lib is
+# 116MB — see .gitattributes, it goes through Git LFS.
+!Dependencies/
+!Dependencies/**/*.lib
+!Dependencies/**/*.dll
+!Dependencies/**/*.exe
+!Dependencies/**/*.bin
+
+# Nested projects (have their own repos)
+roblox-mcp/
+
+# IDE / tooling
+.vs/
+.vscode/
+.idea/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.user
+
+# Node
+node_modules/
+
+# Windows cruft
+desktop.ini
+Thumbs.db
+*.lnk
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Unprotected (pre-Themida) Module build of the current source. The
+# Themida-packed Module.dll ships from byte-exec-public instead.
+!/Prebuilt/Module_plain.dll
+
+# Byte MCP build output (mcp/scripts/pack.mjs) and launcher test build
+/mcp/build/
+/mcp/dist/
+/build-l/
